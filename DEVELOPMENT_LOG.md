@@ -1,5 +1,21 @@
 # Development log
 
+## 2026-12-22, phase III
+
+- The owner's report of a compressed centre was right about the feeling and the cause was not scale. Distances matched to 0.03 %; the 330 invented shop names, taken from local place names and scattered at random, were moving the landmarks in the reader's head. They are gone.
+- Shops: OpenStreetMap merged with Overture places. Two sources, or a published address that the IGN geocoder puts within 80 m, count as verified. The geocoder answered some addresses with a street in another town, so answers outside both municipalities or more than 400 m away are discarded.
+- Crossings: a first version spread offsets along the graph and produced 60 % slopes. Replaced by one least-squares network over 230 m around each crossing: follow the ground, stay smooth, keep slope limits, keep clearance. Steepest regraded street 18.5 %.
+- Decks as separate meshes over a carved terrain turned out simpler than corridor meshes with holes: vehicles, people, trees and painting keep using one height function.
+- Defects found by the new checks while building: blending weights below 1e-12 raised towers in the terrain, a platform covered the station underpass, retaining walls of a lower street blocked the upper one, a second click bought a second car.
+- Walls: 22,004 rays, none open. Radio: every station between -8 and -17 dBFS.
+- The desktop shell writes saves through a temporary file and keeps one backup.
+
+### Decisions
+
+- The fictional bar became a fairground tent and the fictional bank a mobile office: invented places no longer borrow a real building.
+- Names in plain lettering, accent colour at most. No logotypes without permission.
+- The built page leaves the repository; releases carry it.
+
 ## 2026-12-22, phase II
 
 - Diagnosis of the repeated facades: footprints without year or use fell into a handful of facade types, all drawn on flat walls with one opening pattern each; most of Argamasilla was generated infill. Colour was the main difference between neighbours.

@@ -13,7 +13,13 @@ No third-party models, textures or recordings are included.
 | Fuente Agria | Original model from its heritage listing and photographs | MIT | Landmark |
 | Santa Ana hilltop figure | Original homage; does not reproduce the existing sculpture | MIT | Landmark marker |
 | Asphalt, paving, grass | Procedural shaders | MIT | Surfaces |
-| Engine, ambience, radio loop, bell | Synthesised at runtime, `audio.js` | MIT | Audio |
+| Engine, ambience, bell, voices | Synthesised at runtime, `audio.js` | MIT | Audio |
+| 24 radio tracks, seven stations | Original scores in code, `radio.js`. Station, artist and track names are invented | MIT | Radio |
+| 70 item models | Original, `items3d.js` | MIT | Inventory, hand |
+| Bridges, walls, track, overhead line, platforms, canopies | Original, `structures.js` | MIT | Infrastructure |
+| Fairground tent, mobile bank office | Original, `fictional.js` | MIT | Invented places |
+| Shop and public-building lettering | Real names in plain type; no logotypes. Trade names belong to their owners | | Signs |
+| Program icon | Original | MIT | Desktop |
 | PNOA orthophoto tiles | IGN, CC BY 4.0 scne.es | CC BY 4.0 | Build input: roof colour and tile detection. Not shipped in the game |
 | Saira, Saira Condensed | Omnibus-Type, through Fontsource | SIL OFL 1.1 | Interface, signs |
 | three.js 0.188.0 | mrdoob and contributors | MIT | Prototype renderer |

@@ -1,66 +1,83 @@
 # PUERTOLLANO: OPEN WORLD
 
-An open-world game set in a geographically reconstructed Puertollano (Ciudad Real, Spain) and the road to Argamasilla de Calatrava. Streets, buildings and terrain come from open geographic data; characters, businesses, interiors and events are fictional.
+An open-world game set in Puertollano (Ciudad Real, Spain) and the road to Argamasilla de Calatrava, at 1:1 scale. Streets, buildings, terrain, railway and shop names come from open data. Characters, interiors, prices and events are invented.
 
-**Status: playable prototype (0.2). It is not a finished game.** The prototype runs in a desktop browser and exists to test the world, the driving, the economy and the mission loop before the Unreal Engine 5 build. See [WORLD_STATUS.md](WORLD_STATUS.md) for what is tested, partial or planned.
+![Terraces in a pedestrian street of the centre](Documentation/Screenshots/terrace.jpg)
 
-## Play the prototype
+**Status: playable prototype, version 0.3. It is not a finished game.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
 
-Open `Prototype/dist/Puertollano-OpenWorld.html` in Chrome or Edge with hardware acceleration on. No installation, no connection needed. Press `F3` for a performance readout.
+## Download
+
+Get the latest version from [Releases](https://github.com/kazah-png/Puertollano-OpenWorld/releases).
+
+| System | File | Checked on |
+|---|---|---|
+| Windows x64 | `…-Windows-x64.zip`, open `PuertollanoOpenWorld.exe` | Starts, renders, sounds and saves on the GitHub build server (Windows Server). See [compatibility](Documentation/TechnicalDesign/DESKTOP.md) for desktop Windows |
+| Linux x64 | `…-Linux-x64.tar.gz` or `.AppImage` | Same test on Ubuntu, Debian, Fedora and Arch, in containers |
+| macOS | `…-macOS-arm64.zip`, `…-macOS-x64.zip` | Same test on Apple Silicon. Intel build not run |
+
+The programs carry no commercial signature, so Windows SmartScreen and macOS warn the first time. Check the download with `SHA256SUMS.txt`. A graphics card is needed for a smooth picture: the reference machine has an RTX 4060.
+
+## Screens
+
+All pictures are captures of the running game.
+
+| | |
+|---|---|
+| ![Paseo de San Gregorio](Documentation/Screenshots/paseo.jpg) Paseo de San Gregorio at six in the evening | ![Railway bridge over the N-420](Documentation/Screenshots/underpass.jpg) Railway bridges over the N-420, radio on |
+| ![Station platform](Documentation/Screenshots/station.jpg) Station platform | ![Map](Documentation/Screenshots/map.jpg) Map with legend and filters |
+| ![Inventory](Documentation/Screenshots/inventory.jpg) Backpack | ![Decoration mode](Documentation/Screenshots/decoration.jpg) Decoration mode |
+
+## What is in it
+
+- 15,991 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
+- 447 shops, bars and services under their real public name and at a sourced position, all of which can be entered. 82 more public buildings are named from the outside. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
+- People who sit on terraces, talk, shop, walk the dog or run, more or fewer depending on the place, the hour and the rain.
+- 20 vehicles, dealer, workshop, seven radio stations with original music.
+- 16 homes to rent or buy, with free furniture placement, wall and floor colours.
+- Jobs with levels: courier, food delivery, bus, photography, guided walk, taxi, police. Six missions.
+- Six starting places, a two-minute guide, Spanish and English, keyboard and mouse or gamepad.
+
+## Controls
 
 | Key | Action |
 |---|---|
 | WASD, mouse | Move or drive, look |
-| Shift, Caps Lock, Space, Ctrl | Sprint, hold to stroll, jump or handbrake, crouch |
+| Shift, Space, Ctrl | Sprint, jump or handbrake, crouch |
 | E, F | Interact, enter or leave a vehicle |
-| I or Tab | My things: bag, clothes, reputation, vehicles, homes, work |
-| M | Map: click to set a GPS destination |
-| V, H, L, R, G | Camera, horn, lights, radio, police siren |
-| J | Taxi work, in a car |
-| X | Photo camera, during a photography job or once you own one |
-| Right mouse, left mouse | Aim and fire the Chispa, an invented stunner |
-| T, N | Skip an hour, change the weather |
+| Tab, 1 to 4 | Backpack, quick slots |
+| I | Work, homes, vehicles, reputation |
+| M | Map |
+| R, comma, full stop | Radio on or off, previous and next station |
+| V, H, L, J, G | Camera, horn, lights, taxi, police siren |
+| F11 | Full screen (desktop) |
 
-A standard gamepad also works.
-
-## What is in it
-
-- 15,991 buildings with real footprint, storeys, year and use; facades grown from 15 architectural families and 6 landmark designs.
-- 484 enterable businesses, 16 homes to buy or rent, an auditorium with evening shows, town hall lobby, Casa de Cultura, museum, station, bath house and a walkable bullring.
-- 20 vehicles, a dealer, workshops, a used market.
-- Jobs: taxi, courier, bus route, photography, and a career in a fictional district police force.
-- Six missions, reputation on six axes, a fictional wanted system.
-
-## Repository
-
-| Path | Contents |
-|---|---|
-| `Data/Geographic` | Cached source data: cadastre, OpenStreetMap extract, elevation, orthophoto |
-| `Data/Generated` | World package built from it, business registry, Unreal export |
-| `Tools/GIS` | Source download and world generation |
-| `Tools/Validation` | Comparison of the world with its sources, registry writer |
-| `Tools/AssetPipeline` | Unreal heightmap and city export |
-| `Prototype` | Playable prototype (three.js) |
-| `Game` | Unreal Engine 5 project foundation, not compiled yet |
-| `Tests` | Rule tests, facade repetition, playthrough, systems |
-| `Documentation` | Design, fidelity, registries, performance, licensing |
-
-## Build
+## Build it yourself
 
 ```bash
 pip install -r Tools/requirements.txt
-python Tools/GIS/build_world.py            # sources -> world package
-python Tools/Validation/validate_world.py  # writes the fidelity report
-python Tools/AssetPipeline/export_unreal.py
-cd Prototype && npm install && npm run build
+python Tools/GIS/build_world.py              # sources -> world package
+python Tools/Validation/validate_world.py    # world against its sources
+python Tools/Validation/geography.py         # landmarks, premises, bridges, dashboard
+cd Prototype && npm install && npm run build # Prototype/dist/Puertollano-OpenWorld.html
 npx playwright install chromium && npm test
-node ../Tools/Validation/write_registries.mjs
+cd ../Desktop && npm install && npm run dist # package for the current system
 ```
 
-For Unreal Engine see [Documentation/TechnicalDesign/UNREAL_SETUP.md](Documentation/TechnicalDesign/UNREAL_SETUP.md).
+| Path | Contents |
+|---|---|
+| `Data` | Source extracts, generated world, registries |
+| `Tools` | World generation, validation, Unreal export, release notes |
+| `Prototype` | The game (three.js) |
+| `Desktop` | Desktop program (Electron) |
+| `Game` | Unreal Engine 5 foundation, not compiled |
+| `Tests` | Automated checks |
+| `Documentation` | Design, fidelity, licensing, performance |
+
+How faithful is it? The [fidelity dashboard](Documentation/WorldDesign/FIDELITY_DASHBOARD.md) counts each part against a stated total.
 
 ## Licences
 
-Code: MIT. Data: Dirección General del Catastro (INSPIRE); © OpenStreetMap contributors (ODbL 1.0); MDT05, MDT25 and PNOA CC BY 4.0 scne.es (Instituto Geográfico Nacional). Details in [DATA_SOURCES.md](DATA_SOURCES.md) and [Documentation/Licensing/LICENSING.md](Documentation/Licensing/LICENSING.md).
+Code: MIT. Data: Dirección General del Catastro (INSPIRE); © OpenStreetMap contributors (ODbL 1.0); MDT05, MDT25, PNOA and CartoCiudad CC BY 4.0 scne.es (Instituto Geográfico Nacional); Overture Maps places (CDLA-Permissive 2.0). Details in [DATA_SOURCES.md](DATA_SOURCES.md) and [LICENSING.md](Documentation/Licensing/LICENSING.md).
 
-Independent project, not affiliated with the city council, any police force or any company.
+Independent project. Trade names identify real places and belong to their owners; no company, public body or police force has taken part in it.

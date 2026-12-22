@@ -21,9 +21,23 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P5 Careers and conflict | Partial: reputation, wanted system, police career, four civil jobs, three-mission criminal story with fictional heist and combat | Branching endings, more call types, acts 2 to 4 of the campaign, train travel |
 | P6 Optimisation and polish | Partial: streamed tiles, frame time measured on an RTX 4060 | Measurement at driving speed, occlusion culling, sound check |
 
+## Phase III: real places and distribution
+
+| Priority | State | Missing |
+|---|---|---|
+| P1 Geography and shops | Done: registry with evidence, landmark distances | On-site check by residents; 182 unconfirmed entries |
+| P2 Infrastructure | Done: 111 crossings, ramps, stairs, platforms, markings | Surveyed heights, railway covers, trains |
+| P3 Architecture | Partial: closed shells, large stores, named public buildings | Own facade survey, individual models for hospital, churches and schools |
+| P4 Living city | Done: density, variety, activities | Daily routines, children with adults, public transport users |
+| P5 Player experience | Done: inventory, map, starts, guide, radio, item gestures | Feet on slopes, bags and phone shown more often |
+| P6 Economy | Done: levels, safe payments, decoration | More trades, property upgrades |
+| P7 Production | Done: desktop program, release workflow | Signing, desktop testing on several machines |
+
+Defects: `Documentation/TechnicalDesign/DEFECT_REGISTER.md`.
+
 ## Next
 
-1. Measure frame time while driving fast across tile borders, and on a weaker computer.
+1. Play the Windows build on several desktop computers; measure driving at speed and reduce memory use.
 2. Install Unreal Engine, compile `Game/`, import the landscape and run `APtoCityBuilder` with the cadastral `city.bin`.
 3. Own photographs of twenty facades on the Paseo and of public interiors, with permission where needed.
 4. Campaign act 2: Tote Laguna's delivery outfit, reusing the courier system.
