@@ -1,6 +1,22 @@
 # Changelog
 
-## 0.3.0 (2026-12-22)
+## 0.0.1 alpha (2026-12-22)
+
+First public build. It is an alpha: expect errors, missing details and changes that can make old saves unusable.
+
+- Puertollano and the road to Argamasilla de Calatrava at 1:1 scale, from open data.
+- Walking, driving, traffic, pedestrians, map with GPS, day, night and rain.
+- Shops with their real public names, invented interiors, clothes, food, homes and vehicles.
+- Missions, jobs, police career, reputation and seven radio stations with original music.
+- Programs for Windows, Linux and macOS.
+
+Known problems: driving is stiff, some terrain is rough, some bridges, parking spaces, signs and bus stops are misplaced, and several landmarks are still generic. They are listed in the [defect register](https://github.com/kazah-png/Puertollano-OpenWorld/blob/main/Documentation/TechnicalDesign/DEFECT_REGISTER.md).
+
+## Development milestones before the first release
+
+Internal numbers, never published as downloads.
+
+### Milestone 0.3.0 (2026-12-22)
 
 **World**
 
@@ -28,7 +44,7 @@
 - Automatic builds, self-tests and releases.
 - A graphics driver reset shows a notice that reloads the last autosave.
 
-## 0.2.0 (2026-12-22)
+### Milestone 0.2.0 (2026-12-22)
 
 - Cadastral buildings in both towns, 15 facade families, reference-based landmarks, repetition check.
 - New walking and running animation, materials, first-person cockpit, Ultra preset.
@@ -39,7 +55,7 @@
 - Save format 2 with migration.
 
 
-## 0.1.0 (2026-12-22)
+### Milestone 0.1.0 (2026-12-22)
 
 - World pipeline, validation and Unreal export.
 - Playable browser prototype with three missions.

@@ -1,14 +1,16 @@
+<p align="center"><img src="Documentation/Logo/logo.png" alt="Puertollano: Open World" width="860"></p>
+
 # PUERTOLLANO: OPEN WORLD
 
 An open-world game set in Puertollano (Ciudad Real, Spain) and the road to Argamasilla de Calatrava, at 1:1 scale. Streets, buildings, terrain, railway and shop names come from open data. Characters, interiors, prices and events are invented.
 
 ![Terraces in a pedestrian street of the centre](Documentation/Screenshots/terrace.jpg)
 
-**Status: playable prototype, version 0.3. It is not a finished game.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
+**Status: alpha, version 0.0.1. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/kazah-png/Puertollano-OpenWorld/releases).
+Alpha builds are on the [Releases](https://github.com/kazah-png/Puertollano-OpenWorld/releases) page.
 
 | System | File | Checked on |
 |---|---|---|

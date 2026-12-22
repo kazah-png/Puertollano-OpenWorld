@@ -1,5 +1,7 @@
 # Performance
 
+Numbers 0.2.0 and 0.3.0 are internal milestones; the first public build is 0.0.1.
+
 ## Measured on the target computer (version 0.2.0)
 
 Version 0.3.0 has not been timed on this computer yet. It draws more than 0.2.0, so these figures are a reference, not its result.
