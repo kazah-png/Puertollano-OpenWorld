@@ -44,4 +44,4 @@ def dem(cov, x0, x1, y0, y1, cell, step, name):
     t = get(f'https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId={cov}&format=ArcGrid&subset=x({x0},{x1})&subset=y({y0},{y1})').decode('latin1'); nc, nr = int(re.search(r'ncols\s+(\d+)', t)[1]), int(re.search(r'nrows\s+(\d+)', t)[1]); body = t[t.index('\n', t.index('cellsize')) + 1:].split('\n--wcs')[0]
     h = np.array(body.split()[:nc * nr], np.float32).reshape(nr, nc)[:nr // step * step, :nc // step * step]; h = h.reshape(h.shape[0] // step, step, -1, step).mean((1, 3)); np.savez_compressed(OUT / f'{name}.npz', h=np.round(h * 20) / 20, x0=x0, y0=y0, cell=cell * step)
 if __name__ == '__main__':
-    osm(); dem('Elevacion25830_5', 401000, 409000, 4279000, 4289500, 5, 2, 'dem10'); dem('Elevacion25830_25', 398000, 410000, 4278000, 4290000, 25, 1, 'dem25'); print('Sources refreshed in', OUT)
+    osm(); dem('Elevacion25830_5', 401000, 409000, 4279000, 4289500, 5, 1, 'dem5'); dem('Elevacion25830_25', 398000, 410000, 4278000, 4290000, 25, 1, 'dem25'); print('Sources refreshed in', OUT)
