@@ -1,6 +1,8 @@
 # Performance
 
-## Measured on the target computer
+## Measured on the target computer (version 0.2.0)
+
+Version 0.3.0 has not been timed on this computer yet. It draws more than 0.2.0, so these figures are a reference, not its result.
 
 RTX 4060, Chromium with Direct3D 11, 1920 x 1080, build cdc98a7, 2026-12-22. Time per frame in milliseconds, median and 95th percentile of 90 frames while turning the camera on foot, simulation included. Each frame waits for the GPU to finish, so real play should not be slower because of this method.
 
@@ -14,24 +16,26 @@ RTX 4060, Chromium with Direct3D 11, 1920 x 1080, build cdc98a7, 2026-12-22. Tim
 
 All values are under the 16.7 ms needed for 60 fps. Resolution scale was 1 in every preset; High and Ultra draw more pixels on screens with display scaling. Not measured: fast driving, where tiles are built while moving, and long sessions.
 
-## Scene load
+## Scene load (version 0.3.0)
 
 Scene load per preset, counted in automated captures at 11:00, shadow pass included. Draw calls / million triangles:
 
-| Place | Low | Medium | High | Ultra |
-|---|---|---|---|---|
-| Paseo de San Gregorio | 817 / 1.8 | 1026 / 2.5 | 1194 / 3.0 | 1474 / 3.9 |
-| Plaza de la Constitución | 464 / 2.2 | 616 / 2.8 | 721 / 3.7 | 772 / 4.0 |
-| Residential street | 809 / 1.6 | 979 / 2.2 | 1137 / 2.9 | 1394 / 3.7 |
-| PAU | 521 / 2.1 | 644 / 2.7 | 770 / 3.1 | 831 / 3.3 |
-| N-420 | 701 / 0.8 | 936 / 1.3 | 1190 / 1.9 | 1577 / 2.1 |
-| Argamasilla centre | 1194 / 1.5 | 1307 / 1.9 | 1496 / 2.3 | 1970 / 3.2 |
+| Place | Medium | High | Ultra |
+|---|---|---|---|
+| Paseo de San Gregorio | 927 / 3.9 | 1088 / 4.3 | 1281 / 6.3 |
+| Plaza de la Constitución | 754 / 3.4 | 878 / 4.2 | 996 / 4.7 |
+| Residential street | 679 / 1.6 | 747 / 1.8 | 848 / 2.3 |
+| PAU | 1241 / 3.4 | 1455 / 4.0 | 1884 / 4.9 |
+| N-420 | 878 / 0.9 | 1082 / 1.2 | 1409 / 1.4 |
+| Argamasilla centre | 797 / 1.8 | 913 / 1.9 | 1087 / 2.1 |
+
+Against 0.2.0, the PAU and the main squares draw more; the residential street and Argamasilla draw less. Game logic alone, without drawing, took 2.2 ms per frame at map position (-60, -160) with 47 pedestrians, on the test server.
 
 What changes between presets: resolution scale, shadow map size and reach, view distance, distance of facade geometry, ground texture size, traffic and pedestrian counts.
 
 City tiles are built one at a time as the player moves. Interiors are built on first entry and kept.
 
-Target of 60 fps at 1080p on an RTX 4060: met in the standing measurements above, still to verify at driving speed.
+Target of 60 fps at 1080p on an RTX 4060: met by 0.2.0 standing still. To be verified for 0.3.0, standing and driving.
 
 ## Memory
 

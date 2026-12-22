@@ -70,5 +70,13 @@ jobs:
         with: { pattern: 'build-*', path: dist, merge-multiple: true }
       - run: cd dist && ls -la && sha256sum Puertollano-OpenWorld-v* > SHA256SUMS.txt && cat SHA256SUMS.txt
       - run: node Tools/Release/notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "Puertollano Open World ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+      - name: Create the release, or fill the one made together with the tag on the website
+        run: |
+          TITLE="Puertollano Open World ${GITHUB_REF_NAME#v}"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$TITLE" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "$TITLE" --notes-file notes.md --verify-tag
+          fi
         env: { GH_TOKEN: '${{ github.token }}' }

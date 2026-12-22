@@ -31,6 +31,6 @@ A passing self-test on a server says nothing about graphics drivers or frame rat
 
 1. Set the version in `Desktop/package.json` and `Prototype/package.json`, and write its section in `CHANGELOG.md`.
 2. Run the `desktop` workflow by hand and read the self-tests.
-3. Push the tag `vX.Y.Z`. The workflow builds, tests, writes `SHA256SUMS.txt` and publishes the release. It stops if the tag and the version differ or any test fails.
+3. Push the tag `vX.Y.Z`, or create the release with that new tag on the GitHub website. The workflow builds, tests, writes `SHA256SUMS.txt` and publishes the release. It stops if the tag and the version differ or any test fails.
 
 Binaries are never committed. No paid service or signing certificate is used.
