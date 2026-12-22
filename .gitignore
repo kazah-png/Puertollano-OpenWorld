@@ -26,3 +26,7 @@ Tests/last_run_world.json
 Prototype/dist/
 Data/OwnerPhotos/
 Tests/last_run_services.json
+Tests/last_run_phase5.json
+# Personal notes for editors and assistants stay on each machine
+CLAUDE.md
+AGENTS.md
