@@ -4,7 +4,7 @@ export class Sheet {
   constructor(hooks) { this.h = hooks; this.open_ = false; }
   /** spec(): {title, sub, tabs:[{t,on,fn}], rows:[{t,d,p,sw,btn:[{t,fn,off,main}],q}], side:[{h|p|kv|btn}], empty}. Called again after every action. */
   open(spec) { this.spec = spec; this.open_ = true; this.h.open(); this.draw(); }
-  button(o) { const b = el('button', o.main ? 'main' : '', o.t); b.disabled = !!o.off; if (o.aria) b.setAttribute('aria-label', o.aria); b.onclick = () => { this.h.click(); o.fn(); if (this.open_) this.draw(); }; return b; }
+  button(o) { const b = el('button', o.main ? 'main' : '', o.t); b.disabled = !!o.off; if (o.aria) b.setAttribute('aria-label', o.aria); b.onclick = () => { if (b.spent) return; b.spent = 1; this.h.click(); o.fn(); if (this.open_) this.draw(); else b.spent = 0; }; return b; }
   draw() {
     const S = this.spec(), r = $('#sheet'), keep = r.querySelector('.rows')?.scrollTop || 0, fi = [...r.querySelectorAll('button')].indexOf(document.activeElement); r.innerHTML = ''; const m = el('div', 'main_'); const hd = el('div', 'hd'); hd.append(el('h2', '', S.title)); if (S.sub) hd.append(el('p', '', S.sub)); m.append(hd);
     if (S.tabs) { const t = el('div', 'tabs'); for (const q of S.tabs) { const b = this.button(q); if (q.on) b.classList.add('on'); b.setAttribute('aria-pressed', !!q.on); t.append(b); } m.append(t); }
