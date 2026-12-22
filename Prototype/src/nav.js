@@ -1,0 +1,20 @@
+// Graph routing over the reconstructed road network, plus turn instructions.
+import { nearestEdge, edgePoint, wrapPi, FLAG } from './data.js';
+export class Nav {
+  constructor(W) { this.W = W; this.adj = W.nodes.map(() => []); for (const e of W.edges) { if (e.c > 9) continue; const v = Math.max(e.c === 9 ? 12 : e.v, 12) / 3.6 * (e.c >= 6 && e.c < 9 ? .75 : .9), t = e.len / v + 1.2; this.adj[e.a].push([e.b, t, e, 1]); if (!e.one) this.adj[e.b].push([e.a, t, e, -1]); } this.drive = e => e.c < 10; }
+  route(x, z, tx, tz) {
+    const A = nearestEdge(x, z, this.drive, 6), B = nearestEdge(tx, tz, e => e.c < 9, 8) || nearestEdge(tx, tz, this.drive, 12); if (!A || !B) return null; const N = this.W.nodes, n = N.length, g = new Float64Array(n).fill(1e18), from = new Array(n), heap = []; const H = i => Math.hypot(N[i][0] - tx, N[i][1] - tz) / 34;
+    const push = (f, i) => { let c = heap.length; heap.push([f, i]); while (c) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } }, pop = () => { const r = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let c = 0; for (;;) { let m = c, a = 2 * c + 1; if (a < heap.length && heap[a][0] < heap[m][0]) m = a; if (a + 1 < heap.length && heap[a + 1][0] < heap[m][0]) m = a + 1; if (m === c) break; [heap[m], heap[c]] = [heap[c], heap[m]]; c = m; } } return r; };
+    const st = [[A.e.b, A.e.len - A.s]]; if (!A.e.one) st.push([A.e.a, A.s]); for (const [i, d] of st) { g[i] = d / 9; push(g[i] + H(i), i); } const goals = new Set([B.e.a]); if (!B.e.one) goals.add(B.e.b); let end = -1; const seen = new Uint8Array(n);
+    if (A.e === B.e && (!A.e.one || B.s >= A.s)) return this.finish([{ e: A.e, d: B.s >= A.s ? 1 : -1, s0: A.s, s1: B.s }]);
+    while (heap.length) { const [, i] = pop(); if (seen[i]) continue; seen[i] = 1; if (goals.has(i)) { end = i; break; } for (const [j, t, e, d] of this.adj[i]) if (g[i] + t < g[j]) { g[j] = g[i] + t; from[j] = [i, e, d]; push(g[j] + H(j), j); } } if (end < 0) return null;
+    const legs = []; let i = end; while (from[i]) { const [p, e, d] = from[i]; legs.unshift({ e, d, s0: d > 0 ? 0 : e.len, s1: d > 0 ? e.len : 0 }); i = p; } legs.unshift({ e: A.e, d: i === A.e.b ? 1 : -1, s0: A.s, s1: i === A.e.b ? A.e.len : 0 }); legs.push({ e: B.e, d: end === B.e.a ? 1 : -1, s0: end === B.e.a ? 0 : B.e.len, s1: B.s }); return this.finish(legs);
+  }
+  finish(legs) {
+    const pts = [], turns = []; let len = 0, eta = 0, prev = null; const q = {};
+    for (const L of legs) { const n = Math.max(1, Math.ceil(Math.abs(L.s1 - L.s0) / 8)); const a = { ...edgePoint(L.e, L.s0 + (L.s1 - L.s0) * .02, L.d, 0, q) }; if (prev) { const t = wrapPi(Math.atan2(a.dx, a.dz) - prev.a); if (L.e.f & FLAG.ROUNDABOUT && !(prev.e.f & FLAG.ROUNDABOUT)) turns.push({ at: len, k: 'round', name: '' }); else if (!(L.e.f & FLAG.ROUNDABOUT) && prev.e.f & FLAG.ROUNDABOUT) { const r = turns.at(-1); if (r?.k === 'round') r.name = L.e.name; } else if (Math.abs(t) > .55 && !(L.e.f & FLAG.ROUNDABOUT)) turns.push({ at: len, k: t > 0 ? 'left' : 'right', name: L.e.name }); } for (let i = 0; i <= n; i++) { const p = edgePoint(L.e, L.s0 + (L.s1 - L.s0) * i / n, L.d, 0, q); const k = pts.length; if (k && Math.hypot(p.x - pts[k - 1].x, p.z - pts[k - 1].z) < .05) continue; if (k) len += Math.hypot(p.x - pts[k - 1].x, p.z - pts[k - 1].z); pts.push({ x: p.x, z: p.z, s: len }); } eta += Math.abs(L.s1 - L.s0) / (Math.max(L.e.v, 15) / 3.6 * .8); const e = edgePoint(L.e, L.s1 - (L.s1 - L.s0) * .02, L.d, 0, q); prev = { e: L.e, a: Math.atan2(e.dx, e.dz) }; }
+    return { pts, turns, len, eta, i: 0 };
+  }
+  /** Progress along the active route and the distance from it. */
+  track(r, x, z) { let b = 1e9, bi = r.i; for (let i = Math.max(0, r.i - 6); i < Math.min(r.pts.length, r.i + 40); i++) { const d = Math.hypot(r.pts[i].x - x, r.pts[i].z - z); if (d < b) { b = d; bi = i; } } r.i = bi; r.left = r.len - r.pts[bi].s; r.off = b; r.next = r.turns.find(t => t.at > r.pts[bi].s + 4); return r; }
+}

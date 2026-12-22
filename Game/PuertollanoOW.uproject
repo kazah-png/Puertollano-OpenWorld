@@ -1,0 +1,12 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Games",
+	"Description": "PUERTOLLANO: OPEN WORLD",
+	"Modules": [ { "Name": "PuertollanoOW", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": [ "Engine" ] } ],
+	"Plugins": [
+		{ "Name": "GeometryScripting", "Enabled": true },
+		{ "Name": "ChaosVehiclesPlugin", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true }
+	]
+}

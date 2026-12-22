@@ -1,0 +1,19 @@
+{
+ "file": "heightmap_1009.r16",
+ "size": 1009,
+ "location_cm": {
+  "x": -371300.0,
+  "y": -639000.0,
+  "z": 0.0
+ },
+ "scale": {
+  "x": 1000,
+  "y": 1000,
+  "z": 200.0
+ },
+ "datum_m": 600.0,
+ "attribution": [
+  "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+  "MDT05/MDT25 CC BY 4.0 scne.es (Instituto Geogr\u00e1fico Nacional)"
+ ]
+}

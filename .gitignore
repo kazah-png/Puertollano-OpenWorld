@@ -1,0 +1,18 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+# Tools
+node_modules/
+__pycache__/
+*.pyc
+.env
+Tests/last_run.json
+# The compressed copy is committed
+Data/Geographic/osm_extract.json

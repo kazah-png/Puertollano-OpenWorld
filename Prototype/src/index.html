@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puertollano: Open World</title><meta name="claude:search" content="A playable open-world driving and walking game set in Puertollano, Spain, rebuilt from real street, building and terrain data. The player explores the Paseo and Fuente Agria on foot, drives the real road to Argamasilla de Calatrava, follows GPS routes, takes missions and taxi fares. Third-person 3D city sandbox with traffic, pedestrians, day and night.">
+<style>
+/*FONTS*/
+:root{--coal:#14171a;--coal2:#1e2326;--agria:#c9552c;--lamp:#f3b43f;--bone:#ece6da;--mute:#a3a79f;--line:rgba(236,230,218,.16);--fs:1}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--coal);color:var(--bone);font:400 calc(15px*var(--fs))/1.45 Saira,system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+h1,h2,h3,.cond{font-family:"Saira Condensed",Saira,sans-serif;font-weight:800;line-height:.95}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-align:left}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.scr{position:fixed;inset:0;display:none;z-index:20}.scr.on{display:flex}
+#load{background:var(--coal);flex-direction:column;justify-content:flex-end;padding:8vmin}#load h1{font-size:min(15vw,190px);color:var(--bone)}#load .bar{height:6px;background:var(--coal2);margin-top:28px;width:min(620px,100%)}#load .bar i{display:block;height:100%;width:0;background:var(--agria);transition:width .25s}#load p{margin-top:12px;color:var(--mute)}
+#menu{background:linear-gradient(90deg,rgba(14,17,19,.92) 0,rgba(14,17,19,.7) 34%,rgba(14,17,19,0) 66%);padding:6vmin 7vmin;flex-direction:column;justify-content:space-between}
+.brand{display:flex;gap:22px;align-items:flex-end}.brand svg{height:min(17vw,132px);width:auto;flex:none}.brand h1{font-size:min(11vw,118px)}.brand h1 small{display:block;font-size:.31em;font-weight:700;color:var(--lamp);margin-top:.12em}
+.list{display:flex;flex-direction:column;gap:2px;width:min(360px,84vw)}.list button{font:700 calc(25px*var(--fs))/1.1 "Saira Condensed";padding:9px 14px 9px 0;color:var(--bone);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px}.list button:hover,.list button:focus-visible{color:var(--lamp);padding-left:12px;border-color:var(--agria)}.list button small{font:400 13px Saira;color:var(--mute)}.list button[disabled]{opacity:.35;pointer-events:none}
+.foot{color:var(--mute);font-size:13px;max-width:70ch}
+#pane{background:rgba(14,17,19,.9);padding:6vmin 7vmin;overflow:auto;flex-direction:column;gap:26px}#pane h2{font-size:52px}#pane .body{max-width:780px;display:grid;gap:12px}#pane p,#pane li{max-width:68ch}#pane a{color:var(--lamp)}
+.row{display:grid;grid-template-columns:minmax(150px,1fr) 1.4fr;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.row input[type=range]{width:100%;accent-color:var(--agria)}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:6px 14px;border:1px solid var(--line);border-radius:3px}.seg button.on{background:var(--agria);border-color:var(--agria);color:#fff}
+kbd{font:600 13px Saira;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:2px 8px;background:var(--coal2);white-space:nowrap}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5;display:none;text-shadow:0 1px 3px rgba(0,0,0,.65)}#hud.on{display:block}
+#mini{position:absolute;left:26px;bottom:26px;width:228px}#mini canvas{width:228px;height:166px;display:block;border-radius:5px;box-shadow:0 0 0 2px rgba(20,23,26,.85),0 8px 26px rgba(0,0,0,.35)}
+#plate{margin-top:9px;background:#f1eee4;color:#1f3f7a;border:2px solid #1f3f7a;outline:2px solid #f1eee4;border-radius:3px;padding:3px 10px;font:700 17px/1.2 "Saira Condensed";text-shadow:none;width:max-content;max-width:228px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{height:5px;background:rgba(20,23,26,.7);margin-top:7px;border-radius:2px;overflow:hidden}.stat i{display:block;height:100%;background:#7fae72}.stat.s i{background:#d9d2c0}
+#top{position:absolute;right:28px;top:22px;text-align:right}#cash{font:800 38px/1 "Saira Condensed";font-variant-numeric:tabular-nums}#clock{font:700 21px/1.3 "Saira Condensed";color:var(--lamp);font-variant-numeric:tabular-nums}
+#obj{position:absolute;left:28px;top:22px;max-width:380px}#obj h3{font-size:24px;color:var(--lamp)}#obj p{font-size:calc(16px*var(--fs));margin-top:5px}#obj .t{font:800 34px "Saira Condensed";font-variant-numeric:tabular-nums}
+#spd{position:absolute;right:30px;bottom:24px;text-align:right;display:none}#spd b{font:800 92px/.8 "Saira Condensed";font-variant-numeric:tabular-nums}#spd span{font:700 20px "Saira Condensed";color:var(--mute);margin-left:6px}#rpm{height:7px;width:210px;background:rgba(20,23,26,.7);margin:12px 0 5px auto;border-radius:2px;overflow:hidden}#rpm i{display:block;height:100%;background:var(--lamp);width:0}#gear{font:700 17px "Saira Condensed"}
+#gps{position:absolute;left:50%;top:22px;transform:translateX(-50%);background:rgba(20,23,26,.84);border-radius:5px;padding:9px 18px 9px 12px;display:none;gap:13px;align-items:center;text-shadow:none}#gps svg{width:34px;height:34px;stroke:var(--lamp);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}#gps b{font:800 26px/1 "Saira Condensed"}#gps small{display:block;color:var(--mute);font-size:13px}
+#prompt{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);background:rgba(20,23,26,.84);padding:8px 16px;border-radius:5px;display:none;align-items:center;gap:10px;text-shadow:none;white-space:nowrap}#prompt i{position:absolute;left:0;bottom:0;height:3px;background:var(--lamp);width:0}
+#sub{position:absolute;left:50%;bottom:8.5%;transform:translateX(-50%);width:min(720px,54vw);text-align:center;font-size:calc(20px*var(--fs));text-wrap:balance}#sub b{color:var(--lamp);font-weight:600}
+#toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}#toast.on{opacity:1}#toast h2{font-size:64px}#toast p{font-size:19px}
+#dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px;border-radius:50%;background:rgba(236,230,218,.75);display:none}
+#fade{position:fixed;inset:0;background:#0b0d0e;opacity:0;pointer-events:none;transition:opacity .28s;z-index:10}#fade.on{opacity:1}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:11}
+#mapS{background:#d8d0bd}#mapS canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}#mapS .cap{position:absolute;left:28px;top:22px;color:#1c2022;max-width:360px;pointer-events:none}#mapS .cap h2{font-size:50px}#mapS .side{position:absolute;right:22px;top:22px;bottom:22px;width:240px;overflow:auto;background:var(--coal);border-radius:5px;padding:12px 14px}#mapS .side button{display:block;width:100%;padding:7px 0;border-bottom:1px solid var(--line)}#mapS .side button:hover{color:var(--lamp)}#mapS .side h3{font-size:22px;margin:4px 0 6px;color:var(--lamp)}
+#clk{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:rgba(20,23,26,.84);padding:7px 14px;border-radius:5px;display:none}
+#perf{position:absolute;right:28px;top:120px;font:600 13px/1.5 Saira;text-align:right;display:none}
+@media (max-width:820px){#mini,#mini canvas{width:158px}#mini canvas{height:118px}#spd b{font-size:60px}#mapS .side{width:170px}#sub{width:84vw;bottom:26%}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Puertollano: Open World"></canvas>
+<div id="hud"><div id="obj"></div><div id="top"><div id="cash"></div><div id="clock"></div></div><div id="gps"></div><div id="dot"></div><div id="toast"></div><div id="prompt"></div><div id="sub" role="status"></div><div id="clk"></div><pre id="perf"></pre>
+<div id="mini"><canvas width="456" height="332"></canvas><div class="stat"><i id="hp"></i></div><div class="stat s"><i id="st"></i></div><div id="plate"></div></div>
+<div id="spd"><b id="kmh">0</b><span id="ku">km/h</span><div id="rpm"><i></i></div><div id="gear"></div></div></div>
+<div id="fade"></div><div id="flash"></div>
+<div id="menu" class="scr"><div class="brand">
+<svg viewBox="0 0 86 120" fill="none" stroke="#c9552c" stroke-width="5" stroke-linecap="square"><path d="M14 116 30 34h26l16 82M20 86h46M25 60h36M20 86l41-26M66 86 25 60M56 34l26 82"/><circle cx="43" cy="19" r="14" stroke="#f3b43f"/><path d="M43 5v28M29 19h28M33 9l20 20M53 9 33 29" stroke="#f3b43f" stroke-width="2.5"/></svg>
+<h1>PUERTOLLANO<small>OPEN WORLD</small></h1></div><nav class="list" id="mlist"></nav><p class="foot" id="mfoot"></p></div>
+<div id="pane" class="scr"><h2></h2><div class="body"></div></div>
+<div id="mapS" class="scr"><canvas></canvas><div class="cap"><h2></h2><p></p></div><div class="side"></div></div>
+<div id="load" class="scr on"><h1>PUERTOLLANO</h1><div class="bar"><i></i></div><p></p></div>
+<script>/*DATA*/</script><script type="module">/*CODE*/</script></body></html>
