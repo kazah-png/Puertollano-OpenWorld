@@ -1,9 +1,14 @@
-# Desktop builds. A tag vX.Y.Z builds, tests and publishes a release; a manual run only builds and tests.
+# Desktop builds. A tag vX.Y.Z builds, tests and publishes a release. A manual run only builds and tests, unless it names
+# an existing tag: then it builds that exact tag and fills its release, for when the run of the tag itself failed.
 name: desktop
 on:
   push: { tags: ['v*.*.*'] }
   workflow_dispatch:
+    inputs:
+      tag: { description: 'Existing tag whose release must be filled (empty: only build and test)', required: false, default: '' }
 permissions: { contents: read }
+env:
+  TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}
 jobs:
   build:
     name: Build ${{ matrix.name }}
@@ -17,12 +22,13 @@ jobs:
           - { name: Linux x64, os: ubuntu-latest, flag: --linux, smoke: 'xvfb-run -a release/linux-unpacked/puertollano-openworld --no-sandbox' }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.tag || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Tag matches the version of the game
-        if: startsWith(github.ref, 'refs/tags/')
+        if: env.TAG != ''
         shell: bash
-        run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./Desktop/package.json').version")"
+        run: test "${TAG#v}" = "$(node -p "require('./Desktop/package.json').version")"
       - run: npm install && npm run build
         working-directory: Prototype
       - run: npm install && npm run dist -- ${{ matrix.flag }}
@@ -45,12 +51,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.tag || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Tag matches the version of the game
-        if: startsWith(github.ref, 'refs/tags/')
+        if: env.TAG != ''
         shell: bash
-        run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./Desktop/package.json').version")"
+        run: test "${TAG#v}" = "$(node -p "require('./Desktop/package.json').version")"
       - run: npm install && npm run build
         working-directory: Prototype
       - run: npm install && npm run dist -- --mac
@@ -83,43 +90,47 @@ jobs:
       - run: ${{ matrix.get }}
       - uses: actions/download-artifact@v4
         with: { name: build-Linux, path: dl }
-      - run: mkdir game && tar xzf dl/*.tar.gz -C game --strip-components=1 && xvfb-run -a game/puertollano-openworld --no-sandbox --smoke-test
+      # No graphics card here. Debian 12 always ran out of the 7 minutes and Ubuntu 22.04 sometimes did, while Fedora and Arch need 2.
+      # The likely reason is the software OpenGL of the older Mesa, so all four use SwiftShader, which comes with the game.
+      - run: mkdir game && tar xzf dl/*.tar.gz -C game --strip-components=1 && xvfb-run -a game/puertollano-openworld --no-sandbox --use-gl=angle --use-angle=swiftshader --smoke-test
         env: { SMOKE_OUT: smoke }
   release:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/')
+    if: inputs.tag || startsWith(github.ref, 'refs/tags/')
     needs: [build, distros]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.tag || github.ref }}' }
       - uses: actions/download-artifact@v4
         with: { pattern: 'build-*', path: dist, merge-multiple: true }
       - run: cd dist && ls -la && sha256sum Puertollano-OpenWorld-v* > SHA256SUMS.txt && cat SHA256SUMS.txt
-      - run: node Tools/Release/notes.mjs "${GITHUB_REF_NAME#v}" > notes.md
+      - run: node Tools/Release/notes.mjs "${TAG#v}" > notes.md
       - name: Create the release, or fill the one made together with the tag on the website
         run: |
-          V="${GITHUB_REF_NAME#v}"; TITLE="Puertollano: Open World $V"; PRE=""
+          V="${TAG#v}"; TITLE="Puertollano: Open World $V"; PRE=""
           case "$V" in 0.*) TITLE="$TITLE (alpha)"; PRE="--prerelease";; esac
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
-            gh release edit "$GITHUB_REF_NAME" --title "$TITLE" --notes-file notes.md $PRE
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file notes.md $PRE
           else
-            gh release create "$GITHUB_REF_NAME" dist/* --title "$TITLE" --notes-file notes.md $PRE --verify-tag
+            gh release create "$TAG" dist/* --title "$TITLE" --notes-file notes.md $PRE --verify-tag
           fi
         env: { GH_TOKEN: '${{ github.token }}' }
   release-macos:
     name: Add macOS to the release
-    if: startsWith(github.ref, 'refs/tags/')
+    if: inputs.tag || startsWith(github.ref, 'refs/tags/')
     needs: [macos, release]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.tag || github.ref }}' }
       - uses: actions/download-artifact@v4
         with: { name: build-macOS, path: dist }
       - run: |
-          gh release download "$GITHUB_REF_NAME" -p SHA256SUMS.txt -D sums
+          gh release download "$TAG" -p SHA256SUMS.txt -D sums
           cd dist && { grep -v -- '-macOS-' ../sums/SHA256SUMS.txt; sha256sum Puertollano-OpenWorld-v*; } > SHA256SUMS.txt
-          gh release upload "$GITHUB_REF_NAME" Puertollano-OpenWorld-v* SHA256SUMS.txt --clobber
+          gh release upload "$TAG" Puertollano-OpenWorld-v* SHA256SUMS.txt --clobber
         env: { GH_TOKEN: '${{ github.token }}' }
