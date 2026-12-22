@@ -4,13 +4,31 @@
 
 First public build. It is an alpha: expect errors, missing details and changes that can make old saves unusable.
 
-- Puertollano and the road to Argamasilla de Calatrava at 1:1 scale, from open data.
-- Walking, driving, traffic, pedestrians, map with GPS, day, night and rain.
-- Shops with their real public names, invented interiors, clothes, food, homes and vehicles.
-- Missions, jobs, police career, reputation and seven radio stations with original music.
-- Programs for Windows, Linux and macOS.
+**World**
 
-Known problems: driving is stiff, some terrain is rough, some bridges, parking spaces, signs and bus stops are misplaced, and several landmarks are still generic. They are listed in the [defect register](https://github.com/kazah-png/Puertollano-OpenWorld/blob/main/Documentation/TechnicalDesign/DEFECT_REGISTER.md).
+- Puertollano and the road to Argamasilla de Calatrava at 1:1 scale, from open data.
+- Levelled streets, smooth roundabouts, continuous railway in its cuttings, the red bridge and the viaduct behind the Paseo as single structures.
+- Own models: churches of Gracia and Santa Bárbara, stadium, hospital roof and porch, new hospital, bandstand, floral clock with working hands, obelisk and lion fountains.
+- Trees where the aerial photograph shows them, varied fences, signs by junction, 134 bus stops with their names, park lamps.
+- 448 shops, bars and services, most with their real public name; interiors are invented.
+
+**Game**
+
+- New driving: three presets, damage by part, fuel and petrol stations, door animation, jumping out of a moving car.
+- Character editor, a man by default. Keys can be changed.
+- Three bus lines you can ride, fire and ambulance shifts, sports halls, pools and football at the stadium.
+- Walking, traffic, pedestrians, map with GPS, day, night and rain, missions, jobs, police career, homes, seven radio stations with original music.
+- F4 inspector to report defects.
+
+**Known problems**
+
+- 57 short steps remain on steep tracks and road joints.
+- Fire station, police building, petrol canopies and Pilancón are our own design until photographs arrive.
+- The position of the Pasaje del Bosque and of the Calle Los Navarros bazaar is not confirmed. Barrio Moderno could not be located.
+- Bus routes are approximate and their timetable is invented.
+- It has not been timed on a desktop graphics card, and the Windows build has only been tested on Windows Server.
+
+All of them are in the [defect register](https://github.com/kazah-png/Puertollano-OpenWorld/blob/main/Documentation/TechnicalDesign/DEFECT_REGISTER.md).
 
 ## Development milestones before the first release
 

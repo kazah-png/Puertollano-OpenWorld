@@ -39,6 +39,20 @@ City tiles are built one at a time as the player moves. Interiors are built on f
 
 Target of 60 fps at 1080p on an RTX 4060: met by 0.2.0 standing still. To be verified for 0.3.0, standing and driving.
 
+## Scene load (version 0.0.1)
+
+Same method for both builds, High preset at 18:00, turned the same way, shadow pass included, on the test server. The method differs from the table above, so compare only the two columns here. Draw calls / million triangles:
+
+| Place | 0.3.0 | 0.0.1 |
+|---|---|---|
+| Paseo de San Gregorio | 1562 / 4.4 | 1941 / 5.9 |
+| Hospital | 732 / 2.9 | 905 / 6.6 |
+| Stadium | 770 / 2.1 | 921 / 4.5 |
+| Plaza de la Constitución | 1685 / 5.5 | 2084 / 6.8 |
+| N-420 | 1217 / 2.6 | 1437 / 5.2 |
+
+It draws more: 15,000 trees more than 0.3.0, detailed car bodies and handmade places. Detailed trees now end at 180 m on High instead of 480 m. Start-up rose from 5 to 13 seconds on the test server, because streets are levelled and the placement rules run while loading. Frame time on the RTX 4060 has not been measured for this version.
+
 ## Memory
 
 About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, read once during the systems test with software rendering at the low preset. Reducing it is pending: the city keeps every built tile in memory.

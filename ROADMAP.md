@@ -33,6 +33,21 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P6 Economy | Done: levels, safe payments, decoration | More trades, property upgrades |
 | P7 Production | Done: desktop program, release workflow | Signing, desktop testing on several machines |
 
+## Phase IV: playability and recognisable places
+
+| Priority | State | Missing |
+|---|---|---|
+| P0 Critical defects | Done | 57 short steps on tracks and joints |
+| P1 Driving and vehicles | Done: handling, damage, fuel, boarding, bailing out | Timing and feel on a desktop computer |
+| P2 Infrastructure | Done: railway, viaduct, red bridge, roundabouts, bays, signs | Photographs of five bridges |
+| P3 Public spaces | Partial: Paseo, churches, stadium, Pilancón | Las Pocitas and fairground details, exact passage |
+| P4 Services | Done: hospital, fire, ambulance, buses, halls, football | More call types, exact bus routes |
+| P5 Visual fidelity | Partial: vegetation, fences, night light | Barrio Moderno, surveyed facades |
+| P6 Character | Done: editor, body shape, heading | More clothes and hair |
+| P7 Checks | Done: whole-map suite and report | Desktop hardware |
+
+Photographs needed: `Documentation/WorldDesign/SOLICITUD_FOTOS.md`.
+
 Defects: `Documentation/TechnicalDesign/DEFECT_REGISTER.md`.
 
 ## Next

@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-12-22, phase IV
+
+- The disappearing car was a buffer limit: 120 instances per model, with the player's car added last. Buffers grow now, and vehicles left behind stay.
+- Handling moved to `handling.js`, without three.js, and is tested in Node. The front tyres lost 65 % of their grip at full throttle; that was the dead steering.
+- Corrections by hand live in `Data/Overrides`, apart from the generated data. `placement.js` applies them and every placement rule at load, and keeps a log.
+- The railway profile had spikes of up to 20 m where pieces of track meet. A gradient limit removes them, keeping headroom over streets and paths. Cuttings are dug where the terrain covered the track.
+- Street levelling: samples with less than 2 % cross slope went from 51 % to 88 %.
+- 28,000 trees were first added from the aerial photograph, too many. Asking for a wider crown and more spacing left 16,600, of which those in the way are removed.
+- Bus lines are built from the official stops and closed over the road graph, always on the right-hand side.
+- Pushing the release tag is refused from the build session, so the first release needs one click by the owner. The workflow fills it.
+
+### Decisions
+
+- Whoever plays is a man by default; saves from before keep the woman they were played with.
+- A place reported by the owner but absent from open sources gets a neutral sign and stays `UNVERIFIED`.
+- The hospital being built is shown finished outside and closed, because its opening has been announced for 2027.
+
 ## 2026-12-22, phase III
 
 - The owner's report of a compressed centre was right about the feeling and the cause was not scale. Distances matched to 0.03 %; the 330 invented shop names, taken from local place names and scattered at random, were moving the landmarks in the reader's head. They are gone.

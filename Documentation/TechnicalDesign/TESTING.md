@@ -5,13 +5,16 @@
 | Rules | `node ../Tests/unit.mjs` | Gait, checkout, stock, opening hours, resale, heat, reputation, career |
 | Facades | `node ../Tests/facade_diversity.mjs` | Repetition between neighbouring buildings |
 | Playthrough | `node ../Tests/playthrough.mjs` | Mission 1 played with simulated keys, saves, bar, traffic, missions 2 and 3, taxi |
-| Systems | `node ../Tests/systems.mjs` | Doors, every interior, shop, clothes, home, dealer, workshop, 20 vehicles, jobs, police, pursuit, combat, heist, bullring, street sweep, oncoming traffic, save migration |
+| Systems | `node ../Tests/systems.mjs` | Doors, every interior, shop, clothes, home, dealer, workshop, 22 vehicles, jobs, police, pursuit, combat, heist, bullring, street sweep, oncoming traffic, save migration |
 | Phase III | `node ../Tests/world.mjs` | Wall and roof rays, bridges and underpasses, premises, pedestrians, radio levels, inventory, map, starts, decoration, payments, job levels |
+| Handling | `node ../Tests/handling.mjs` | Steering, grip under throttle, presets, damage, fuel, collisions between masses; no browser |
+| Services | `node ../Tests/services.mjs` | Boarding, vehicles left behind, bailing out, fuel, repair by part, bus lines, fire and ambulance shifts, football, passage, character, key remapping, inspector, pedestrians’ heading |
+| Placement | `node ../Tests/placement.mjs` | Whole map: trees, lamps, signs, bays, stops, road surface, railway, bridges, fences, routes between the places named by the owner, street width. Writes `Data/Generated/placement_report.json` |
 | World | `python ../Tools/Validation/validate_world.py` | Geography against its sources |
 | Places | `python ../Tools/Validation/geography.py` | Landmark distances, premises, clearances, terrain patches; writes the dashboard |
 | Desktop | packaged program with `--smoke-test` | Picture, sound, saves |
 
-`npm test` runs the first five. `CHROME_PATH` may point to a Chromium binary. Add `--shots dir` to the browser suites for screenshots.
+`npm test` runs every Node suite. `CHROME_PATH` may point to a Chromium binary. Add `--shots dir` to the browser suites for screenshots.
 
 The browser suites render in software and step time by hand. They prove logic, not frame rate, feel or sound. The systems suite moves the player with `PT.teleport`; only mission 1 is driven end to end.
 

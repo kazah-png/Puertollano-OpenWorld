@@ -36,8 +36,19 @@ Arrests are abstract: reach the suspect and confirm.
 | Bus | Job board | Eight real stops, comfort score | 45 to 90 € |
 | Photography | Job board | Three landmarks, scored by framing, distance and light | 20 to 59 € |
 | Police | Station | See above | 38 to 130 € per call |
+| Fire service | Fire station | Bins, cars or grass on fire: drive, hose, water from the engine | 46 € per call and up |
+| Ambulance | Hospital | Pick someone up and bring them in smoothly | 26 to 46 € per call and up |
 
-Professional standing adds up to 40 %.
+Professional standing adds up to 40 %. Fire and ambulance work is a game loop, not a description of the real services.
+
+## Vehicles
+
+Damage goes to engine, bodywork, tyres and suspension, and each part changes the drive. The garage charges by part. Fuel burns five times faster than in reality; a litre costs 1.55 €. With an empty tank or a dead engine, Backspace calls the tow truck for 20 €. Presets: Arcade, Balanced and Simulation.
+
+## Buses
+
+Three lines over the official stops, 1.20 € a ride. At a stop, E shows the waiting time and the route, or waits. On board, E asks for the next stop and Space skips ahead.
+
 
 ## Combat
 

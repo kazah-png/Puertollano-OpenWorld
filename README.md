@@ -28,17 +28,20 @@ All pictures are captures of the running game.
 |---|---|
 | ![Paseo de San Gregorio](Documentation/Screenshots/paseo.jpg) Paseo de San Gregorio at six in the evening | ![Railway bridge over the N-420](Documentation/Screenshots/underpass.jpg) Railway bridges over the N-420, radio on |
 | ![Station platform](Documentation/Screenshots/station.jpg) Station platform | ![Map](Documentation/Screenshots/map.jpg) Map with legend and filters |
+| ![Red bridge over the railway](Documentation/Screenshots/red_bridge.jpg) Red bridge over the railway | ![Church of Santa Bárbara](Documentation/Screenshots/santa_barbara.jpg) Church of Santa Bárbara |
 | ![Inventory](Documentation/Screenshots/inventory.jpg) Backpack | ![Decoration mode](Documentation/Screenshots/decoration.jpg) Decoration mode |
 
 ## What is in it
 
 - 15,991 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
-- 447 shops, bars and services under their real public name and at a sourced position, all of which can be entered. 82 more public buildings are named from the outside. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
+- 447 shops, bars and services under their real public name and at a sourced position, all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
+- Own models of the churches of Gracia and Santa Bárbara, the stadium, the hospital and the fountains of the Paseo. [How sure we are of each place](Documentation/WorldDesign/PLACES_FIDELITY.md).
 - People who sit on terraces, talk, shop, walk the dog or run, more or fewer depending on the place, the hour and the rain.
-- 20 vehicles, dealer, workshop, seven radio stations with original music.
+- 22 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
+- Three bus lines to ride, with 134 real stops.
 - 16 homes to rent or buy, with free furniture placement, wall and floor colours.
-- Jobs with levels: courier, food delivery, bus, photography, guided walk, taxi, police. Six missions.
-- Six starting places, a two-minute guide, Spanish and English, keyboard and mouse or gamepad.
+- Jobs with levels: courier, food delivery, bus, photography, guided walk, taxi, police, fire service, ambulance. Six missions.
+- A character editor, six starting places, a two-minute guide, Spanish and English, keyboard and mouse or gamepad.
 
 ## Controls
 
@@ -51,8 +54,11 @@ All pictures are captures of the running game.
 | I | Work, homes, vehicles, reputation |
 | M | Map |
 | R, comma, full stop | Radio on or off, previous and next station |
-| V, H, L, J, G | Camera, horn, lights, taxi, police siren |
+| V, H, L, J, G | Camera, horn, lights, taxi, siren |
+| F4, F6, F7 | Inspector, note a defect, export the notes |
 | F11 | Full screen (desktop) |
+
+Most keys can be changed in Controls.
 
 ## Build it yourself
 

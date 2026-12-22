@@ -19,6 +19,9 @@
 | Every street drivable | Tested | A car-sized probe along all drivable streets |
 | GPS, map, legend, filters | Tested | |
 | Traffic | Tested | |
+| Driving, damage, fuel, boarding, bailing out | Tested | Feel to be judged by players |
+| Bus lines, fire and ambulance shifts, football | Tested | Routes approximate, timetable invented |
+| Character editor, key remapping, inspector | Tested | |
 | Pedestrians: density, variety, activities, hidden births | Tested | No children, no routines through the day |
 | Missions 1 to 3 | Tested | |
 | Criminal story, 3 missions | Missions 2 and 3 tested; mission 1 implemented | The test places the player at each point |
@@ -58,7 +61,10 @@
 
 ## Known issues
 
-- Three short railway covers are drawn as open cuts with bridges.
+- Places by confidence: `Documentation/WorldDesign/PLACES_FIDELITY.md`. Bridges: `BRIDGE_REGISTRY.md` beside it.
+- 57 short steps remain on steep tracks and road joints, listed in `Data/Generated/placement_report.json`.
+- Loading takes about 13 seconds on the test server.
+
 - Feet do not adapt to steps and slopes.
 - The trade data has gaps and some closed shops. Corrections from residents are welcome.
 - Facades are typological. A resident will recognise streets, volumes and landmarks, not each front.

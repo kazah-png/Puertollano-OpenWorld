@@ -24,3 +24,5 @@ Desktop/smoke/
 Tests/last_run_world.json
 # Built game: download it from Releases or run npm run build
 Prototype/dist/
+Data/OwnerPhotos/
+Tests/last_run_services.json
