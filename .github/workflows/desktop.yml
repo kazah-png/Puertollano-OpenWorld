@@ -91,7 +91,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: build-Linux, path: dl }
       # No graphics card here. Debian 12 always ran out of the 7 minutes and Ubuntu 22.04 sometimes did, while Fedora and Arch need 2.
-      # The likely reason is the software OpenGL of the older Mesa, so all four use SwiftShader, which comes with the game.
+      # With SwiftShader, which comes with the game, all four need less than 2, so the system's own software OpenGL was the slow part.
       - run: mkdir game && tar xzf dl/*.tar.gz -C game --strip-components=1 && xvfb-run -a game/puertollano-openworld --no-sandbox --use-gl=angle --use-angle=swiftshader --smoke-test
         env: { SMOKE_OUT: smoke }
   release:

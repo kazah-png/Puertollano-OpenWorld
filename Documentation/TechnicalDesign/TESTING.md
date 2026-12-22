@@ -29,3 +29,9 @@ Each browser suite writes its last result next to itself (`Tests/last_run*.json`
 22 December 2026, commit 78054d6, on the GitHub build server and locally: unit 25/25, handling 20/20, facades within limits, playthrough 18/18, systems 24/24, world 19/19, services 20/20, placement 12/12, phase5 22/22, landmarks 17/17.
 
 One check of phase5 (the legs of pedestrians stop when the body stops) failed once for a single person in one local run and passed in the others. The cause was not found.
+
+## Release builds of 0.0.1
+
+The first run of the tag (51133996802) published nothing: the packaged game passed on Windows, macOS, Fedora, Arch and the Ubuntu build machine, but ran out of the 7 minutes on Debian 12 and Ubuntu 22.04. Debian 12 had also failed in the earlier manual runs. With SwiftShader forced on the four containers, all of them finish in under 2 minutes (run 51137469089), which built the unchanged tag commit 01338c9 and filled the release.
+
+So on those two systems **without a graphics card driver** the game may take many minutes to load. With a real graphics card they were not measured.
