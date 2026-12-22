@@ -1,54 +1,575 @@
 {
-  "version": 1,
-  "missions": [
+ "version": 1,
+ "missions": [
+  {
+   "id": "agua_agria",
+   "title": {
+    "es": "Agua agria",
+    "en": "Bitter water"
+   },
+   "giver": {
+    "name": "Eusebio Cobo",
+    "look": 412,
+    "at": [
+     9,
+     -9.5
+    ],
+    "yaw": -2.4
+   },
+   "reward": 60,
+   "rep": 5,
+   "steps": [
     {
-      "id": "agua_agria", "title": { "es": "Agua agria", "en": "Bitter water" },
-      "giver": { "name": "Eusebio Cobo", "look": 412, "at": [9, -9.5], "yaw": -2.4 }, "reward": 60, "rep": 5,
-      "steps": [
-        { "type": "talk", "lines": [
-          { "who": "Eusebio", "es": "¡Nieves, hija! Ya era hora de que asomaras por el Paseo.", "en": "Nieves, love! About time you showed up on the Paseo." },
-          { "who": "Nieves", "es": "Llegué anoche, abuelo. ¿Qué haces aquí tan temprano?", "en": "I got in last night, Grandpa. What are you doing here so early?" },
-          { "who": "Eusebio", "es": "Lo de siempre: a por agua agria. Tu tía Remedios dice que en Argamasilla no le sabe a nada el café sin ella.", "en": "Same as ever: bitter water. Your aunt Remedios says coffee in Argamasilla tastes of nothing without it." },
-          { "who": "Eusebio", "es": "Llena la garrafa y llévasela tú, que yo estas rodillas ya las dejé en el pozo.", "en": "Fill the jug and take it to her, will you? I left these knees down the pit." } ] },
-        { "type": "interact", "at": [0, 1.9], "r": 2.6, "es": "Llena la garrafa en la Fuente Agria", "en": "Fill the jug at Fuente Agria", "prompt": { "es": "Llenar la garrafa", "en": "Fill the jug" }, "hold": 2.2, "say": { "who": "Nieves", "es": "Sigue sabiendo a clavo oxidado. No ha cambiado nada.", "en": "Still tastes like a rusty nail. Nothing has changed." } },
-        { "type": "enter_vehicle", "es": "Sube a un coche", "en": "Get in a car" },
-        { "type": "goto", "at": [2471, -4318], "r": 14, "vehicle": true, "stop": true, "es": "Conduce hasta la plaza de Argamasilla de Calatrava", "en": "Drive to the square in Argamasilla de Calatrava", "chatter": [
-          { "at": 0.12, "who": "Eusebio", "es": "(Al teléfono) Sal por la carretera de Argamasilla, la de toda la vida. Ni se te ocurra la autovía.", "en": "(On the phone) Take the old Argamasilla road. Don't you dare use the motorway." },
-          { "at": 0.62, "who": "Nieves", "es": "Mira que es llano esto en cuanto dejas el cerro atrás…", "en": "It all goes flat the moment you leave the hill behind…" } ] },
-        { "type": "talk", "lines": [
-          { "who": "Remedios", "es": "¡Ay, mi niña! Y con la garrafa llena. Toma, para gasolina, y no me discutas.", "en": "Oh, my girl! And with a full jug. Here, petrol money, and don't argue." },
-          { "who": "Nieves", "es": "Tía, que son cinco kilómetros…", "en": "Auntie, it's five kilometres…" } ] }
-      ]
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Eusebio",
+       "es": "¡Nieves, hija! Ya era hora de que asomaras por el Paseo.",
+       "en": "Nieves, love! About time you showed up on the Paseo."
+      },
+      {
+       "who": "Nieves",
+       "es": "Llegué anoche, abuelo. ¿Qué haces aquí tan temprano?",
+       "en": "I got in last night, Grandpa. What are you doing here so early?"
+      },
+      {
+       "who": "Eusebio",
+       "es": "Lo de siempre: a por agua agria. Tu tía Remedios dice que en Argamasilla no le sabe a nada el café sin ella.",
+       "en": "Same as ever: bitter water. Your aunt Remedios says coffee in Argamasilla tastes of nothing without it."
+      },
+      {
+       "who": "Eusebio",
+       "es": "Llena la garrafa y llévasela tú, que yo estas rodillas ya las dejé en el pozo.",
+       "en": "Fill the jug and take it to her, will you? I left these knees down the pit."
+      }
+     ]
     },
     {
-      "id": "memoria_carbon", "requires": "agua_agria", "title": { "es": "Memoria del carbón", "en": "Coal memory" },
-      "giver": { "name": "Eusebio Cobo", "look": 412, "at": [9, -9.5], "yaw": -2.4 }, "reward": 140, "rep": 10,
-      "steps": [
-        { "type": "talk", "lines": [
-          { "who": "Eusebio", "es": "En la asociación queremos montar una exposición y no tenemos ni una foto decente de los castilletes.", "en": "We want to put on an exhibition at the association and we don't have one decent photo of the headframes." },
-          { "who": "Nieves", "es": "¿Y me lo dices porque tengo un móvil bueno o porque no tengo trabajo?", "en": "Are you asking because I have a good phone or because I have no job?" },
-          { "who": "Eusebio", "es": "Porque tienes ojo. Lo otro ya se arreglará.", "en": "Because you have an eye. The rest will sort itself out." } ] },
-        { "type": "interact", "at": [96, -1142], "r": 26, "es": "Fotografía el castillete de Santa María", "en": "Photograph the Santa María headframe", "prompt": { "es": "Hacer la foto", "en": "Take the photo" }, "hold": 0.8, "photo": true, "say": { "who": "Nieves", "es": "Por aquí bajaba medio pueblo cada mañana.", "en": "Half the town went down here every morning." } },
-        { "type": "interact", "at": [185, -720], "r": 24, "es": "Sube al cerro de Santa Ana y fotografía el monumento", "en": "Climb Santa Ana hill and photograph the monument", "prompt": { "es": "Hacer la foto", "en": "Take the photo" }, "hold": 0.8, "photo": true, "say": { "who": "Nieves", "es": "Desde aquí se ve entero: el pueblo, el Terri, la refinería al fondo…", "en": "You can see all of it from here: the town, the spoil heap, the refinery beyond…" } },
-        { "type": "interact", "at": [486, 1252], "r": 30, "es": "Fotografía el castillete del Pozo Norte, junto al Museo de la Minería", "en": "Photograph the Pozo Norte headframe by the Mining Museum", "prompt": { "es": "Hacer la foto", "en": "Take the photo" }, "hold": 0.8, "photo": true, "say": { "who": "Nieves", "es": "Con esta ya hay exposición, abuelo.", "en": "That's your exhibition, Grandpa." } },
-        { "type": "goto", "at": [9, -9.5], "r": 6, "es": "Vuelve con Eusebio a la Fuente Agria", "en": "Return to Eusebio at Fuente Agria" },
-        { "type": "talk", "lines": [
-          { "who": "Eusebio", "es": "Mira… en esta reja me apoyaba yo a esperar la jaula.", "en": "Look… I used to lean on that railing waiting for the cage." },
-          { "who": "Nieves", "es": "Pues ahora va a estar enmarcada.", "en": "Well, now it's going to be framed." } ] }
-      ]
+     "type": "interact",
+     "at": [
+      0,
+      1.9
+     ],
+     "r": 2.6,
+     "es": "Llena la garrafa en la Fuente Agria",
+     "en": "Fill the jug at Fuente Agria",
+     "prompt": {
+      "es": "Llenar la garrafa",
+      "en": "Fill the jug"
+     },
+     "hold": 2.2,
+     "say": {
+      "who": "Nieves",
+      "es": "Sigue sabiendo a clavo oxidado. No ha cambiado nada.",
+      "en": "Still tastes like a rusty nail. Nothing has changed."
+     }
     },
     {
-      "id": "cabezuelo", "requires": "agua_agria", "title": { "es": "Contrarreloj al Cabezuelo", "en": "Race to El Cabezuelo" },
-      "giver": { "name": "Tote Laguna", "look": 88, "at": [325, -2297], "yaw": 2.2 }, "reward": 220, "rep": 8,
-      "steps": [
-        { "type": "talk", "lines": [
-          { "who": "Tote", "es": "¿Tú eres la nieta de Eusebio? Me han dicho que conduces como si te debieran dinero.", "en": "You're Eusebio's granddaughter? I hear you drive like someone owes you money." },
-          { "who": "Nieves", "es": "Depende de quién me lo deba.", "en": "Depends who owes it." },
-          { "who": "Tote", "es": "Un repuesto, el polígono del Cabezuelo, cuatro minutos. Si llegas tarde, para la línea entera.", "en": "One spare part, the Cabezuelo estate, four minutes. If you're late the whole line stops." } ] },
-        { "type": "enter_vehicle", "es": "Sube a un coche", "en": "Get in a car" },
-        { "type": "goto", "at": [1787, -3400], "r": 18, "vehicle": true, "stop": true, "time": 240, "es": "Lleva el repuesto al polígono El Cabezuelo", "en": "Take the part to the El Cabezuelo estate" },
-        { "type": "talk", "lines": [ { "who": "Nieves", "es": "Tote, dile a tu gente que ya puede darle al botón.", "en": "Tote, tell your people they can hit the button." } ] }
-      ]
+     "type": "enter_vehicle",
+     "es": "Sube a un coche",
+     "en": "Get in a car"
+    },
+    {
+     "type": "goto",
+     "at": [
+      2471,
+      -4318
+     ],
+     "r": 14,
+     "vehicle": true,
+     "stop": true,
+     "es": "Conduce hasta la plaza de Argamasilla de Calatrava",
+     "en": "Drive to the square in Argamasilla de Calatrava",
+     "chatter": [
+      {
+       "at": 0.12,
+       "who": "Eusebio",
+       "es": "(Al teléfono) Sal por la carretera de Argamasilla, la de toda la vida. Ni se te ocurra la autovía.",
+       "en": "(On the phone) Take the old Argamasilla road. Don't you dare use the motorway."
+      },
+      {
+       "at": 0.62,
+       "who": "Nieves",
+       "es": "Mira que es llano esto en cuanto dejas el cerro atrás…",
+       "en": "It all goes flat the moment you leave the hill behind…"
+      }
+     ]
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Remedios",
+       "es": "¡Ay, mi niña! Y con la garrafa llena. Toma, para gasolina, y no me discutas.",
+       "en": "Oh, my girl! And with a full jug. Here, petrol money, and don't argue."
+      },
+      {
+       "who": "Nieves",
+       "es": "Tía, que son cinco kilómetros…",
+       "en": "Auntie, it's five kilometres…"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "memoria_carbon",
+   "requires": "agua_agria",
+   "title": {
+    "es": "Memoria del carbón",
+    "en": "Coal memory"
+   },
+   "giver": {
+    "name": "Eusebio Cobo",
+    "look": 412,
+    "at": [
+     9,
+     -9.5
+    ],
+    "yaw": -2.4
+   },
+   "reward": 140,
+   "rep": 10,
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Eusebio",
+       "es": "En la asociación queremos montar una exposición y no tenemos ni una foto decente de los castilletes.",
+       "en": "We want to put on an exhibition at the association and we don't have one decent photo of the headframes."
+      },
+      {
+       "who": "Nieves",
+       "es": "¿Y me lo dices porque tengo un móvil bueno o porque no tengo trabajo?",
+       "en": "Are you asking because I have a good phone or because I have no job?"
+      },
+      {
+       "who": "Eusebio",
+       "es": "Porque tienes ojo. Lo otro ya se arreglará.",
+       "en": "Because you have an eye. The rest will sort itself out."
+      }
+     ]
+    },
+    {
+     "type": "interact",
+     "at": [
+      96,
+      -1142
+     ],
+     "r": 26,
+     "es": "Fotografía el castillete de Santa María",
+     "en": "Photograph the Santa María headframe",
+     "prompt": {
+      "es": "Hacer la foto",
+      "en": "Take the photo"
+     },
+     "hold": 0.8,
+     "photo": true,
+     "say": {
+      "who": "Nieves",
+      "es": "Por aquí bajaba medio pueblo cada mañana.",
+      "en": "Half the town went down here every morning."
+     }
+    },
+    {
+     "type": "interact",
+     "at": [
+      185,
+      -720
+     ],
+     "r": 24,
+     "es": "Sube al cerro de Santa Ana y fotografía el monumento",
+     "en": "Climb Santa Ana hill and photograph the monument",
+     "prompt": {
+      "es": "Hacer la foto",
+      "en": "Take the photo"
+     },
+     "hold": 0.8,
+     "photo": true,
+     "say": {
+      "who": "Nieves",
+      "es": "Desde aquí se ve entero: el pueblo, el Terri, la refinería al fondo…",
+      "en": "You can see all of it from here: the town, the spoil heap, the refinery beyond…"
+     }
+    },
+    {
+     "type": "interact",
+     "at": [
+      486,
+      1252
+     ],
+     "r": 30,
+     "es": "Fotografía el castillete del Pozo Norte, junto al Museo de la Minería",
+     "en": "Photograph the Pozo Norte headframe by the Mining Museum",
+     "prompt": {
+      "es": "Hacer la foto",
+      "en": "Take the photo"
+     },
+     "hold": 0.8,
+     "photo": true,
+     "say": {
+      "who": "Nieves",
+      "es": "Con esta ya hay exposición, abuelo.",
+      "en": "That's your exhibition, Grandpa."
+     }
+    },
+    {
+     "type": "goto",
+     "at": [
+      9,
+      -9.5
+     ],
+     "r": 6,
+     "es": "Vuelve con Eusebio a la Fuente Agria",
+     "en": "Return to Eusebio at Fuente Agria"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Eusebio",
+       "es": "Mira… en esta reja me apoyaba yo a esperar la jaula.",
+       "en": "Look… I used to lean on that railing waiting for the cage."
+      },
+      {
+       "who": "Nieves",
+       "es": "Pues ahora va a estar enmarcada.",
+       "en": "Well, now it's going to be framed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cabezuelo",
+   "requires": "agua_agria",
+   "title": {
+    "es": "Contrarreloj al Cabezuelo",
+    "en": "Race to El Cabezuelo"
+   },
+   "giver": {
+    "name": "Tote Laguna",
+    "look": 88,
+    "at": [
+     325,
+     -2297
+    ],
+    "yaw": 2.2
+   },
+   "reward": 220,
+   "rep": 8,
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Tote",
+       "es": "¿Tú eres la nieta de Eusebio? Me han dicho que conduces como si te debieran dinero.",
+       "en": "You're Eusebio's granddaughter? I hear you drive like someone owes you money."
+      },
+      {
+       "who": "Nieves",
+       "es": "Depende de quién me lo deba.",
+       "en": "Depends who owes it."
+      },
+      {
+       "who": "Tote",
+       "es": "Un repuesto, el polígono del Cabezuelo, cuatro minutos. Si llegas tarde, para la línea entera.",
+       "en": "One spare part, the Cabezuelo estate, four minutes. If you're late the whole line stops."
+      }
+     ]
+    },
+    {
+     "type": "enter_vehicle",
+     "es": "Sube a un coche",
+     "en": "Get in a car"
+    },
+    {
+     "type": "goto",
+     "at": [
+      1787,
+      -3400
+     ],
+     "r": 18,
+     "vehicle": true,
+     "stop": true,
+     "time": 240,
+     "es": "Lleva el repuesto al polígono El Cabezuelo",
+     "en": "Take the part to the El Cabezuelo estate"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Nieves",
+       "es": "Tote, dile a tu gente que ya puede darle al botón.",
+       "en": "Tote, tell your people they can hit the button."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "candil_1",
+   "crime": 1,
+   "title": {
+    "es": "La lampistería",
+    "en": "The lamp room"
+   },
+   "giver": {
+    "name": "Rufo Candil",
+    "look": 141,
+    "at": [
+     250,
+     -1010
+    ],
+    "yaw": 1.2,
+    "snap": 1
+   },
+   "reward": 120,
+   "rep": 0,
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Rufo",
+       "es": "Tú eres la nieta de Eusebio. Conduces bien y no preguntas. Me gusta.",
+       "en": "You're Eusebio's granddaughter. You drive well and don't ask questions. I like that."
+      },
+      {
+       "who": "Nieves",
+       "es": "De momento sí pregunto. ¿Qué quieres?",
+       "en": "For now I do ask. What do you want?"
+      },
+      {
+       "who": "Rufo",
+       "es": "Una furgoneta que un socio dejó mal aparcada. Dentro hay lámparas de mina antiguas. Me la traes y listo.",
+       "en": "A van a partner left badly parked. There are old mine lamps inside. Bring it to me and that's it."
+      },
+      {
+       "who": "Nieves",
+       "es": "Un socio. Ya.",
+       "en": "A partner. Right."
+      }
+     ]
+    },
+    {
+     "type": "steal",
+     "at": [
+      -330,
+      430
+     ],
+     "car": 3,
+     "color": "#3a4a42",
+     "r": 6,
+     "es": "Llévate la furgoneta verde de Rufo",
+     "en": "Take Rufo's green van"
+    },
+    {
+     "type": "goto",
+     "at": [
+      1787,
+      -3400
+     ],
+     "r": 14,
+     "vehicle": true,
+     "stop": true,
+     "es": "Lleva la furgoneta a la nave del Cabezuelo",
+     "en": "Take the van to the El Cabezuelo unit",
+     "chatter": [
+      {
+       "at": 0.3,
+       "who": "Rufo",
+       "es": "(Al teléfono) Sin prisas. Una furgoneta que corre llama la atención.",
+       "en": "(On the phone) No rush. A van in a hurry gets noticed."
+      }
+     ]
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Rufo",
+       "es": "Impecable. Algún día habrá algo más gordo.",
+       "en": "Spotless. One day there'll be something bigger."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "candil_2",
+   "crime": 1,
+   "requires": "candil_1",
+   "title": {
+    "es": "Chispazo",
+    "en": "Sparks"
+   },
+   "giver": {
+    "name": "Rufo Candil",
+    "look": 141,
+    "at": [
+     250,
+     -1010
+    ],
+    "yaw": 1.2,
+    "snap": 1
+   },
+   "reward": 260,
+   "rep": 0,
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Rufo",
+       "es": "Los de la Quinta Galería me han levantado un almacén. No quiero sangre, quiero que se vayan.",
+       "en": "The Fifth Gallery lot took a warehouse from me. I don't want blood, I want them gone."
+      },
+      {
+       "who": "Rufo",
+       "es": "Toma: una Chispa. Invento de la casa. Los deja dormidos un buen rato y nada más.",
+       "en": "Here: a Chispa. House invention. It puts them to sleep for a good while, nothing more."
+      },
+      {
+       "who": "Nieves",
+       "es": "Botón derecho para apuntar, izquierdo para disparar. Entendido.",
+       "en": "Right button to aim, left to shoot. Got it."
+      }
+     ]
+    },
+    {
+     "type": "goto",
+     "at": [
+      1395,
+      -2790
+     ],
+     "r": 45,
+     "give": "chispa",
+     "es": "Ve al descampado junto a la N-420",
+     "en": "Go to the waste ground by the N-420"
+    },
+    {
+     "type": "fight",
+     "at": [
+      1395,
+      -2790
+     ],
+     "n": 4,
+     "es": "Duerme a los cuatro de la Quinta Galería con la Chispa",
+     "en": "Put the four Fifth Gallery men to sleep with the Chispa"
+    },
+    {
+     "type": "interact",
+     "at": [
+      1395,
+      -2790
+     ],
+     "r": 14,
+     "es": "Recupera las llaves del almacén",
+     "en": "Recover the warehouse keys",
+     "prompt": {
+      "es": "Coger las llaves",
+      "en": "Take the keys"
+     },
+     "hold": 1.4
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Rufo",
+       "es": "Ni un rasguño. Descansa, que lo siguiente es de noche.",
+       "en": "Not a scratch. Rest up; the next one's at night."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "candil_3",
+   "crime": 1,
+   "requires": "candil_2",
+   "title": {
+    "es": "El relevo de medianoche",
+    "en": "The midnight shift"
+   },
+   "giver": {
+    "name": "Rufo Candil",
+    "look": 141,
+    "at": [
+     250,
+     -1010
+    ],
+    "yaw": 1.2,
+    "snap": 1
+   },
+   "reward": 900,
+   "rep": 0,
+   "steps": [
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Rufo",
+       "es": "Una caja de ahorros que ya no existe más que en los rótulos. Tres cajones de billetes y un panel de carburo que solo abre quien sabe contar.",
+       "en": "A savings bank that only exists on its signs any more. Three drawers of notes and a carbide panel that only opens for someone who can count."
+      },
+      {
+       "who": "Nieves",
+       "es": "¿Y luego?",
+       "en": "And then?"
+      },
+      {
+       "who": "Rufo",
+       "es": "Luego corres.",
+       "en": "Then you run."
+      }
+     ]
+    },
+    {
+     "type": "enter",
+     "es": "Entra en la caja de ahorros",
+     "en": "Get into the savings bank"
+    },
+    {
+     "type": "loot",
+     "es": "Abre el panel, llena tres bolsas y sal a la calle",
+     "en": "Open the panel, fill three bags and get back outside"
+    },
+    {
+     "type": "lose",
+     "es": "Despista a la policía",
+     "en": "Lose the police"
+    },
+    {
+     "type": "goto",
+     "at": [
+      1787,
+      -3400
+     ],
+     "r": 16,
+     "es": "Lleva las bolsas a la nave del Cabezuelo",
+     "en": "Take the bags to the El Cabezuelo unit"
+    },
+    {
+     "type": "talk",
+     "lines": [
+      {
+       "who": "Rufo",
+       "es": "Tu abuelo no se va a enterar por mí.",
+       "en": "Your grandfather won't hear it from me."
+      },
+      {
+       "who": "Nieves",
+       "es": "Se va a enterar igual. En este pueblo todo se sabe.",
+       "en": "He'll hear it anyway. In this town everything gets around."
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
