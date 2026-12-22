@@ -17,3 +17,6 @@ export class Mesher {
   build() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); return g; }
 }
 Mesher.B = new THREE.BoxGeometry(1, 1, 1);
+
+/** Static geometry: once it is on the graphics card the copy in memory is dropped. The heap was close to 2 GB, and long pauses to clean it were part of the hitches. */
+export function onlyOnCard(g) { g.boundingSphere || g.computeBoundingSphere(); const drop = function () { this.array = null; }; for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index?.onUpload(drop); return g; }

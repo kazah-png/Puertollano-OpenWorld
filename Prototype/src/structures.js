@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { groundHeight, nearestEdge, profileY, deckAt, edgeY, rng , INNER } from './data.js';
 import { addSegment, addCircle } from './collide.js';
+import { onlyOnCard } from './build3d.js';
 
 const lin = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 const COL = { ballast: lin('#746d63'), sleeper: lin('#7a7268'), rail: lin('#a7a29c'), asphalt: [.088, .087, .088], walk: [.375, .35, .315], kerb: [.5, .49, .47], conc: lin('#b3aca0'), dark: lin('#8f897e'), stone: lin('#a99c84'), iron: [.05, .07, .065], galv: lin('#8d9395'), white: lin('#d8d5cc'), brick: lin('#9a5b43') };
@@ -16,7 +17,7 @@ class Chunks {                                                        // geometr
   loft(A, B, col, caps = true) { const n = A.length; for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.quad(A[i], B[i], B[j], A[j], col); } if (caps && n === 4) { this.quad(A[0], A[1], A[2], A[3], col); this.quad(B[3], B[2], B[1], B[0], col); } }
   bar(a, b, r, col) { const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], h = Math.hypot(dx, dz); let ux = h > 1e-3 ? -dz / h : 1, uz = h > 1e-3 ? dx / h : 0; const L = Math.hypot(dx, dy, dz) || 1, wx = -dy / L * uz * 1, wy = (dz / L) * ux * -1 + (dx / L) * uz, wz = dy / L * ux; const q = p => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => [p[0] + ux * s * r + wx * t * r, p[1] + wy * t * r, p[2] + uz * s * r + wz * t * r]); this.loft(q(a), q(b), col); }
   box(x, y, z, w, h, d, yaw, col) { const c = Math.cos(yaw), s = Math.sin(yaw), q = (dx, dz) => [x + dx * c + dz * s, z - dx * s + dz * c], K = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]].map(k => q(...k)), A = K.map(k => [k[0], y, k[1]]), B = K.map(k => [k[0], y + h, k[1]]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; this.quad(A[i], B[i], B[j], A[j], col); } this.quad(B[0], B[3], B[2], B[1], col); this.quad(A[0], A[1], A[2], A[3], col); }
-  build(group, mat, cast = true) { for (const c of this.m.values()) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(c.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(c.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c.C, 3)); if (c.U) g.setAttribute('uv', new THREE.Float32BufferAttribute(c.U, 2)); g.setIndex(c.I); const o = new THREE.Mesh(g, mat); o.castShadow = cast; o.receiveShadow = true; o.matrixAutoUpdate = false; group.add(o); } }
+  build(group, mat, cast = true) { for (const c of this.m.values()) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(c.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(c.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c.C, 3)); if (c.U) g.setAttribute('uv', new THREE.Float32BufferAttribute(c.U, 2)); g.setIndex(c.I); const o = new THREE.Mesh(onlyOnCard(g), mat); o.castShadow = cast; o.receiveShadow = true; o.matrixAutoUpdate = false; group.add(o); } }
 }
 const line = (w, s) => { let k = 0; const c = w.cum; while (k < c.length - 2 && c[k + 1] < s) k++; const L = c[k + 1] - c[k] || 1, t = (s - c[k]) / L, p = w.pts, dx = (p[2 * k + 2] - p[2 * k]) / L, dz = (p[2 * k + 3] - p[2 * k + 1]) / L; return { x: p[2 * k] + (p[2 * k + 2] - p[2 * k]) * t, z: p[2 * k + 1] + (p[2 * k + 3] - p[2 * k + 1]) * t, dx, dz }; };
 

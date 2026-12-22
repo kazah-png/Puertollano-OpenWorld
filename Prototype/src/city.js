@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { groundHeight, hash, nearestEdge } from './data.js';
 import { addSegment } from './collide.js';
+import { onlyOnCard } from './build3d.js';
 import { env, noiseGLSL } from './terrain.js';
 import { genome, column, FAM } from './arch.js';
 
@@ -100,10 +101,16 @@ export class City {
     };
     return m;
   }
-  buildTile(t) {
+  buildTile(t) { for (const _ of this.tileSteps(t)) void _; }
+  buildDetail(t) { for (const _ of this.detailSteps(t)) void _; }
+  /** Work in progress, spread over frames: a block of buildings used to be built in one go and cost up to 70 ms. */
+  step(ms) { if (!this.job) return; const t0 = performance.now(); do { if (this.job.g.next().done) { this.job = null; return; } } while (performance.now() - t0 < ms); }
+  finish() { while (this.job) this.step(1e9); }
+  *tileSteps(t) {
     const A = { P: [], N: [], C: [], D: [], F: [], B: [], G: [], H: [], K: [], I: [] }; t.bal = []; t.roofs = [];
     const vert = (x, y, z, n, c, c2, u, v, B, g, H, K) => { A.P.push(x, y, z); A.N.push(n[0], n[1], n[2]); A.C.push(...c); A.D.push(...c2); A.F.push(u, v); A.B.push(...B); A.G.push(...g); A.H.push(...H); A.K.push(...K); };
-    for (const b of t.list) {
+    let nb_ = 0; for (const b of t.list) {
+      if (++nb_ % 2 === 0) yield;
       const G = b.paint ? { ...this.G[b.g], col: b.paint.col, mat: b.paint.mat } : this.G[b.g], fam = b.t, r = b.ring, nv = r.length / 2, seed = G.seed, W = this.W, grp = W.groups[b.g]; let area = 0; for (let i = 0, j = nv - 1; i < nv; j = i++) area += r[2 * j] * r[2 * i + 1] - r[2 * i] * r[2 * j + 1]; const sg = area > 0 ? 1 : -1, ar = Math.abs(area / 2), g2 = fam !== grp.fam ? genome({ ...grp, fam }, b.g + 1) : G;
       const low = b.l === 1 && grp.floors > 1 && fam < 20, houses = fam <= 2 || fam === 5 || fam === 8 || fam === 9, tile = b.tile >= 0 ? b.tile : houses && hash(b.g) < .6 ? 1 : 0, base = b.base, top = b.top, fh = (top - base - .25) / b.l;
       // Tiled roofs: two pitches along the longest wall, valid for any footprint.
@@ -131,24 +138,25 @@ export class City {
       if (ar > 40) t.roofs.push({ b, G: g2, ar, ridge, roofY, n: grp.floors, top });
     }
     // Boundaries: solid part from the ground, open part (railings or wire) on top of it.
-    const FN = { rail: [], mesh: [] }; for (const w of t.walls) { const hv = hash(w.pts[0] * .37 + w.pts[1]), [hs, open, ho] = { hedge: [1.3], plaster: [1.65 + hv * .7], block: [2.3], stone: [1.05], low: [.85, 'rail', .75], rail: [.35, 'rail', 1.45], mesh: [.15, 'mesh', 1.85] }[w.s] || [2.1], h = hs + (ho || 0), col = w.k === 1 ? [.075, .12, .045] : w.s === 'block' ? [.42, .41, .39] : w.s === 'stone' ? [.46, .38, .28] : [[.68, .58, .43], [.72, .68, .60], [.76, .73, .68], [.62, .50, .38]][Math.floor(hv * 4)];
+    const FN = { rail: [], mesh: [] }; for (const w of t.walls) { yield; const hv = hash(w.pts[0] * .37 + w.pts[1]), [hs, open, ho] = { hedge: [1.3], plaster: [1.65 + hv * .7], block: [2.3], stone: [1.05], low: [.85, 'rail', .75], rail: [.35, 'rail', 1.45], mesh: [.15, 'mesh', 1.85] }[w.s] || [2.1], h = hs + (ho || 0), col = w.k === 1 ? [.075, .12, .045] : w.s === 'block' ? [.42, .41, .39] : w.s === 'stone' ? [.46, .38, .28] : [[.68, .58, .43], [.72, .68, .60], [.76, .73, .68], [.62, .50, .38]][Math.floor(hv * 4)];
       for (let i = 0; i < w.pts.length - 2; i += 2) { const a = [w.pts[i], w.pts[i + 1]], c = [w.pts[i + 2], w.pts[i + 3]], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < .1) continue; const n = [(c[1] - a[1]) / L, 0, -(c[0] - a[0]) / L], ya = groundHeight(...a), yc = groundHeight(...c), m = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]; if (this.at(m[0] + n[0] * .2, m[1] + n[2] * .2) || this.at(m[0] - n[0] * .2, m[1] - n[2] * .2)) continue; addSegment(a[0], a[1], c[0], c[1], Math.min(ya, yc) - 1, Math.max(ya, yc) + h);
         const T = .09, side = s => [[a[0] + n[0] * T * s, a[1] + n[2] * T * s], [c[0] + n[0] * T * s, c[1] + n[2] * T * s]], quad = (P, nr, u, v2, kind) => { const v = A.P.length / 3; P.forEach((p, k) => vert(p[0], p[1], p[2], nr, col, col, u[k], v2[k], [L, 3, 0, .5], [3, 1, 1, 1], kind, [0, 0, 0, 0])); A.I.push(v, v + 1, v + 2, v, v + 2, v + 3); }; for (const s of [1, -1]) { const [p, q] = side(s), F = s > 0 ? [[q, yc, L], [p, ya, 0]] : [[p, ya, 0], [q, yc, L]]; quad([[F[0][0][0], F[0][1] - .5, F[0][0][1]], [F[1][0][0], F[1][1] - .5, F[1][0][1]], [F[1][0][0], F[1][1] + hs, F[1][0][1]], [F[0][0][0], F[0][1] + hs, F[0][0][1]]], [n[0] * s, 0, n[2] * s], [F[0][2], F[1][2], F[1][2], F[0][2]], [-.5, -.5, hs, hs], [2, w.k ? 0 : hv < .2 ? 1 : 0, 2, 0]); }
         const [p1, q1] = side(1), [p2, q2] = side(-1); quad([[p1[0], ya + hs, p1[1]], [q1[0], yc + hs, q1[1]], [q2[0], yc + hs, q2[1]], [p2[0], ya + hs, p2[1]]], [0, 1, 0], [0, L, L, 0], [0, 0, .1, .1], [2, 0, 2, 0]);
         if (open) { const u = Math.max(1, Math.round(L / 2)), P = [[a[0], ya + hs, a[1], 0, 0], [c[0], yc + hs, c[1], u, 0], [c[0], yc + h, c[1], u, 1], [a[0], ya + h, a[1], 0, 1]]; for (const k of [0, 1, 2, 0, 2, 3]) FN[open].push(...P[k]); } } }
     for (const k in FN) if (FN[k].length) { const n = FN[k].length / 5, p = new Float32Array(n * 3), u = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p.set(FN[k].slice(i * 5, i * 5 + 3), i * 3); u.set(FN[k].slice(i * 5 + 3, i * 5 + 5), i * 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); g.computeVertexNormals(); const m = new THREE.Mesh(g, fenceMat(k)); m.castShadow = true; m.matrixAutoUpdate = false; this.group.add(m); (t.fences ||= []).push(m); }
-    t.done = true; if (!A.P.length) return; const g = new THREE.BufferGeometry(), F = THREE.Float32BufferAttribute, U8 = a => new THREE.BufferAttribute(Uint8Array.from(a, v => Math.max(0, Math.min(255, Math.round(Math.sqrt(v) * 255)))), 3, true); g.setAttribute('position', new F(A.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Int8Array.from(A.N, v => Math.round(v * 127)), 3, true)); g.setAttribute('color', new F(A.C, 3)); g.setAttribute('col2', new F(A.D, 3)); g.setAttribute('fuv', new F(A.F, 2)); g.setAttribute('fb', new F(A.B, 4)); g.setAttribute('fg', new F(A.G, 4)); g.setAttribute('fh', new THREE.BufferAttribute(Uint8Array.from(A.H), 4)); g.setAttribute('fk', new THREE.BufferAttribute(Uint8Array.from(A.K), 4)); g.setIndex(A.I);
-    t.mesh = new THREE.Mesh(g, this.mat); t.mesh.castShadow = t.mesh.receiveShadow = true; t.mesh.matrixAutoUpdate = false; this.group.add(t.mesh); this.roofline(t);
+    yield; t.done = true; if (!A.P.length) return; const g = new THREE.BufferGeometry(), F = THREE.Float32BufferAttribute, U8 = a => new THREE.BufferAttribute(Uint8Array.from(a, v => Math.max(0, Math.min(255, Math.round(Math.sqrt(v) * 255)))), 3, true); g.setAttribute('position', new F(A.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Int8Array.from(A.N, v => Math.round(v * 127)), 3, true)); g.setAttribute('color', new F(A.C, 3)); g.setAttribute('col2', new F(A.D, 3)); g.setAttribute('fuv', new F(A.F, 2)); g.setAttribute('fb', new F(A.B, 4)); g.setAttribute('fg', new F(A.G, 4)); g.setAttribute('fh', new THREE.BufferAttribute(Uint8Array.from(A.H), 4)); g.setAttribute('fk', new THREE.BufferAttribute(Uint8Array.from(A.K), 4)); g.setIndex(A.I);
+    t.mesh = new THREE.Mesh(onlyOnCard(g), this.mat); t.mesh.castShadow = t.mesh.receiveShadow = true; t.mesh.matrixAutoUpdate = false; this.group.add(t.mesh); this.roofline(t);
   }
   /** Boxes on roofs that shape the skyline: stair heads, lift rooms, chimneys, water tanks. */
   roofline(t) {
     const M = new Builder(); for (const { b, G, ar, ridge, roofY, n, top } of t.roofs) { const s = b.g * 13 + b.i, cx = b.x, cz = b.z; if (!this.inside(b, cx, cz)) continue; const yaw = hash(s) * 3; if (!ridge && b.l >= 4 && ar > 110) { const w = 3 + hash(s + 1) * 2.5; M.box([cx, top + 1.3, cz], [w, 2.6, w * .8], yaw, G.col); M.box([cx, top + 2.66, cz], [w + .4, .14, w * .8 + .4], yaw, [.5, .47, .42]); for (let k = 0; k < 3; k++) { const x = cx + (hash(s + k * 3) - .5) * 9, z = cz + (hash(s + k * 7) - .5) * 9; if (this.inside(b, x, z)) k === 2 ? M.box([x, top + .7, z], [1.1, 1.4, 1.1], yaw, [.62, .63, .62]) : M.box([x, top + .8, z], [.7, 1.6, .7], yaw, G.col.map(v => v * .8)); } } else if (ar > 45 && hash(s + 2) < .75) { const x = cx + (hash(s + 4) - .5) * 4, z = cz + (hash(s + 5) - .5) * 4; if (this.inside(b, x, z)) { const y = roofY(x, z); M.box([x, y + .4, z], [.55, 1.5, .55], yaw, G.mat === 1 ? G.col : [.7, .66, .58]); M.box([x, y + 1.2, z], [.72, .1, .72], yaw, [.3, .12, .07]); } } }
-    if (M.P.length) { t.sky = new THREE.Mesh(M.build(), this.detailMat); t.sky.castShadow = true; t.sky.matrixAutoUpdate = false; this.group.add(t.sky); }
+    if (M.P.length) { t.sky = new THREE.Mesh(onlyOnCard(M.build()), this.detailMat); t.sky.castShadow = true; t.sky.matrixAutoUpdate = false; this.group.add(t.sky); }
   }
   /** Balconies, bays, awnings, air conditioning, pipes, eaves and aerials, built only close to the player. */
-  buildDetail(t) {
+  *detailSteps(t) {
     const M = new Builder(), Q = new Builder(), iron = [.028, .028, .032], conc = [.52, .49, .44], AW = [null, [[.07, .22, .13], [.70, .66, .55]], [[.60, .20, .05], [.72, .62, .45]], [[.06, .14, .33], [.68, .68, .66]]];
     for (const w of t.bal) {
+      yield;
       const { a, u, n, L, s0, s1, base, fh, l, G, fam, top, gy } = w, bx = (x0, x1, y0, y1, d0, d1, c, m = M) => m.slab(a, u, n, x0, x1, y0, y1, d0, d1, c), H = k => hash(G.seed * 997 + k), S = G.seed; if (fam >= 20) { if (fam === 21) for (let f = 1; f <= l; f++) bx(s0, s1, base + f * fh - .25, base + f * fh + .1, 0, .28, G.col); if (fam === 22) bx(s0, s1, top - .1, top + .16, 0, .4, G.col2); continue; }
       if (fam > 9 && fam !== 12 && fam !== 11) continue; if (!w.low && (G.cornice || w.tile)) { bx(s0, s1, top - .1, top + .07, 0, w.tile ? .42 : .26, w.tile ? [.30, .115, .06] : conc); if (G.cornice > 1) bx(s0, s1, top - .3, top - .1, 0, .2, [.74, .71, .64]); } if (!w.tile && !w.low && w.par > .5) bx(s0, s1, top + w.par - .02, top + w.par + .08, -.06, .1, conc);
       const nb = Math.max(1, Math.floor(L / G.bay + .35)), bw = L / nb; if (bw < 1.3 || l < 1) continue;
@@ -168,12 +176,13 @@ export class City {
       if (G.ground === 1 && l >= 2) bx(s0, s1, base + fh - .28, base + fh - .06, 0, .16, G.band ? G.col2 : conc);
     }
     for (const { b, ridge, roofY } of t.roofs) { const s = b.g * 29 + b.i, x = b.x + (hash(s) - .5) * 5, z = b.z + (hash(s + 1) - .5) * 5; if (hash(s + 2) < .7 && this.inside(b, x, z)) { const y = roofY(x, z); M.box([x, y + 1.2, z], [.04, 2.4, .04], 0, [.3, .3, .3]); for (let k = 0; k < 5; k++) M.box([x, y + 2.3 - k * .06, z], [.9 - k * .12, .02, .02], hash(s + 3) * 3, [.45, .45, .45]); if (hash(s + 4) < .35) M.box([x + .6, y + .7, z], [.7, .7, .06], hash(s + 5) * 6, [.75, .75, .73]); } }
-    t.detail = new THREE.Group(); t.detail.matrixAutoUpdate = false; if (M.P.length) { const m = new THREE.Mesh(M.build(), this.detailMat); m.castShadow = m.receiveShadow = true; t.detail.add(m); } if (Q.P.length) t.detail.add(new THREE.Mesh(Q.build(), this.glassMat)); this.group.add(t.detail);
+    t.detail = new THREE.Group(); t.detail.matrixAutoUpdate = false; if (M.P.length) { const m = new THREE.Mesh(onlyOnCard(M.build()), this.detailMat); m.castShadow = m.receiveShadow = true; t.detail.add(m); } if (Q.P.length) t.detail.add(new THREE.Mesh(Q.build(), this.glassMat)); this.group.add(t.detail);
   }
   /** Stream tiles: massing within view distance, facade detail close by. */
   update(x, z, radius, view, budget = 2) {
-    let left = budget, det = 1, pend = 0; const q = []; for (const t of this.tiles.values()) { const d = Math.max(Math.abs(t.x - x), Math.abs(t.z - z)) - CT / 2; if (!t.done) { if (d < view + 150) q.push([d, t]); continue; } if (t.mesh) t.mesh.visible = d < view; if (t.sky) t.sky.visible = d < view * .7; if (t.fences) for (const f of t.fences) f.visible = d < 420; if (d < radius && !t.detail && det) { this.buildDetail(t); det = 0; } if (t.detail) { t.detail.visible = d < radius + 60; if (d > radius + 700) { this.group.remove(t.detail); t.detail.traverse(o => o.geometry?.dispose()); t.detail = null; } } }
-    q.sort((a, b) => a[0] - b[0]); for (const [, t] of q) { if (left-- <= 0) { pend++; continue; } this.buildTile(t); } return pend;
+    if (budget > 2) this.finish(); let left = budget, det = budget > 2 || !this.job ? 1 : 0, pend = 0, D = null, dd = 1e9; const q = []; for (const t of this.tiles.values()) { const d = Math.max(Math.abs(t.x - x), Math.abs(t.z - z)) - CT / 2; if (!t.done) { if (d < view + 150) q.push([d, t]); continue; } if (t.mesh) t.mesh.visible = d < view; if (t.sky) t.sky.visible = d < view * .7; if (t.fences) for (const f of t.fences) f.visible = d < 420; if (d < radius && !t.detail && det && d < dd) { D = t; dd = d; } if (t.detail) { t.detail.visible = d < radius + 60; if (d > radius + 700) { this.group.remove(t.detail); t.detail.traverse(o => o.geometry?.dispose()); t.detail = null; } } }
+    q.sort((a, b) => a[0] - b[0]); if (budget > 2) { for (const [, t] of q) { if (left-- <= 0) { pend++; continue; } this.buildTile(t); } if (D) this.buildDetail(D); return pend; }
+    const n = q.find(([, t]) => t !== this.job?.t); if (n && n[0] < 90) { this.finish(); if (!n[1].done) this.buildTile(n[1]); } else if (!this.job) { if (n && (n[0] < view * .6 || !D)) this.job = { t: n[1], g: this.tileSteps(n[1]) }; else if (D) this.job = { t: D, g: this.detailSteps(D) }; } return q.length;
   }
 }
 const P3 = (a, u, n, x, y, d) => [a[0] + u[0] * x + n[0] * d, y, a[1] + u[1] * x + n[1] * d];
