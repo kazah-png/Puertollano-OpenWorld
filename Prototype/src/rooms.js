@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Mesher, rgb } from './build3d.js';
 import { addSegment, addCircle, removeSet } from './collide.js';
 import { clamp, hash } from './data.js';
+import { MORE, DIM2, THEME2 } from './rooms2.js';
 export const PY = 1600; const STEP = 90, PI = Math.PI;
 const GOODS = ['#c4432e', '#e0b23a', '#3f7d58', '#2f5d8c', '#e8e2d2', '#8c4f9a', '#d9772e', '#6ea0b8', '#a33a5a', '#77602f'], CLOTH = ['#2c3f5c', '#a9512f', '#e9e6de', '#4a5638', '#2b2e31', '#7a2c33', '#b98a35', '#5a5e64', '#3f5f86', '#8c9094'];
 
@@ -39,7 +40,7 @@ const THEME = {
   super: ['#cfd0cb', '#e4e2d8', '#3f7d58'], bakery: ['#b98d5e', '#eadfc6', '#8a5a32'], clothes: ['#b59a78', '#e9e5dc', '#5a4a3c'], bazaar: ['#c2c3bf', '#e2dccb', '#b23a2c'], pharmacy: ['#dfe3e0', '#f0f2ef', '#3f8a63'], electronics: ['#8d9296', '#dfe2e4', '#2f5d8c'], books: ['#8a6844', '#e0d6bf', '#5c3a24'], hardware: ['#a4a29b', '#d8d2c2', '#c06a2a'], furniture: ['#a88a66', '#ece8de', '#6d6250'], optician: ['#d3d5d4', '#eef0f0', '#2c4a72'], hair: ['#4a4d50', '#e6e0d6', '#8c3a44'], agency: ['#9a9c9d', '#e8e6df', '#3b5a74'], bank: ['#b7b2a6', '#e9e6dc', '#2f5f55'], garage: ['#6f706e', '#b9b8b1', '#c1922c'], gym: ['#3a3d40', '#cfd0cc', '#b23a2c'], dealer: ['#c9cbcb', '#eff0ee', '#26343f'], restaurant: ['#9a7350', '#e2d2b2', '#6b2f22'], bar: ['#7d6a55', '#d8c39c', '#3f5a4c'],
   auditorium: ['#7c6a5a', '#e2dccf', '#7a2f36'], hall: ['#3a2c2a', '#5c3b34', '#2b1d1b'], townhall: ['#c4c1b8', '#e8e6df', '#5c6a74'], culture: ['#b49a7a', '#efe9dd', '#7f5a48'], museum: ['#6b6257', '#d9d2c4', '#7a2438'], station: ['#b9b3a6', '#e6dcc6', '#a8552f'], baths: ['#c9d2cf', '#e9eeea', '#3f8088'], police: ['#a9adae', '#e3e6e6', '#28456b'], annex: ['#4a4a48', '#8d8a82', '#6f6a5f'], home: ['#a88460', '#ece6d8', '#ece6d8']
 };
-const PARQ = new Set(['clothes', 'books', 'bar', 'restaurant', 'furniture', 'home', 'culture', 'bakery', 'auditorium', 'hall']);
+Object.assign(THEME, THEME2); const PARQ = new Set(['clothes', 'books', 'bar', 'restaurant', 'furniture', 'home', 'culture', 'bakery', 'auditorium', 'hall']);
 
 export class Rooms {
   constructor(scene) {
@@ -102,12 +103,13 @@ export class Rooms {
       vault() { opt.noWin = 1; box('#5a5e62', '#8d9296', '#c1922c', '#6f7276'); for (let i = 0; i < 3; i++) { k.at(-3 + i * 3, -Z + .7).b('#7a6a4a', 0, .5, 0, 1.5, 1, .8).solid(0, 0, 1.5, .8); for (let j = 0; j < 6; j++) k.b('#5f7a4a', -.5 + j % 3 * .5, 1.06 + Math.floor(j / 3) * .11, 0, .42, .1, .3); spot(-3 + i * 3, -Z + 1.7, 1.1, 'loot', 'Llenar la bolsa', 'Fill the bag', { i }); } for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) k.at(-X + .12, -3 + i * .6, PI / 2).b('#a9adb0', 0, .4 + j * .5, 0, .54, .44, .08).b('#5a5e62', .15, .4 + j * .5, .05, .05, .05, .02); k.at(2.8, 1.2).b('#33403c', 0, .55, 0, .9, 1.1, .5).glow([1.1, .7, .15], 0, 1.12, 0, .7, .02, .35).solid(0, 0, .9, .5); spot(2.8, 2.1, 1.3, 'panel5', 'Panel de carburo', 'Carbide panel'); },
       home() { home(k, R, opt, { w, d, h, X, Z, box, spot, who }); }
     };
-    (B[kind] || B.agency).call(this); const gr = R.group; if (k.P.length) { const m = new THREE.Mesh(k.build(), this.mat); m.receiveShadow = true; gr.add(m); } if (k.G.P.length) { const m = new THREE.Mesh(k.G.build(), this.gm); m.renderOrder = 3; gr.add(m); } if (k.E.P.length) gr.add(new THREE.Mesh(k.E.build(), this.em)); gr.position.set(ox, PY, 0); gr.visible = false; this.scene.add(gr); return R;
+    if (MORE[kind]) MORE[kind]({ k, R, box, spot, who, client, staff, buy, counter, shelf, plant, chair, desk, picture, sofa, w, d, h, X, Z, PI, PY }); else (B[kind] || B.agency).call(this); const gr = R.group; if (k.P.length) { const m = new THREE.Mesh(k.build(), this.mat); m.receiveShadow = true; gr.add(m); } if (k.G.P.length) { const m = new THREE.Mesh(k.G.build(), this.gm); m.renderOrder = 3; gr.add(m); } if (k.E.P.length) gr.add(new THREE.Mesh(k.E.build(), this.em)); gr.position.set(ox, PY, 0); gr.visible = false; this.scene.add(gr); return R;
   }
   /** Shop name painted on the wall behind the counter. */
   label(R, text, bg = '#15181a', fg = '#f3b43f') { if (R.lab === text) return; R.lab = text; if (!R.labM) { R.cv = document.createElement('canvas'); R.cv.width = 1024; R.cv.height = 160; R.tx = new THREE.CanvasTexture(R.cv); R.tx.colorSpace = THREE.SRGBColorSpace; R.labM = new THREE.Mesh(new THREE.PlaneGeometry(R.sign.w, R.sign.w * .156), new THREE.MeshBasicMaterial({ map: R.tx, color: 0xcccccc })); R.labM.position.set(0, R.sign.y - PY, R.sign.z); R.group.add(R.labM); } const g = R.cv.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 1024, 160); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = 100; do g.font = `800 ${s}px "Saira Condensed", sans-serif`; while (g.measureText(text).width > 960 && (s -= 6) > 30); g.fillText(text, 512, 86); R.tx.needsUpdate = true; }
 }
 const DIM = { super: [13, 11, 3.6], bakery: [8, 7, 3.1], clothes: [10.5, 10, 3.2], bazaar: [13, 13, 3.4], pharmacy: [8, 7.5, 3.1], electronics: [9, 8.5, 3.1], books: [9, 9, 3.2], hardware: [10, 9, 3.2], furniture: [14, 12, 3.4], optician: [8, 7, 3.1], hair: [8, 7.5, 3.1], agency: [8, 7.5, 3], bank: [11, 9, 3.4], garage: [12, 10, 4.4], gym: [13, 11, 3.6], dealer: [20, 15, 4.6], restaurant: [12, 11, 3.2], bar: [11, 8.6, 3.1], auditorium: [18, 11, 4.4], hall: [30, 40, 13], townhall: [17, 12, 4], culture: [18, 13, 3.6], museum: [15, 11, 3.6], station: [15, 9, 4.6], baths: [13, 10, 4.2], police: [13, 10, 3.2], vault: [11, 9, 3.2], home: o => HOMES[o.type].dim };
+Object.assign(DIM, DIM2);
 /** Layout recipes per dwelling type: overall size, partition line, rooms. All invented. */
 export const HOMES = { studio: { dim: [6.4, 5.8, 2.6], beds: 0 }, flat1: { dim: [8.4, 7, 2.6], beds: 1 }, flat2: { dim: [10, 8, 2.6], beds: 2 }, flat3: { dim: [11.6, 9, 2.6], beds: 3 }, flat4: { dim: [13, 10, 2.7], beds: 3 }, house: { dim: [10.4, 9, 2.9], beds: 2, rustic: 1 }, duplex: { dim: [12.4, 9.6, 2.7], beds: 3 }, colony: { dim: [9, 7.6, 2.8], beds: 2, rustic: 1 }, loft: { dim: [10, 7.4, 4], beds: 0, loft: 1 } };
 function home(k, R, opt, { w, d, h, X, Z, box, spot }) {
