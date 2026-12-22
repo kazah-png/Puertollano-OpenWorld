@@ -21,7 +21,7 @@ export class Systems {
   constructor(x) {
     this.x = x; this.rooms = new Rooms(x.scene); this.doors = new Doors(x.W, x.scene, x.city); this.actors = []; this.units = []; this.foes = []; this.job = null; this.en = 100; this.spotT = 0; this.sheet = new Sheet({ t: x.t, click: () => x.audio.ui(), open: x.uiOpen, close: x.uiClose });
     const bm = new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.6, 3), transparent: true, opacity: .9, toneMapped: false }), bg = new THREE.CylinderGeometry(.018, .018, 1, 5).rotateX(Math.PI / 2); this.beams = [...Array(8)].map(() => { const m = new THREE.Mesh(bg, bm); m.visible = false; m.life = 0; x.scene.add(m); return m; });
-    this.buses = x.W.props.filter(p => p.k === 2 && Math.hypot(p.x + 100, p.z + 300) < 3200); this.bankLot = pavilion(x.W, x.city, x.scene, 'module', 'Oficina móvil Caja Cuenca', 470, -1790); this.bank = this.doors.add({ t: 'fict', kind: 'bank', x: this.bankLot.x, z: this.bankLot.z, yaw: this.bankLot.yaw, name: 'Oficina móvil Caja Cuenca (ficticia)', src: 'fictional', o: 8.5, c: 14.5, seed: 4 }); this.reset();
+    this.buses = x.W.stops.filter(p => Math.hypot(p.x + 100, p.z + 300) < 3200); this.bankLot = pavilion(x.W, x.city, x.scene, 'module', 'Oficina móvil Caja Cuenca', 470, -1790); this.bank = this.doors.add({ t: 'fict', kind: 'bank', x: this.bankLot.x, z: this.bankLot.z, yaw: this.bankLot.yaw, name: 'Oficina móvil Caja Cuenca (ficticia)', src: 'fictional', o: 8.5, c: 14.5, seed: 4 }); this.reset();
   }
   L(es, en) { return this.x.opt.lang === 'es' ? es : en; } nm(o) { return o[this.x.opt.lang] || o.es; } n(id) { return this.nm(ITEMS[id]); }
   say(es, en, who = 'Nieves') { this.x.say([{ who, es, en }]); }

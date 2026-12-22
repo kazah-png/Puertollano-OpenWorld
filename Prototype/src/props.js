@@ -5,6 +5,8 @@ import { Mesher, rgb } from './build3d.js';
 import { addCircle } from './collide.js';
 import { env } from './terrain.js';
 import { Structures } from './structures.js';
+import { Street } from './street.js';
+import { Landmarks } from './landmarks.js';
 
 function leafTexture() {
   const s = 256, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), r = rng(9);
@@ -99,10 +101,10 @@ const blocked = (x, z, r) => { const n = nearestEdge(x, z, e => e.c < 10, 0); re
 export const LANDMARKS = { fuente: [0, 0], minero: [403898 - 403713, 4282700 - 4283420] };
 
 export class Props {
-  constructor(W, scene) {
+  constructor(W, scene, S) {
     this.scene = scene; this.group = new THREE.Group(); scene.add(this.group); const mat = this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, metalness: .12 }); const dbl = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, side: THREE.DoubleSide });
     const G = { 0: benchGeo(), 1: binGeo(), 2: busGeo(), 3: signalGeo(), 5: chimneyGeo(), 6: kioskGeo(), 7: coolingGeo(), 8: castillete(), 9: wagonGeo(), 10: locoGeo(), 11: stopGeo(0), 12: stopGeo(1), 13: fountainGeo(), 14: waterTower(), 15: memorialGeo() }; const R = { 1: .25, 3: .1, 5: 1.6, 6: 1.4, 7: 9.5, 11: .05, 12: .05, 13: 1.9, 15: .8, 9: .9 }; this.signals = []; this.far = [];
-    const by = {}; for (const p of W.props) if (p.k !== 4) (by[p.k] ||= []).push(p); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    const by = {}; for (const p of W.props) if (p.k !== 4 && p.k !== 11 && p.k !== 12) (by[p.k] ||= []).push(p); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
     for (const k in by) {
       const l = by[k], im = new THREE.InstancedMesh(G[k], k === '7' ? dbl : mat, l.length); l.forEach((p, i) => { let { x, z, yaw } = p; const side = [2, 3, 11, 12].includes(+k); if (side) { const o = p.w / 2 + .9; x -= Math.cos(yaw) * o; z += Math.sin(yaw) * o; } if (+k === 2) yaw += Math.PI / 2; const y = groundHeight(x, z), s = +k === 5 ? .8 + hash(i) * .7 : 1; m.compose(new THREE.Vector3(x, y - (+k > 4 ? .1 : 0), z), q.setFromAxisAngle(up, yaw), new THREE.Vector3(s, s, s)); im.setMatrixAt(i, m); if (R[k] && !blocked(x, z, R[k])) addCircle(x, z, R[k], y - 1, y + 3); if (+k === 3) this.signals.push({ x, z, y, yaw, px: p.x, pz: p.z }); if (+k === 10 || +k === 8) for (const [dx, dz] of [[-1.4, -1.4], [1.4, -1.4], [1.4, 1.4], [-1.4, 1.4]]) addCircle(x + dx, z + dz, .5, y, y + 5); });
       im.castShadow = im.receiveShadow = true; im.computeBoundingSphere(); im.frustumCulled = false; this.group.add(im);
@@ -116,7 +118,7 @@ export class Props {
     const lm = (g, x, z, dy = 0, yaw = 0) => { const o = new THREE.Mesh(g, dbl); o.position.set(x, groundHeight(x, z) + dy, z); o.rotation.y = yaw; o.castShadow = o.receiveShadow = true; this.group.add(o); return o; };
     let fy = -1e9; for (let i = 0; i < 24; i++) for (const r of [0, 3, 5.6]) fy = Math.max(fy, groundHeight(Math.cos(i * .262) * r, Math.sin(i * .262) * r)); lm(fuenteAgria(), 0, 0, fy - groundHeight(0, 0) + .015); for (let i = 0; i < 8; i++) { const a = (i + .5) * Math.PI / 4; addCircle(Math.cos(a) * 5.35, Math.sin(a) * 5.35, .2, groundHeight(0, 0) - 1, groundHeight(0, 0) + 4); } addCircle(0, 0, .75, groundHeight(0, 0) - 1, groundHeight(0, 0) + 3);
     const [mx, mz] = LANDMARKS.minero; lm(hilltopMiner(), mx, mz, -.4, .3); addCircle(mx, mz, 3.6, groundHeight(mx, mz) - 2, groundHeight(mx, mz) + 9);
-    this.structures = new Structures(W, this.group); this.skyline(W, mat); this.steam();
+    this.structures = new Structures(W, this.group); this.street = new Street(W, this.group); this.places = new Landmarks(W, S, this.group); if (this.places.row) this.street.addRow(this.places.row); this.skyline(W, mat); this.steam();
   }
   /** Generalised, fictional refinery silhouettes: scenery only, not a layout of the real plant. */
   skyline(W, mat) {
@@ -128,6 +130,7 @@ export class Props {
     this.steamMat = new THREE.SpriteMaterial({ map: t, depthWrite: false, transparent: true, opacity: .5 }); for (let i = 0; i < 36; i++) { const s = new THREE.Sprite(this.steamMat); const [x, z] = src[i % 3]; s.userData = { x, z, y: groundHeight(x, z) + 42, p: i / 36 }; this.group.add(s); this.puffs.push(s); }
   }
   update(x, z, time, night, sunCol) {
+    this.street.update(x, z, night); this.places.update(x, z, this.hour || 12, night);
     for (const c of this.lampCells) { const d = Math.max(Math.abs(c.x - x), Math.abs(c.z - z)) - 150; c.a.visible = d < 420; c.b.visible = d < (night > .05 ? 2200 : 300); }
     const v = .25 + night * 3.2; this.headMat.color.setRGB(v, v * .78, v * .48); this.plant.material.opacity = night; this.plant.visible = night > .02;
     for (const s of this.puffs) { const u = s.userData, p = (u.p + time * .012) % 1, q = p * 13 % 1; s.position.set(u.x + p * 190, u.y + Math.sqrt(p) * 85, u.z - p * 60); const k = 8 + p * 62; s.scale.set(k, k, 1); } this.steamMat.opacity = .16; this.steamMat.color.copy(sunCol);

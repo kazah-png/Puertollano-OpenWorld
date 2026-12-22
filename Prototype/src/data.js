@@ -3,6 +3,7 @@ export const E0 = 403713, N0 = 4282700;
 export const INNER = { x0: 401000 - E0, z0: N0 - 4289500, cell: 5, nc: 1600, nr: 2100, cc: 800, cr: 1050 };
 const BW = INNER.nc / 5, patches = new Map();                          // 25 m blocks refined to 1.25 m where streets are regraded
 export const patchAt = (bc, br) => patches.get(br * BW + bc);
+export const setPatch = (bc, br, h) => { h.soft = 1; patches.set(br * BW + bc, h); };
 export const OUTER = { x0: 398000 - E0, z0: N0 - 4290000, cell: 25, nc: 480, nr: 480 };
 export const COVER = { DRY: 0, FARM: 1, OLIVE: 2, URBAN: 3, GRASS: 4, INDUSTRY: 5, SCRUB: 6, ROCK: 7, WATER: 8, VINE: 9, PLAZA: 10, PITCH: 11, PARKING: 12, SAND: 13 };
 export const FLAG = { BRIDGE: 1, ROUNDABOUT: 2, TUNNEL: 4, URBAN: 8 };

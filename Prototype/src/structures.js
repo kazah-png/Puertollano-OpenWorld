@@ -31,7 +31,7 @@ function trackTexture() {
 export class Structures {
   constructor(W, group) {
     this.W = W; this.S = new Chunks(); this.B = new Chunks(); this.stats = { decks: 0, piers: 0, stairs: 0, masts: 0, walls: 0 };
-    this.tracks(); for (const d of W.decks) this.deck(d); for (const r of W.rwalls) this.wall(r); for (const e of W.edges) if (e.c >= 10) this.stairs(e);
+    this.tracks(); for (const o of W.slabs || []) this.slab(o); this.rowsOfTrack(); for (const d of W.decks) if (!d.slab) this.deck(d); for (const r of W.rwalls) this.wall(r); for (const e of W.edges) if (e.c >= 10) this.stairs(e);
     for (const p of W.plats) this.platform(p); for (const c of W.canopies) this.canopy(c);
     this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86, side: THREE.DoubleSide }); this.S.build(group, this.mat); this.B.build(group, new THREE.MeshStandardMaterial({ map: trackTexture(), roughness: .95 }), false); this.S = this.B = null;
   }
@@ -46,22 +46,35 @@ export class Structures {
       }
     }
   }
+  /** Parallel tracks share one bridge: each deck reaches half way to its neighbour, so slabs meet instead of overlapping. */
+  rowsOfTrack() {
+    const R = this.W.decks.filter(d => d.rail); for (const d of R) { const m = line(d.w, (d.s0 + d.s1) / 2); d.l = d.r = 2.9; d.row = [0, 0]; for (const o of R) { if (o === d || o.w === d.w) continue; let b = 1e9, bs = 0; for (let s = o.s0 - 8; s <= o.s1 + 8; s += 2) { const q = line(o.w, Math.max(0, Math.min(o.w.len, s))), D = Math.hypot(q.x - m.x, q.z - m.z); if (D < b) { b = D; bs = s; } } if (b > (d.style === 'viaduct' ? 10 : 7.5)) continue; const q = line(o.w, Math.max(0, Math.min(o.w.len, bs))), lat = (q.x - m.x) * -m.dz + (q.z - m.z) * m.dx; if (Math.abs(lat) < 1) continue; if (lat < 0) { d.l = Math.min(d.l, b / 2 + .02); d.row[0] = 1; } else { d.r = Math.min(d.r, b / 2 + .02); d.row[1] = 1; } } if (d.row[0] && d.l > 2.89) d.l = 3.6; if (d.row[1] && d.r > 2.89) d.r = 3.6; } }
+  /** One wide cover over the tracks that carries a street and its footways. Heights follow the streets on it. */
+  slab(o) {
+    const S = this.S, { c, a, hu, hv } = o, b = [a[1], -a[0]], P = (u, v) => [c[0] + a[0] * u + b[0] * v, c[1] + a[1] * u + b[1] * v], Y = o.Y, N = Math.round(hu / .75), M = Math.round(hv / .75), G = []; for (let i = 0; i <= N; i++) { G.push([]); for (let j = 0; j <= M; j++) { const [x, z] = P(-hu + 2 * hu * i / N, -hv + 2 * hv * j / M); G[i].push([x, Y(x, z), z]); } }
+    const col = p => { const n = nearestEdge(p[0], p[2], e => e.c < 9 && !(e.f & 4), 0); return n && n.d < n.e.w / 2 ? COL.asphalt : COL.walk; }; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { S.quad(G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1], col(G[i][j]), [0, 1, 0]); const L = p => [p[0], p[1] - .85, p[2]]; S.quad(L(G[i][j]), L(G[i][j + 1]), L(G[i + 1][j + 1]), L(G[i + 1][j]), COL.dark, [0, -1, 0]); }
+    const red = lin(o.color); for (const i of [0, N]) { const s = i ? 1 : -1, out = p => [p[0] + a[0] * .12 * s, p[1], p[2] + a[1] * .12 * s]; for (let j = 0; j < M; j++) { const p = out(G[i][j]), q = out(G[i][j + 1]); { const m = [(p[0] + q[0]) / 2 + a[0] * 1.6 * s, (p[2] + q[2]) / 2 + a[1] * 1.6 * s]; if (groundHeight(...m) > p[1] - 1.3) continue; } const v = (e, h) => [e[0], e[1] + h, e[2]]; S.quad(v(p, -1.35), v(p, .18), v(q, .18), v(q, -1.35), red); S.quad(v(p, .18), v([p[0] - a[0] * .24 * s, p[1], p[2] - a[1] * .24 * s], .18), v([q[0] - a[0] * .24 * s, q[1], q[2] - a[1] * .24 * s], .18), v(q, .18), red); for (const h of [.5, .8, 1.12]) S.bar(v(p, h), v(q, h), h > 1 ? .045 : .022, red); S.bar(v(p, .18), v(p, 1.12), j % 2 ? .02 : .04, red); addSegment(p[0], p[2], q[0], q[2], Math.min(p[1], q[1]) - 1, Math.max(p[1], q[1]) + 1.6); } }
+    const at = (x, z) => { const dx = x - c[0], dz = z - c[1], u = dx * a[0] + dz * a[1], v = dx * b[0] + dz * b[1]; if (Math.abs(u) > hu || Math.abs(v) > hv) return null; const fi = (u + hu) / (2 * hu) * N, fj = (v + hv) / (2 * hv) * M, i = Math.min(fi | 0, N - 1), j = Math.min(fj | 0, M - 1), s = fi - i, t = fj - j; return G[i][j][1] * (1 - s) * (1 - t) + G[i + 1][j][1] * s * (1 - t) + G[i][j + 1][1] * (1 - s) * t + G[i + 1][j + 1][1] * s * t; };
+    (this.W.platforms ||= []).push((x, z, ref) => { const y = at(x, z); return y !== null && ref > y - 1.6 ? y : null; }); this.stats.slabs = (this.stats.slabs || 0) + 1;
+  }
   deck(d) {
-    const { w, s0, s1, hw, rail } = d, S = this.S, L = s1 - s0, n = Math.max(1, Math.ceil(L / 3)), foot = !rail && w.c >= 10, th = foot ? .32 : .85, ph = rail ? .55 : foot ? 1.05 : .95, top = foot ? COL.walk : rail ? COL.ballast : COL.asphalt; let P = null; this.stats.decks++; const mid = line(w, (s0 + s1) / 2), side = o => rail && this.W.rails.some(r => r !== w && Math.abs(r.pts[0] - mid.x) < r.len + 30 && this.dRail(r, mid.x - mid.dz * o, mid.z + mid.dx * o) < 2.6), skL = side(-4.4), skR = side(4.4);
+    const steel = d.style === 'steel', { w, s0, s1, hw, rail } = d, S = this.S, L = s1 - s0, n = Math.max(1, Math.ceil(L / 3)), foot = !rail && w.c >= 10, th = foot ? .32 : .85, ph = rail ? .55 : foot ? 1.05 : .95, top = foot ? COL.walk : rail ? COL.ballast : COL.asphalt; let P = null; this.stats.decks++; const mid = line(w, (s0 + s1) / 2), side = o => rail && this.W.rails.some(r => r !== w && Math.abs(r.pts[0] - mid.x) < r.len + 30 && this.dRail(r, mid.x - mid.dz * o, mid.z + mid.dx * o) < 2.6), skL = rail && d.row[0] || side(-4.4), skR = rail && d.row[1] || side(4.4); void steel;
     for (let i = 0; i <= n; i++) {
-      const s = s0 + L * i / n, q = line(w, s), y = profileY(w, s) + (rail ? -.34 : .04), c = (o, h) => [q.x - q.dz * o, y + h, q.z + q.dx * o], R = w.w ? w.w / 2 : hw;
+      const s = s0 + L * i / n, q = line(w, s), y = profileY(w, s) + (rail ? -.34 : .04), c = (o, h) => { if (rail) o = o < 0 ? o * d.l / hw : o * d.r / hw; return [q.x - q.dz * o, y + h, q.z + q.dx * o]; }, R = w.w ? w.w / 2 : hw;
       const V = { e: c(-hw, 0), f: c(hw, 0), a: c(-R, 0), b: c(R, 0), lo: c(-hw + .1, -th), lp: c(hw - .1, -th), pl: [c(-hw, 0), c(-hw, ph), c(-hw + .22, ph), c(-hw + .22, 0)], pr: [c(hw - .22, 0), c(hw - .22, ph), c(hw, ph), c(hw, 0)], ta: c(-hw, 0), y };
       if (P) {
         S.quad(P.a, P.b, V.b, V.a, top, [0, 1, 0]); if (R < hw - .01) { S.quad(P.e, P.a, V.a, V.e, COL.walk, [0, 1, 0]); S.quad(P.b, P.f, V.f, V.b, COL.walk, [0, 1, 0]); }
         S.quad(P.e, V.e, V.lo, P.lo, COL.conc); S.quad(P.f, P.lp, V.lp, V.f, COL.conc); S.quad(P.lo, V.lo, V.lp, P.lp, COL.dark, [0, -1, 0]);
+        if (foot && L > 24) for (const [a, b] of [[P.pl, V.pl], [P.pr, V.pr]]) { const v = (p, h) => [p[0], p[1] + h, p[2]], g = COL.galv; S.bar(v(a[0], 1.75), v(b[0], 1.75), .06, g); S.bar(v(a[0], -.2), v(b[0], -.2), .07, g); S.bar(v(a[0], -.2), v(a[0], 1.75), .045, g); i % 2 ? S.bar(v(a[0], -.2), v(b[0], 1.75), .035, g) : S.bar(v(a[0], 1.75), v(b[0], -.2), .035, g); }
         if (foot) for (const [a, b] of [[P.pl, V.pl], [P.pr, V.pr]]) { S.bar(a[1], b[1], .035, COL.iron); S.bar([a[1][0], a[1][1] - .5, a[1][2]], [b[1][0], b[1][1] - .5, b[1][2]], .02, COL.iron); S.bar(a[0], a[1], .03, COL.iron); }
         const gap = o => { if (rail) return false; const m = line(w, s - L / n / 2), x = m.x - m.dz * o, z = m.z + m.dx * o, q = nearestEdge(x, z, e => e !== w && e.c < 10, 0); return !!q && q.d < q.e.w / 2 + .6 && Math.abs(edgeY(q.e, q.s, x, z) - y) < 1.3; }, gl = gap(-hw + .1), gr = gap(hw - .1);
         if (foot) ;
-        else { if (!skL && !gl) S.loft(P.pl, V.pl, COL.conc, i === 1 || i === n); if (!skR && !gr) S.loft(P.pr, V.pr, COL.conc, i === 1 || i === n); if (!rail) for (const k of [gl ? 0 : 'pl', gr ? 0 : 'pr']) if (k) S.bar([P[k][1][0], P[k][1][1] + .25, P[k][1][2]], [V[k][1][0], V[k][1][1] + .25, V[k][1][2]], .04, COL.galv); }
-        const lo = Math.min(P.y, V.y), hi = Math.max(P.y, V.y); if (!gl) addSegment(P.pl[0][0], P.pl[0][2], V.pl[0][0], V.pl[0][2], lo - .3, hi + 1.4); if (!gr) addSegment(P.pr[3][0], P.pr[3][2], V.pr[3][0], V.pr[3][2], lo - .3, hi + 1.4);
+        else { const G = d.style === 'steel' && lin('#6b3a2b'); for (const [k, no, sg] of [['pl', skL || gl, -1], ['pr', skR || gr, 1]]) { if (no) continue; if (!G) { S.loft(P[k], V[k], COL.conc, i === 1 || i === n); continue; } const o = k === 'pl' ? 0 : 3, A = P[k][o], B = V[k][o], v = (p, h) => [p[0], p[1] + h, p[2]]; S.quad(v(A, -1.1), v(A, 1.15), v(B, 1.15), v(B, -1.1), G); for (const h of [-1.1, 1.15]) S.bar(v(A, h), v(B, h), .09, G); S.bar(v(A, -1.1), v(A, 1.15), .07, G); void sg; } if (!rail) for (const k of [gl ? 0 : 'pl', gr ? 0 : 'pr']) if (k) S.bar([P[k][1][0], P[k][1][1] + .25, P[k][1][2]], [V[k][1][0], V[k][1][1] + .25, V[k][1][2]], .04, COL.galv); }
+        const lo = Math.min(P.y, V.y), hi = Math.max(P.y, V.y); if (!gl && !skL) addSegment(P.pl[0][0], P.pl[0][2], V.pl[0][0], V.pl[0][2], lo - .3, hi + 1.4); if (!gr && !skR) addSegment(P.pr[3][0], P.pr[3][2], V.pr[3][0], V.pr[3][2], lo - .3, hi + 1.4);
       }
       P = V;
     }
+    if (d.style === 'viaduct') { const red = lin('#a3241f'), wh = lin('#e2ddd2'); for (let s = s0 + 7; s < s1 - 4; s += 12.5) { const q = line(w, s), y = profileY(w, s) - 1.15, yaw = Math.atan2(q.dx, q.dz); S.box(q.x, y - .75, q.z, d.l + d.r - .1, .75, 1.1, yaw, COL.conc); for (const o of [-1.25, 1.25]) { const x = q.x - q.dz * o, z = q.z + q.dx * o, g = groundHeight(x, z), n = nearestEdge(x, z, e => e.c < 9 && !(e.f & 5), 0); if (y - g < 2 || n && n.d < n.e.w / 2 + .7) continue; S.box(x, g - .4, z, .95, y - g - .95, 1.15, yaw, red); S.box(x, g - .4, z, 1.0, y - g - .95, .5, yaw, wh); S.box(x, y - 1.35, z, 1.35, .6, 1.5, yaw, wh); addCircle(x, z, .62, g - 1, y); this.stats.piers++; } } return; }
     const step = foot ? 14 : 17, np = Math.max(0, Math.round(L / step) - 1);             // piers stand clear of the street or track below
     for (let i = 1; i <= np; i++) for (const sh of [0, 3, -3, 5.5, -5.5]) {
       const s = s0 + L * i / (np + 1) + sh, q = line(w, s), y = profileY(w, s) - th, g = groundHeight(q.x, q.z); if (y - g < 2) break; const near = nearestEdge(q.x, q.z, e => e !== w && e.a !== w.a && e.b !== w.b && e.c < 13, 1); if (near && near.d < near.e.w / 2 + near.e.sw * .5 + 1.4) continue; if (!rail && this.W.rails.some(r => Math.abs(r.pts[0] - q.x) < r.len + 50 && this.dRail(r, q.x, q.z) < 3.4)) continue;
@@ -93,13 +106,14 @@ export class Structures {
       addSegment(ax, az, bx, bz, Math.min(a0, b0) - .5, Math.max(a1, b1) + 1.3);
     }
   }
+  /** Steps on steep footways. Nothing is built where a carriageway or another path crosses, and every handrail is solid. */
   stairs(e) {
-    const steps = e.c === 13, Y = (s, q) => deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(q.x, q.z), n0 = Math.max(1, Math.round(e.len / 2)); let any = false;
+    const steps = e.c === 13, Y = (s, q) => deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(q.x, q.z), n0 = Math.max(1, Math.round(e.len / 2)), h = e.w / 2; let any = false; const onRoad = (x, z, m) => { const n = nearestEdge(x, z, r => r.c < 9 && !(r.f & 5), 0); return !!n && n.d < n.e.w / 2 + m; };
     for (let i = 0; i < n0; i++) {
-      const s = e.len * i / n0, t = e.len * (i + 1) / n0, a = line(e, s), b = line(e, t), ya = Y(s, a), yb = Y(t, b), sl = Math.abs(yb - ya) / (t - s); if (sl < (steps ? .1 : .3)) continue; any = true;
-      const n = Math.max(1, Math.round(Math.abs(yb - ya) / .165)), h = e.w / 2, S = this.S;
+      const s = e.len * i / n0, t = e.len * (i + 1) / n0, a = line(e, s), b = line(e, t), ya = Y(s, a), yb = Y(t, b), sl = Math.abs(yb - ya) / (t - s); if (sl < (steps ? .1 : .3)) continue; if ([a, b].some(q => [-h, 0, h].some(o => onRoad(q.x - a.dz * o, q.z + a.dx * o, .25)))) { this.stats.stairsCut = (this.stats.stairsCut || 0) + 1; continue; } any = true;
+      const n = Math.max(1, Math.round(Math.abs(yb - ya) / .165)), S = this.S;
       for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n, y = Math.max(ya + (yb - ya) * u0, ya + (yb - ya) * u1) + .02, A = [a.x + (b.x - a.x) * u0, a.z + (b.z - a.z) * u0], B = [a.x + (b.x - a.x) * u1, a.z + (b.z - a.z) * u1], c = (p, o, v) => [p[0] - a.dz * o, v, p[1] + a.dx * o]; S.loft([c(A, -h, y - .45), c(A, -h, y), c(A, h, y), c(A, h, y - .45)], [c(B, -h, y - .45), c(B, -h, y), c(B, h, y), c(B, h, y - .45)], k % 2 ? COL.walk : COL.kerb); }
-      if (!deckAt(e, (s + t) / 2)) for (const o of [-h, h]) { const p = (q, y) => [q.x - a.dz * o, y, q.z + a.dx * o]; S.bar(p(a, ya + .95), p(b, yb + .95), .03, COL.iron); S.bar(p(a, ya), p(a, ya + .95), .025, COL.iron); }
+      if (!deckAt(e, (s + t) / 2)) for (const o of [-h, h]) { const p = (q, y) => [q.x - a.dz * o, y, q.z + a.dx * o], m = p({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 }, 0), x = nearestEdge(m[0], m[2], r => r !== e && r.c >= 9, 0); if (x && x.d < x.e.w / 2 + .5) continue; S.bar(p(a, ya + .95), p(b, yb + .95), .03, COL.iron); S.bar(p(a, ya + .5), p(b, yb + .5), .018, COL.iron); S.bar(p(a, ya), p(a, ya + .95), .025, COL.iron); const A = p(a, 0), B = p(b, 0); addSegment(A[0], A[2], B[0], B[2], Math.min(ya, yb) - .5, Math.max(ya, yb) + 1.3); this.stats.rails = (this.stats.rails || 0) + 1; }
     }
     if (any) this.stats.stairs++;
   }

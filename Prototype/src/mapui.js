@@ -12,7 +12,7 @@ export class MapUI {
   build() {
     const { W, doors } = this.h, L = this.pts = []; for (const d of doors.list) { const cat = d.t === 'home' ? 'home' : d.t === 'bar' || d.t === 'fict' ? 'fiction' : KIND[d.kind] || 'shop'; L.push({ cat, kind: d.kind, name: d.name, x: d.dx, z: d.dz, d }); }
     const near = (x, z, r) => L.some(p => Math.hypot(p.x - x, p.z - z) < r); for (const p of W.pois) { if (/historic|tourism=(museum|viewpoint|artwork)|leisure=(park|bandstand)|man_made/.test(p.kind) && !near(p.x, p.z, 9)) L.push({ cat: 'culture', kind: 'landmark', name: p.name, x: p.x, z: p.z }); else if (/railway=station/.test(p.kind) && !near(p.x, p.z, 40)) L.push({ cat: 'transport', kind: 'transport', name: p.name, x: p.x, z: p.z }); }
-    let n = 0; for (const p of W.props) if (p.k === 2) L.push({ cat: 'transport', kind: 'stop', name: this.h.L('Parada de autobús', 'Bus stop'), x: p.x, z: p.z, minor: 1, i: n++ }); this.count = {}; for (const p of L) this.count[p.cat] = (this.count[p.cat] || 0) + 1;
+    let n = 0; for (const p of W.stops) L.push({ cat: 'transport', kind: 'stop', name: p.name, x: p.x, z: p.z, minor: 1, i: n++, stop: p }); this.count = {}; for (const p of L) this.count[p.cat] = (this.count[p.cat] || 0) + 1;
   }
   hidden(c) { return (this.h.opt.mapOff ||= []).includes(c); }
   open() {
