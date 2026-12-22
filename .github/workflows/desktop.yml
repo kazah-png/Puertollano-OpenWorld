@@ -15,7 +15,6 @@ jobs:
         include:
           - { name: Windows x64, os: windows-latest, flag: --win, smoke: 'release/win-unpacked/PuertollanoOpenWorld.exe' }
           - { name: Linux x64, os: ubuntu-latest, flag: --linux, smoke: 'xvfb-run -a release/linux-unpacked/puertollano-openworld --no-sandbox' }
-          - { name: macOS, os: macos-latest, flag: --mac, smoke: 'release/mac-arm64/PuertollanoOpenWorld.app/Contents/MacOS/PuertollanoOpenWorld' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,6 +33,34 @@ jobs:
         working-directory: Desktop
         env: { SMOKE_OUT: smoke }
         run: ${{ matrix.smoke }} --smoke-test; code=$?; cat smoke/smoke.json; exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'smoke-${{ runner.os }}', path: Desktop/smoke, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'build-${{ runner.os }}', path: 'Desktop/release/Puertollano-OpenWorld-v*', retention-days: 7, compression-level: 0 }
+  # On its own, because GitHub sometimes has no macOS machine free. The release does not wait for it: its files are added when they exist.
+  macos:
+    name: Build macOS
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Tag matches the version of the game
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./Desktop/package.json').version")"
+      - run: npm install && npm run build
+        working-directory: Prototype
+      - run: npm install && npm run dist -- --mac
+        working-directory: Desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: Start the packaged game and check picture, sound and saves
+        shell: bash
+        working-directory: Desktop
+        env: { SMOKE_OUT: smoke }
+        run: release/mac-arm64/PuertollanoOpenWorld.app/Contents/MacOS/PuertollanoOpenWorld --smoke-test; code=$?; cat smoke/smoke.json; exit $code
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'smoke-${{ runner.os }}', path: Desktop/smoke, retention-days: 14 }
@@ -80,4 +107,19 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" dist/* --title "$TITLE" --notes-file notes.md $PRE --verify-tag
           fi
+        env: { GH_TOKEN: '${{ github.token }}' }
+  release-macos:
+    name: Add macOS to the release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [macos, release]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: build-macOS, path: dist }
+      - run: |
+          gh release download "$GITHUB_REF_NAME" -p SHA256SUMS.txt -D sums
+          cd dist && { grep -v -- '-macOS-' ../sums/SHA256SUMS.txt; sha256sum Puertollano-OpenWorld-v*; } > SHA256SUMS.txt
+          gh release upload "$GITHUB_REF_NAME" Puertollano-OpenWorld-v* SHA256SUMS.txt --clobber
         env: { GH_TOKEN: '${{ github.token }}' }
