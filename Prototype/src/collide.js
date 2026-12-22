@@ -48,3 +48,6 @@ export function clearRay(ax, ay, az, bx, by, bz) {
   return best;
 }
 export const removeSet = set => { for (const s of segs) if (s.set === set) { s.y0 = 1e9; s.y1 = 1e9; } };
+
+/** Obstacles around a point, for tests and debugging. */
+export function nearby(x, z, r) { const o = [...near(x, z, r)].map(s => ['seg', +s.ax.toFixed(1), +s.az.toFixed(1), +s.bx.toFixed(1), +s.bz.toFixed(1), +s.y0.toFixed(1), +s.y1.toFixed(1)]); for (const c of circ) if (Math.hypot(c.x - x, c.z - z) < r + c.r) o.push(['post', +c.x.toFixed(1), +c.z.toFixed(1), +c.r.toFixed(2), +c.y0.toFixed(1), +c.y1.toFixed(1)]); return o; }

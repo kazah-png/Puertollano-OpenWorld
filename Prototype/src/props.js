@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { groundHeight, hash, rng, nearestEdge } from './data.js';
 import { Mesher, rgb } from './build3d.js';
-import { addCircle, addSegment } from './collide.js';
+import { addCircle } from './collide.js';
 import { env } from './terrain.js';
+import { Structures } from './structures.js';
 
 function leafTexture() {
   const s = 256, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), r = rng(9);
@@ -115,16 +116,7 @@ export class Props {
     const lm = (g, x, z, dy = 0, yaw = 0) => { const o = new THREE.Mesh(g, dbl); o.position.set(x, groundHeight(x, z) + dy, z); o.rotation.y = yaw; o.castShadow = o.receiveShadow = true; this.group.add(o); return o; };
     let fy = -1e9; for (let i = 0; i < 24; i++) for (const r of [0, 3, 5.6]) fy = Math.max(fy, groundHeight(Math.cos(i * .262) * r, Math.sin(i * .262) * r)); lm(fuenteAgria(), 0, 0, fy - groundHeight(0, 0) + .015); for (let i = 0; i < 8; i++) { const a = (i + .5) * Math.PI / 4; addCircle(Math.cos(a) * 5.35, Math.sin(a) * 5.35, .2, groundHeight(0, 0) - 1, groundHeight(0, 0) + 4); } addCircle(0, 0, .75, groundHeight(0, 0) - 1, groundHeight(0, 0) + 3);
     const [mx, mz] = LANDMARKS.minero; lm(hilltopMiner(), mx, mz, -.4, .3); addCircle(mx, mz, 3.6, groundHeight(mx, mz) - 2, groundHeight(mx, mz) + 9);
-    this.rails(W); this.skyline(W, mat); this.steam();
-  }
-  rails(W) {
-    const P = [], N = [], C = [], I = [], strip = (pts, off, hw, dy, col) => { for (let k = 0; k < pts.length - 2; k += 2) { const L = Math.hypot(pts[k + 2] - pts[k], pts[k + 3] - pts[k + 1]), dx = (pts[k + 2] - pts[k]) / L, dz = (pts[k + 3] - pts[k + 1]) / L, st = Math.max(1, Math.ceil(L / 9)); for (let s = 0; s < st; s++) { const v = P.length / 3; for (const t of [s / st, (s + 1) / st]) for (const q of [-1, 1]) { const x = pts[k] + dx * L * t - dz * (off + q * hw), z = pts[k + 1] + dz * L * t + dx * (off + q * hw); P.push(x, groundHeight(x, z) + dy, z); N.push(0, 1, 0); C.push(...col); } I.push(v, v + 1, v + 2, v + 1, v + 3, v + 2); } } };
-    for (const r of W.rails) { strip(r, 0, 1.7, .1, rgb('#6d665d')); strip(r, 0, 1.15, .14, rgb('#544b41')); strip(r, -.83, .05, .24, rgb('#8a8580')); strip(r, .83, .05, .24, rgb('#8a8580')); }
-    for (const e of W.bridges) { const L = e.len, a = [e.pts[0], e.pts[1]], c = [e.pts.at(-2), e.pts.at(-1)], dx = (c[0] - a[0]) / (Math.hypot(c[0] - a[0], c[1] - a[1]) || 1), dz = (c[1] - a[1]) / (Math.hypot(c[0] - a[0], c[1] - a[1]) || 1); const h = e.w / 2 + .5, q = (p, y, o) => [p[0] - dz * o, y, p[1] + dx * o]; const face = (A, B, D, E, col, n) => { const v = P.length / 3; for (const p of [A, B, D, E]) { P.push(...p); N.push(...n); C.push(...col); } I.push(v, v + 1, v + 2, v, v + 2, v + 3, v, v + 2, v + 1, v, v + 3, v + 2); }; const y0 = e.y0 + .08, y1 = e.y1 + .08; face(q(a, y0, -h), q(a, y0, h), q(c, y1, h), q(c, y1, -h), [.09, .09, .09], [0, 1, 0]); // The terrain has no cuttings, so a street passing under a bridge meets it almost at deck level: leave the parapet open there.
-      const gaps = []; for (const o of W.edges) { if (o === e || o.c > 8 || o.f & 1 || o.a === e.a || o.a === e.b || o.b === e.a || o.b === e.b || Math.hypot(o.pts[0] - a[0], o.pts[1] - a[1]) > o.len + L + 20) continue; for (let k = 0; k < o.pts.length - 2; k += 2) { const rx = c[0] - a[0], rz = c[1] - a[1], sx = o.pts[k + 2] - o.pts[k], sz = o.pts[k + 3] - o.pts[k + 1], den = rx * sz - rz * sx; if (Math.abs(den) < 1e-6) continue; const t = ((o.pts[k] - a[0]) * sz - (o.pts[k + 1] - a[1]) * sx) / den, u = ((o.pts[k] - a[0]) * rz - (o.pts[k + 1] - a[1]) * rx) / den; if (t < 0 || t > 1 || u < 0 || u > 1) continue; const deck = y0 + (y1 - y0) * t, g = groundHeight(a[0] + rx * t, a[1] + rz * t); if (deck - g < 4.2) { const sn = Math.abs(den) / (Math.hypot(rx, rz) * Math.hypot(sx, sz)), w = (o.w / 2 + 1.4 + h * Math.sqrt(1 - sn * sn)) / Math.max(sn, .35) / L; gaps.push([t - w, t + w]); } } }
-      gaps.sort((m, n) => m[0] - n[0]); const runs = []; let t0 = 0; for (const [g0, g1] of gaps) { if (g0 > t0 + .02) runs.push([t0, g0]); t0 = Math.max(t0, g1); } if (t0 < .98) runs.push([t0, 1]); const mid = t => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t], yy = t => y0 + (y1 - y0) * t;
-      for (const s of [-1, 1]) for (const [t0, t1] of runs) { const A = mid(t0), B = mid(t1); face(q(A, yy(t0) - .9, h * s), q(A, yy(t0) + (e.c < 9 ? .95 : 1.05), h * s), q(B, yy(t1) + .95, h * s), q(B, yy(t1) - .9, h * s), rgb('#a8a193'), [-dz * s, 0, dx * s]); addSegment(...[q(A, 0, h * s), q(B, 0, h * s)].flatMap(p => [p[0], p[2]]), Math.min(y0, y1) - .2, Math.max(y0, y1) + 1); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); const o = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 })); o.receiveShadow = true; this.group.add(o);
+    this.structures = new Structures(W, this.group); this.skyline(W, mat); this.steam();
   }
   /** Generalised, fictional refinery silhouettes: scenery only, not a layout of the real plant. */
   skyline(W, mat) {

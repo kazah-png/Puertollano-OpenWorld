@@ -1,8 +1,8 @@
 // Terrain tiles whose roads, pavements and plazas are painted from vector data on the GPU.
 import * as THREE from 'three';
-import { INNER, OUTER, COVER, FLAG, groundHeight, hash } from './data.js';
+import { INNER, OUTER, COVER, FLAG, groundHeight, coverAt, patchAt, deckAt, nearestEdge, edgeY, hash } from './data.js';
 
-export const TILE = 250, GN = 25;
+export const TILE = 250;
 // Linear-space ground tints per land-cover class.
 const TINT = [[.33, .26, .15], [.36, .25, .13], [.30, .215, .12], [.27, .255, .235], [.165, .185, .075], [.25, .235, .21], [.215, .195, .105], [.29, .27, .24], [.05, .10, .11], [.31, .20, .11], [.40, .36, .31], [.13, .30, .12], [.105, .105, .11], [.45, .33, .18]];
 const M = 6;                                            // distance-field reach in metres
@@ -23,9 +23,11 @@ export class Terrain {
   buildPainter() {
     const W = this.W, seg = []; 
     for (const e of W.edges) {
-      if (e.f & FLAG.BRIDGE && e.c < 9) continue;
       const ch = e.c === 9 ? 2 : e.c >= 10 ? 3 : 0;
-      for (let k = 0; k < e.pts.length - 2; k += 2) seg.push(e.pts[k], e.pts[k + 1], e.pts[k + 2], e.pts[k + 3], e.w / 2, e.sw, ch);
+      for (let k = 0; k < e.pts.length - 2; k += 2) if (e.decks) {   // a deck is drawn by its own mesh: paint only the parts that touch the ground
+        const a = e.cum[k / 2], L = e.cum[k / 2 + 1] - a, n = Math.max(1, Math.ceil(L / 2)), at = t => [e.pts[k] + (e.pts[k + 2] - e.pts[k]) * t, e.pts[k + 1] + (e.pts[k + 3] - e.pts[k + 1]) * t];
+        for (let q = 0; q < n; q++) if (!deckAt(e, a + L * (q + .5) / n)) seg.push(...at(q / n), ...at((q + 1) / n), e.w / 2, e.sw, ch);
+      } else seg.push(e.pts[k], e.pts[k + 1], e.pts[k + 2], e.pts[k + 3], e.w / 2, e.sw, ch);
     }
     const n = seg.length / 7, A = new Float32Array(n * 4), B = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { A.set(seg.slice(i * 7, i * 7 + 4), i * 4); B.set(seg.slice(i * 7 + 4, i * 7 + 7), i * 3); }
@@ -76,9 +78,9 @@ export class Terrain {
     m.customProgramCacheKey = () => 'terrain';
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, u);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; attribute float cls; varying float vCls;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position; vCls=cls;');
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; attribute float cls; varying float vCls; varying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position; vCls=cls; vUp=normal.y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vW; varying float vCls; uniform sampler2D tS,tA,tL; uniform vec4 rect; uniform float uNear,uNight,uWet; float gRough; float gLamp; ${noiseGLSL}
+        varying vec3 vW; varying float vCls; varying float vUp; uniform sampler2D tS,tA,tL; uniform vec4 rect; uniform float uNear,uNight,uWet; float gRough; float gLamp; ${noiseGLSL}
         vec3 tiles(vec2 p,vec3 c,float s,float fade){vec2 q=p/s,f=abs(fract(q)-.5);float g=smoothstep(.5,.46,max(f.x,f.y));float v=h21(mod(floor(q),337.));return mix(c,c*(.80+.2*g)*(.93+.14*v),fade);}`)
       .replace('#include <color_fragment>', `
         vec2 uv=(vW.xz-rect.xy)/rect.zw; vec4 S=texture2D(tS,uv); vec4 A=texture2D(tA,uv); gLamp=min(texture2D(tL,uv).r,1.); vec4 D=(S-.5)*${2 * M}.0; float inside=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
@@ -91,9 +93,11 @@ export class Terrain {
         float dryg=step(vCls,.5)+step(5.5,vCls)*step(vCls,6.5); c=mix(c,vec3(.17,.17,.075),dryg*smoothstep(.42,.62,fbm(p*.02+9.))*.45);
         c=mix(c,c*(.86+.14*sin(p.x*1.3+p.y*.9)),farm*fade);
         float urb=step(${COVER.URBAN-.5},vCls)*step(vCls,${COVER.URBAN+.5}); { float pk=smoothstep(.36,.40,fbm(p*.03+21.)); vec3 pave=mix(vec3(.335,.315,.285),vec3(.40,.355,.295),step(.5,fbm(p*.013+5.)))*(.84+.26*n2)*(1.+(n4-.5)*.16*near2); vec3 conc=vec3(.30,.29,.27)*(.8+.3*n2)*(1.-.25*smoothstep(.02,.0,abs(fract(p.x/3.)-.5)*3.)*fade); c=mix(c,mix(conc,tiles(p,pave,.4,fade),pk),urb); }
-        float ac=(A.a-.1)/.06, hasA=smoothstep(.05,.1,A.a);
-        vec3 a=A.rgb/max(hasA,.01); a=a*a; if(A.a>.05){ float gr=step(3.5,ac)*step(ac,4.5), pl=step(9.5,ac)*step(ac,10.5), wt=step(7.5,ac)*step(ac,8.5);
+        // Colour and class come from the strongest of the four texels around, so outlines do not darken where the filter blends with nothing.
+        ivec2 sz=textureSize(tA,0), ib=ivec2(floor(uv*vec2(sz)-.5)); vec4 bA=vec4(0.); for(int k=0;k<4;k++){ vec4 q=texelFetch(tA,clamp(ib+ivec2(k&1,k>>1),ivec2(0),sz-1),0); if(q.a>bA.a) bA=q; } bA*=inside;
+        float cov=A.a/max(bA.a,.01), hasA=smoothstep(.3,.7,cov)*step(.05,bA.a), ac=(bA.a-.1)/.06; vec3 a=bA.rgb*bA.rgb; if(hasA>.001){ float gr=step(3.5,ac)*step(ac,4.5), pl=step(9.5,ac)*step(ac,10.5), wt=step(7.5,ac)*step(ac,8.5);
           a*=mix(1.,.7+.6*n2,gr); a*=mix(1.,.82+.36*n3,gr*fade); a*=mix(1.,.5+.62*n4+.42*n5,gr*near2); a=mix(a,a*vec3(1.5,1.25,.9),gr*smoothstep(.45,.75,n1)*.5); a=mix(a,tiles(p,a,.6,fade),pl); a*=.9+.2*n2; c=mix(c,a,hasA); if(wt>.5&&uNear>.5) gRough=.12; }
+        { float st=smoothstep(.74,.6,vUp); if(st>0.&&uNear>.5){ vec2 q=vec2(p.x+p.y,vW.y); vec3 ms=tiles(q,mix(vec3(.36,.335,.30),vec3(.42,.39,.33),n2)*(.75+.35*n1),.55,fade); c=mix(c,ms,st); } }   // retaining slopes read as masonry
         float aa=max(fwidth(D.r),.03);
         float dirt=smoothstep(-.7,.5,D.b); c=mix(c,vec3(.36,.285,.185)*(.75+.45*n2),dirt*.85);
         float foot=smoothstep(-aa,aa,D.a); vec3 pv=vec3(.42,.375,.315)*(.84+.24*n2)*(1.+(n4-.5)*.14*near2); c=mix(c,tiles(p,pv,.4,fade),foot);
@@ -110,23 +114,26 @@ export class Terrain {
     };
     m.userData.u = u; return m;
   }
-  tileGeo(ti, tj, step) {
-    const n = GN / step, N = n + 1, V = N * N + 4 * N, pos = new Float32Array(V * 3), nor = new Float32Array(V * 3), col = new Float32Array(V * 3), cls = new Float32Array(V), idx = [];
-    const at = (c, r) => { const j = Math.min(ti * GN + c * step, INNER.nc - 1), i = Math.min(tj * GN + r * step, INNER.nr - 1); return [j, i]; };
-    const set = (v, j, i, dy) => {
-      const g = INNER, h = g.h, x = g.x0 + (j + .5) * 10, z = g.z0 + (i + .5) * 10, k = i * g.nc + j; pos.set([x, h[k] - dy, z], v * 3);
-      const hx = h[i * g.nc + Math.min(j + 1, g.nc - 1)] - h[i * g.nc + Math.max(j - 1, 0)], hz = h[Math.min(i + 1, g.nr - 1) * g.nc + j] - h[Math.max(i - 1, 0) * g.nc + j], l = Math.hypot(hx, hz, 20); nor.set([-hx / l, 20 / l, -hz / l], v * 3);
-      const c = g.cover[k], t = TINT[c]; col.set(t, v * 3); cls[v] = c;
+  /** One 250 m tile. fine: 5 m cells, with 1.25 m cells inside regraded blocks; otherwise a single 50 m grid. */
+  tileGeo(ti, tj, fine) {
+    const P = [], N = [], C = [], K = [], idx = [], X0 = INNER.x0 + 2.5 + ti * TILE, Z0 = INNER.z0 + 2.5 + tj * TILE, xm = INNER.x0 + INNER.nc * 5 - 2.6, zm = INNER.z0 + INNER.nr * 5 - 2.6;
+    const grid = (x0, z0, n, st) => {
+      const s = P.length / 3, M = n + 1, e = Math.min(st, 5);
+      for (let r = 0; r < M; r++) for (let c = 0; c < M; c++) {
+        const x = Math.min(x0 + c * st, xm), z = Math.min(z0 + r * st, zm), hx = groundHeight(x + e, z) - groundHeight(x - e, z), hz = groundHeight(x, z + e) - groundHeight(x, z - e), l = Math.hypot(hx, hz, 2 * e), k = coverAt(x, z); P.push(x, groundHeight(x, z), z); N.push(-hx / l, 2 * e / l, -hz / l); C.push(...TINT[k]); K.push(k);
+      }
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const a = s + r * M + c; idx.push(a, a + M, a + 1, a + 1, a + M, a + M + 1); }   // same diagonal as groundHeight()
+      return s;
     };
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const [j, i] = at(c, r); set(r * N + c, j, i, 0); }
-    // Same diagonal as groundHeight().
-    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const a = r * N + c; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); }
-    let v = N * N; for (const [f, flip] of [[k => [k, 0], 0], [k => [k, n], 1], [k => [0, k], 1], [k => [n, k], 0]]) { const s = v; for (let k = 0; k < N; k++) { const [c, r] = f(k), [j, i] = at(c, r); set(v++, j, i, step > 1 ? 9 : 5); if (k < n) { const a = r * N + c, [c2, r2] = f(k + 1), b = r2 * N + c2; flip ? idx.push(a, s + k, b, b, s + k, s + k + 1) : idx.push(a, b, s + k, b, s + k + 1, s + k); } } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('cls', new THREE.BufferAttribute(cls, 1)); g.setIndex(idx); g.computeBoundingSphere(); return g;
+    if (fine) for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) patchAt(ti * 10 + c, tj * 10 + r) ? grid(X0 + c * 25, Z0 + r * 25, 20, 1.25) : grid(X0 + c * 25, Z0 + r * 25, 5, 5);
+    else grid(X0, Z0, 5, 50);
+    const st = fine ? 5 : 50, n = TILE / st, drop = fine ? 5 : 9;       // skirts hide the seams between levels of detail
+    for (const [f, flip] of [[k => [k, 0], 0], [k => [k, n], 1], [k => [0, k], 1], [k => [n, k], 0]]) { const s = P.length / 3; for (let k = 0; k <= n; k++) { const [c, r] = f(k), x = Math.min(X0 + c * st, xm), z = Math.min(Z0 + r * st, zm), y = groundHeight(x, z), q = coverAt(x, z); for (const d of [0, drop]) { P.push(x, y - d, z); N.push(0, 1, 0); C.push(...TINT[q]); K.push(q); } if (k < n) { const a = s + 2 * k; flip ? idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3) : idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); } } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('cls', new THREE.Float32BufferAttribute(K, 1)); g.setIndex(idx); g.computeBoundingSphere(); return g;
   }
   buildFar() {
     this.tiles = [];
-    for (let j = 0; j < 42; j++) for (let i = 0; i < 32; i++) { const m = new THREE.Mesh(this.tileGeo(i, j, 5), this.base); m.receiveShadow = true; m.matrixAutoUpdate = false; this.group.add(m); this.tiles.push({ i, j, far: m, near: null, cx: INNER.x0 + 5 + (i + .5) * TILE, cz: INNER.z0 + 5 + (j + .5) * TILE }); }
+    for (let j = 0; j < 42; j++) for (let i = 0; i < 32; i++) { const m = new THREE.Mesh(this.tileGeo(i, j, 0), this.base); m.receiveShadow = true; m.matrixAutoUpdate = false; this.group.add(m); this.tiles.push({ i, j, far: m, near: null, cx: INNER.x0 + 2.5 + (i + .5) * TILE, cz: INNER.z0 + 2.5 + (j + .5) * TILE }); }
     // Coarse surroundings to the edge of the source extent.
     const g = OUTER, n = 40, mat = this.base, ix0 = INNER.x0 + 30, ix1 = INNER.x0 + 7970, iz0 = INNER.z0 + 30, iz1 = INNER.z0 + 10470;
     for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) {
@@ -160,11 +167,11 @@ export class Terrain {
   markings(t) {
     const W = this.W, pos = [], idx = [], x0 = t.cx - TILE / 2, z0 = t.cz - TILE / 2;
     if (!this.deg) { this.deg = new Uint8Array(W.nodes.length); for (const e of W.edges) if (e.c < 9) { this.deg[e.a]++; this.deg[e.b]++; } }
-    const quad = (ax, az, bx, bz, hw) => { const L = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / L * hw, nz = (bx - ax) / L * hw, v = pos.length / 3; for (const [x, z] of [[ax + nx, az + nz], [ax - nx, az - nz], [bx + nx, bz + nz], [bx - nx, bz - nz]]) pos.push(x, groundHeight(x, z) + .025, z); idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); };
+    let edge = null; const yAt = (x, z, s) => edge && edge.decks ? edgeY(edge, s, x, z) : groundHeight(x, z); const quad = (ax, az, bx, bz, hw, s = -1) => { const L = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / L * hw, nz = (bx - ax) / L * hw, v = pos.length / 3; for (const [x, z] of [[ax + nx, az + nz], [ax - nx, az - nz], [bx + nx, bz + nz], [bx - nx, bz - nz]]) pos.push(x, yAt(x, z, s) + .025, z); idx.push(v, v + 2, v + 1, v + 1, v + 2, v + 3); };
     const pt = (e, s, off) => { let k = 0; while (k < e.cum.length - 2 && e.cum[k + 1] < s) k++; const L = e.cum[k + 1] - e.cum[k] || 1, q = (s - e.cum[k]) / L, p = e.pts, dx = (p[2 * k + 2] - p[2 * k]) / L, dz = (p[2 * k + 3] - p[2 * k + 1]) / L; return [p[2 * k] + (p[2 * k + 2] - p[2 * k]) * q - dz * off, p[2 * k + 1] + (p[2 * k + 3] - p[2 * k + 1]) * q + dx * off]; };
-    const line = (e, off, dash, gap, hw, cut) => { const a = this.deg[e.a] > 2 ? cut : 0, b = e.len - (this.deg[e.b] > 2 ? cut : 0); for (let s = a; s < b - .4; s += dash + gap) { const m = Math.min(s + dash, b); for (let q = s; q < m - .05; q += 3) { const A = pt(e, q, off), B = pt(e, Math.min(q + 3, m), off); if (A[0] >= x0 && A[0] < x0 + TILE && A[1] >= z0 && A[1] < z0 + TILE) quad(A[0], A[1], B[0], B[1], hw); } } };
+    const line = (e, off, dash, gap, hw, cut) => { const a = this.deg[e.a] > 2 ? cut : 0, b = e.len - (this.deg[e.b] > 2 ? cut : 0); for (let s = a; s < b - .4; s += dash + gap) { const m = Math.min(s + dash, b); for (let q = s; q < m - .05; q += 3) { const A = pt(e, q, off), B = pt(e, Math.min(q + 3, m), off); if (A[0] >= x0 && A[0] < x0 + TILE && A[1] >= z0 && A[1] < z0 + TILE) quad(A[0], A[1], B[0], B[1], hw, q); } } };
     for (const e of W.edges) {
-      if (e.c > 6 || e.f & FLAG.BRIDGE) continue; const p = e.pts; let near = false; for (let k = 0; k < p.length && !near; k += 2) near = p[k] > x0 - 60 && p[k] < x0 + TILE + 60 && p[k + 1] > z0 - 60 && p[k + 1] < z0 + TILE + 60; if (!near && e.len < 120) continue;
+      if (e.c > 6) continue; edge = e; const p = e.pts; let near = false; for (let k = 0; k < p.length && !near; k += 2) near = p[k] > x0 - 60 && p[k] < x0 + TILE + 60 && p[k + 1] > z0 - 60 && p[k + 1] < z0 + TILE + 60; if (!near && e.len < 120) continue;
       const lanes = Math.max(1, e.ln), hw = e.w / 2;
       if (e.c <= 4 || (e.c === 5 && e.w > 5.4)) {
         if (!e.one && lanes >= 2) line(e, 0, e.c <= 1 ? 5 : 2, e.c <= 1 ? 7 : 3, .06, 7);
@@ -173,7 +180,12 @@ export class Terrain {
       }
       if (e.pk) for (let s = 9; s < e.len - 9; s += 5.2) { const A = pt(e, s, hw - 2.05), B = pt(e, s, hw - .05); if (A[0] >= x0 && A[0] < x0 + TILE && A[1] >= z0 && A[1] < z0 + TILE) { quad(A[0], A[1], B[0], B[1], .05); const C = pt(e, s + .7, hw - 2.05); quad(A[0], A[1], C[0], C[1], .05); } }
     }
-    for (const q of W.props) if (q.k === 4 || q.k === 3) if (q.x >= x0 && q.x < x0 + TILE && q.z >= z0 && q.z < z0 + TILE) { const dx = Math.sin(q.yaw), dz = Math.cos(q.yaw); for (let o = -q.w / 2 + .5; o < q.w / 2 - .2; o += 1) { const cx = q.x - dz * o, cz = q.z + dx * o; quad(cx - dx * 1.8, cz - dz * 1.8, cx, cz, .25); quad(cx, cz, cx + dx * 1.8, cz + dz * 1.8, .25); } }
+    // Direction arrows, stop lines and give-way lines.
+    const tri = (P, s) => { const v = pos.length / 3; for (const [x, z] of P) pos.push(x, yAt(x, z, s) + .025, z); idx.push(v, v + 1, v + 2); }, mine = (x, z) => x >= x0 && x < x0 + TILE && z >= z0 && z < z0 + TILE;
+    const arrow = (e, s, off, dir) => { const A = pt(e, s, off), B = pt(e, s + .5, off); if (!mine(A[0], A[1])) return; const l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, dx = (B[0] - A[0]) / l * dir, dz = (B[1] - A[1]) / l * dir, P = (u, v) => [A[0] + dx * u - dz * v, A[1] + dz * u + dx * v]; quad(...P(-1.6, 0), ...P(.5, 0), .075, s); tri([P(.5, -.32), P(.5, .32), P(1.7, 0)], s); };
+    for (const e of W.edges) { if (e.c > 6 || e.len < 26 || !e.one && (e.c > 4 || e.ln < 2)) continue; const c = e.pts, m = c.length >> 2; if (Math.min(Math.abs(c[0] - t.cx), Math.abs(c[2 * m] - t.cx), Math.abs(c[c.length - 2] - t.cx)) > TILE + 200) continue; edge = e; const hw = e.w / 2, L = e.one ? Array.from({ length: Math.max(1, e.ln) }, (_, i) => [-hw + e.w * (i + .5) / Math.max(1, e.ln), 1]) : [[hw / 2, 1], [-hw / 2, -1]]; for (const [o, dir] of L) for (const s of e.len > 90 ? [16, e.len / 2, e.len - 16] : [e.len / 2]) arrow(e, s, o, dir); }
+    edge = null; for (const q of W.props) if ((q.k === 11 || q.k === 12) && mine(q.x, q.z)) { const n = nearestEdge(q.x, q.z, e => e.c < 9, 0), one = n && n.e.one, dx = Math.sin(q.yaw), dz = Math.cos(q.yaw), w = one ? q.w : q.w / 2, r0 = one ? -q.w / 2 + .2 : .1, X = u => [q.x - dz * u, q.z + dx * u]; if (q.k === 11) quad(...X(r0), ...X(r0 + w - .3), .2); else for (let u = r0; u < r0 + w - .5; u += .75) { const a = X(u), b = X(u + .5), m = X(u + .25); tri([[a[0] + dx * .3, a[1] + dz * .3], [b[0] + dx * .3, b[1] + dz * .3], [m[0] - dx * .35, m[1] - dz * .35]], -1); } }
+    edge = null; for (const q of W.props) if (q.k === 4 || q.k === 3) if (q.x >= x0 && q.x < x0 + TILE && q.z >= z0 && q.z < z0 + TILE) { const dx = Math.sin(q.yaw), dz = Math.cos(q.yaw); for (let o = -q.w / 2 + .5; o < q.w / 2 - .2; o += 1) { const cx = q.x - dz * o, cz = q.z + dx * o; quad(cx - dx * 1.8, cz - dz * 1.8, cx, cz, .25); quad(cx, cz, cx + dx * 1.8, cz + dz * 1.8, .25); } }
     if (!pos.length) return null;
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
     this.markMat ||= new THREE.MeshStandardMaterial({ color: 0xc9c7bf, roughness: .8, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, side: THREE.DoubleSide });

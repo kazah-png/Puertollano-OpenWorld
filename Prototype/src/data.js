@@ -1,6 +1,8 @@
 // World package decoding, coordinate helpers and spatial queries.
 export const E0 = 403713, N0 = 4282700;
-export const INNER = { x0: 401000 - E0, z0: N0 - 4289500, cell: 10, nc: 800, nr: 1050 };
+export const INNER = { x0: 401000 - E0, z0: N0 - 4289500, cell: 5, nc: 1600, nr: 2100, cc: 800, cr: 1050 };
+const BW = INNER.nc / 5, patches = new Map();                          // 25 m blocks refined to 1.25 m where streets are regraded
+export const patchAt = (bc, br) => patches.get(br * BW + bc);
 export const OUTER = { x0: 398000 - E0, z0: N0 - 4290000, cell: 25, nc: 480, nr: 480 };
 export const COVER = { DRY: 0, FARM: 1, OLIVE: 2, URBAN: 3, GRASS: 4, INDUSTRY: 5, SCRUB: 6, ROCK: 7, WATER: 8, VINE: 9, PLAZA: 10, PITCH: 11, PARKING: 12, SAND: 13 };
 export const FLAG = { BRIDGE: 1, ROUNDABOUT: 2, TUNNEL: 4, URBAN: 8 };
@@ -38,7 +40,13 @@ export async function loadWorld(worldB64, demB64) {
     p += 2 * n; g.h = h;
   };
   grid(INNER); grid(OUTER);
-  INNER.cover = dem.subarray(p, p += INNER.nc * INNER.nr); OUTER.cover = dem.subarray(p, p + OUTER.nc * OUTER.nr);
+  INNER.cover = dem.subarray(p, p += INNER.cc * INNER.cr); OUTER.cover = dem.subarray(p, p += OUTER.nc * OUTER.nr);
+  const dv = new DataView(dem.buffer, dem.byteOffset), nb = dv.getInt32(p, true); p += 4; const bk = p; p += nb * 4;
+  for (let n = 0; n < nb; n++) {
+    const r0 = dv.getInt16(bk + n * 4, true), c0 = dv.getInt16(bk + n * 4 + 2, true), h = new Float32Array(441);
+    for (let r = 0; r < 21; r++) { let q = 0; for (let c = 0; c < 21; c++) { q += dv.getInt16(p, true); p += 2; h[r * 21 + c] = q / 50 + coarse(INNER, c0 * 5 + c / 4, r0 * 5 + r / 4); } }
+    patches.set(r0 * BW + c0, h);
+  }
   const W = { meta: raw.meta, names: raw.names, nodes: raw.nodes, pois: raw.pois.map(([name, x, z, kind]) => ({ name, x, z, kind })) };
   W.edges = raw.edges.map((e, i) => {
     const pts = path(e[11]), n = pts.length / 2, cum = new Float32Array(n);
@@ -50,32 +58,42 @@ export async function loadWorld(worldB64, demB64) {
     return { i, h: b[0] / 10, l: b[1], t: b[2], g: b[3], roof: b[4], tile: b[5], ring, holes: b.slice(7).map(path), x: cx / (ring.length / 2), z: cz / (ring.length / 2) };
   });
   W.groups = raw.groups.map((g, i) => ({ i, fam: g[0], year: g[1], dwell: g[2], units: g[3], com: g[4], name: raw.names[g[5]], floors: g[6], fid: g[7] }));
-  W.shops = raw.shops.map((s, i) => ({ i, kind: s[0], k: s[0], x: s[1], z: s[2], yaw: s[3], name: s[4], src: s[5], g: s[6], open: s[7], close: s[8], L: s[9], sub: s[10] }));
+  W.shops = raw.shops.map((s, i) => ({ i, kind: s[0], k: s[0], x: s[1], z: s[2], yaw: s[3], name: s[4], src: s[5], g: s[6], open: s[7], close: s[8], L: s[9], sub: s[10], ok: s[11] }));
+  for (const s of W.shops) { const g = W.groups[s.g], n = s.name.toLowerCase(); if (g.fam === 15) g.accent ||= ['mercadona', 'carrefour', 'lidl', 'family cash', 'fripisa', 'aldi', 'la despensa', 'dia'].find(k => n === k || n.startsWith(k + ' ')); }
   W.homes = raw.homes.map((h, i) => ({ i, type: h[0], x: h[1], z: h[2], yaw: h[3], g: h[4], m2: h[5], price: h[6], street: h[7], year: h[8], fam: h[9], garage: h[10], floor: h[11] }));
   W.lmdoors = Object.fromEntries(raw.lmdoors.map(d => [d[0], { x: d[1], z: d[2], yaw: d[3] }]));
-  W.areas = raw.areas.map(a => ({ k: a[0], ring: path(a[1]) }));
+  W.pubs = raw.pubs; W.plats = raw.plats.map(path); W.canopies = raw.roofs.map(r => ({ fuel: r[0], ring: path(r[1]) })); W.areas = raw.areas.map(a => ({ k: a[0], ring: path(a[1]) }));
   W.walls = raw.walls.map(a => ({ k: a[0], pts: path(a[1]) }));
-  W.rails = raw.rails.map(path); W.streams = raw.streams.map(a => ({ w: a[0], pts: path(a[1]) }));
+  W.rails = raw.rails.map((r, i) => { const n = r.length, pts = new Float32Array(2 * n), y = new Float32Array(n), cum = new Float32Array(n); let a = 0, b = 0, c = 0; for (let k = 0; k < n; k++) { a += r[k][0]; b += r[k][1]; c += r[k][2]; pts[2 * k] = a / 100; pts[2 * k + 1] = b / 100; y[k] = c / 100; if (k) cum[k] = cum[k - 1] + Math.hypot(pts[2 * k] - pts[2 * k - 2], pts[2 * k + 1] - pts[2 * k - 1]); } return { i, pts, y, cum, len: cum[n - 1], f: raw.railt[i] }; });
+  for (const [i, z] of raw.grade) W.edges[i].prof = Float32Array.from(z, v => v / 100);
+  W.cross = raw.cross; W.decks = raw.decks.map(([rail, i, s0, s1]) => { const w = rail ? W.rails[i] : W.edges[i], d = { rail, w, s0, s1, hw: rail ? 2.5 : w.w / 2 + w.sw + .5 }; (w.decks ||= []).push(d); return d; }); W.rwalls = raw.rwalls.map(r => r.map(v => v / 100)); buildDeckHash(W);
+  W.streams = raw.streams.map(a => ({ w: a[0], pts: path(a[1]) }));
   W.trees = raw.trees; W.lamps = raw.lamps; W.props = raw.props.map(([x, z, yaw, k, w]) => ({ x, z, yaw, k, w }));
-  W.bridges = W.edges.filter(e => e.f & FLAG.BRIDGE && e.c < 13);
-  for (const e of W.bridges) { e.y0 = groundHeight(e.pts[0], e.pts[1]); e.y1 = groundHeight(e.pts.at(-2), e.pts.at(-1)); }
   buildEdgeHash(W);
   return W;
 }
 
+function coarse(g, fx, fz) {
+  const c = fx | 0, r = fz | 0, u = fx - c, v = fz - r, i = r * g.nc + c, h = g.h, a = h[i], b = h[i + 1], d = h[i + g.nc], e = h[i + g.nc + 1];
+  return u + v <= 1 ? a + (b - a) * u + (d - a) * v : e + (d - e) * (1 - u) + (b - e) * (1 - v);
+}
 /** Terrain height using the same triangulation as the rendered mesh. */
 export function groundHeight(x, z) {
   let g = INNER, fx = (x - g.x0) / g.cell - .5, fz = (z - g.z0) / g.cell - .5;
   if (fx < 0 || fz < 0 || fx >= g.nc - 1 || fz >= g.nr - 1) {
     g = OUTER; fx = clamp((x - g.x0) / g.cell - .5, 0, g.nc - 1.001); fz = clamp((z - g.z0) / g.cell - .5, 0, g.nr - 1.001);
+  } else {
+    const bc = fx / 5 | 0, br = fz / 5 | 0, h = patches.get(br * BW + bc);
+    if (h) {
+      const px = Math.min((fx - bc * 5) * 4, 19.9999), pz = Math.min((fz - br * 5) * 4, 19.9999), c = px | 0, r = pz | 0, u = px - c, v = pz - r, i = r * 21 + c, a = h[i], b = h[i + 1], d = h[i + 21], e = h[i + 22];
+      return u + v <= 1 ? a + (b - a) * u + (d - a) * v : e + (d - e) * (1 - u) + (b - e) * (1 - v);
+    }
   }
-  const c = fx | 0, r = fz | 0, u = fx - c, v = fz - r, i = r * g.nc + c, h = g.h;
-  const a = h[i], b = h[i + 1], d = h[i + g.nc], e = h[i + g.nc + 1];
-  return u + v <= 1 ? a + (b - a) * u + (d - a) * v : e + (d - e) * (1 - u) + (b - e) * (1 - v);
+  return coarse(g, fx, fz);
 }
 export function coverAt(x, z) {
   const c = Math.floor((x - INNER.x0) / 10), r = Math.floor((z - INNER.z0) / 10);
-  return c >= 0 && r >= 0 && c < INNER.nc && r < INNER.nr ? INNER.cover[r * INNER.nc + c] : 0;
+  return c >= 0 && r >= 0 && c < INNER.cc && r < INNER.cr ? INNER.cover[r * INNER.cc + c] : 0;
 }
 export function normalAt(x, z, out) {
   const e = 1.5, hx = groundHeight(x + e, z) - groundHeight(x - e, z), hz = groundHeight(x, z + e) - groundHeight(x, z - e), l = Math.hypot(hx, hz, 2 * e);
@@ -121,16 +139,26 @@ export function edgePoint(e, s, dir, off, out) {
   const L = c[k + 1] - c[k] || 1, t = (s - c[k]) / L, p = e.pts, dx = (p[2 * k + 2] - p[2 * k]) / L * dir, dz = (p[2 * k + 3] - p[2 * k + 1]) / L * dir;
   out.x = lerp(p[2 * k], p[2 * k + 2], t) - dz * off; out.z = lerp(p[2 * k + 1], p[2 * k + 3], t) + dx * off; out.dx = dx; out.dz = dz; return out;
 }
-/** Ground height including bridge decks close to the reference altitude. */
+/** Absolute height of a regraded street or track at arc length s (null when it simply follows the ground). */
+export function profileY(w, s) {
+  if (w.y) { let k = 0; const c = w.cum; while (k < c.length - 2 && c[k + 1] < s) k++; return lerp(w.y[k], w.y[k + 1], clamp((s - c[k]) / (c[k + 1] - c[k] || 1), 0, 1)); }
+  if (!w.prof) return null; const n = w.prof.length - 1, t = clamp(s / w.len, 0, 1) * n, k = Math.min(t | 0, n - 1); return lerp(w.prof[k], w.prof[k + 1], t - k);
+}
+export const deckAt = (w, s) => { if (w.decks) for (const d of w.decks) if (s >= d.s0 && s <= d.s1) return d; return null; };
+/** Height an agent travelling along edge e should have at arc length s: deck surface on bridges, ground elsewhere. */
+export function edgeY(e, s, x, z) { return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
+const DC = 24, deckHash = new Map();
+function buildDeckHash(W) {
+  for (const d of W.decks) { const p = d.w.pts, c = d.w.cum; for (let k = 0; k < c.length - 1; k++) { if (c[k + 1] < d.s0 || c[k] > d.s1) continue; const r = d.hw + 1; for (let i = Math.floor((Math.min(p[2 * k], p[2 * k + 2]) - r) / DC); i <= Math.floor((Math.max(p[2 * k], p[2 * k + 2]) + r) / DC); i++) for (let j = Math.floor((Math.min(p[2 * k + 1], p[2 * k + 3]) - r) / DC); j <= Math.floor((Math.max(p[2 * k + 1], p[2 * k + 3]) + r) / DC); j++) { const q = key(i, j); let l = deckHash.get(q); if (!l) deckHash.set(q, l = []); l.push(d, k); } } }
+}
+/** Ground height, or the bridge deck above it when the reference altitude says the agent is up there. */
 export function surfaceHeight(W, x, z, yRef) {
   let y = groundHeight(x, z);
-  if (W.platforms) for (const f of W.platforms) { const h = f(x, z); if (h !== null) y = h; }
-  for (const e of W.bridges) {
-    const p = e.pts, n = p.length; if (Math.abs(p[0] - x) + Math.abs(p[1] - z) > e.len + 60) continue;
-    for (let k = 0; k < n - 2; k += 2) {
-      const [d, t] = segDist(x, z, p[k], p[k + 1], p[k + 2], p[k + 3]);
-      if (d < e.w / 2 + 1) { const s = (e.cum[k / 2] + t * (e.cum[k / 2 + 1] - e.cum[k / 2])) / e.len, dy = lerp(e.y0, e.y1, s) + .08; if (dy > y && yRef > dy - 1.6) y = dy; }
-    }
+  if (W.platforms) for (const f of W.platforms) { const h = f(x, z, yRef); if (h !== null) y = h; }
+  const l = deckHash.get(key(Math.floor(x / DC), Math.floor(z / DC)));
+  if (l) for (let n = 0; n < l.length; n += 2) {
+    const d = l[n], k = l[n + 1], p = d.w.pts, [dist, t] = segDist(x, z, p[2 * k], p[2 * k + 1], p[2 * k + 2], p[2 * k + 3]); if (dist > d.hw) continue;
+    const s = d.w.cum[k] + t * (d.w.cum[k + 1] - d.w.cum[k]); if (s < d.s0 || s > d.s1) continue; const dy = profileY(d.w, s) + .04; if (dy > y && yRef > dy - 1.6) y = dy;
   }
   return y;
 }
