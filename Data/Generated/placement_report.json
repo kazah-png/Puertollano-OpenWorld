@@ -1,0 +1,4041 @@
+{
+ "generated": "2026-12-22T13:29:01.923Z",
+ "tool": "Tests/placement.mjs",
+ "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
+ "surface": {
+  "n": 368280,
+  "bad": 74,
+  "worst": 4.2,
+  "byStreet": {
+   "109": 2,
+   "2550": 5,
+   "6116": 1,
+   "6792": 4,
+   "6800": 2,
+   "6811": 2,
+   "6821": 1,
+   "6826": 2,
+   "6828": 2,
+   "6829": 2,
+   "6949": 2,
+   "7098": 2,
+   "Calle Torrecilla": 4,
+   "Calle Conde Valmaseda": 3,
+   "Calle Conde de Valmaseda": 7,
+   "Calle Estación": 1,
+   "Carretera Puertollano - Ciudad Real": 4,
+   "Calle las Cruces": 2,
+   "CR-5031": 2,
+   "Nueva Variante Argamasilla de Calatrava": 2,
+   "PT-10": 8,
+   "A-41": 3,
+   "CR-4116": 4,
+   "Autovía Ciudad Real - Puertollano": 3,
+   "CM-4134": 4
+  },
+  "ex": [
+   [
+    109,
+    -2710,
+    1384,
+    0.52
+   ],
+   [
+    109,
+    -2709,
+    1383,
+    0.58
+   ],
+   [
+    "Calle Torrecilla",
+    -516,
+    38,
+    0.4
+   ],
+   [
+    "Calle Torrecilla",
+    -515,
+    38,
+    0.4
+   ],
+   [
+    "Calle Torrecilla",
+    -513,
+    38,
+    0.75
+   ],
+   [
+    "Calle Torrecilla",
+    -512,
+    38,
+    0.61
+   ],
+   [
+    "Calle Conde Valmaseda",
+    -558,
+    33,
+    0.52
+   ],
+   [
+    "Calle Conde Valmaseda",
+    -558,
+    34,
+    0.43
+   ],
+   [
+    "Calle Conde de Valmaseda",
+    -1561,
+    491,
+    0.74
+   ],
+   [
+    "Calle Conde de Valmaseda",
+    -1562,
+    490,
+    1.6
+   ],
+   [
+    "Calle Conde de Valmaseda",
+    -1562,
+    489,
+    0.82
+   ],
+   [
+    "Calle Conde de Valmaseda",
+    -1575,
+    460,
+    3
+   ]
+  ]
+ },
+ "railway": {
+  "metres": 53882,
+  "buried": 0,
+  "steep": 0
+ },
+ "bridges": [
+  {
+   "id": "BR-001",
+   "kind": "road",
+   "name": "CR-5033",
+   "x": -415,
+   "z": 2026,
+   "length": 13.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-002",
+   "kind": "road",
+   "name": "CR-5031",
+   "x": 2653,
+   "z": 2307,
+   "length": 14.4,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-003",
+   "kind": "road",
+   "name": "",
+   "x": 2300,
+   "z": 2459,
+   "length": 10.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-004",
+   "kind": "road",
+   "name": "",
+   "x": 2272,
+   "z": 2513,
+   "length": 5.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-005",
+   "kind": "road",
+   "name": "",
+   "x": 2251,
+   "z": 2533,
+   "length": 5.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-006",
+   "kind": "road",
+   "name": "",
+   "x": 2237,
+   "z": 2547,
+   "length": 5.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-007",
+   "kind": "road",
+   "name": "",
+   "x": 2231,
+   "z": 2552,
+   "length": 5.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-008",
+   "kind": "road",
+   "name": "",
+   "x": 2226,
+   "z": 2557,
+   "length": 5.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-009",
+   "kind": "road",
+   "name": "",
+   "x": 2217,
+   "z": 2566,
+   "length": 16.4,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-010",
+   "kind": "road",
+   "name": "Calle Estación",
+   "x": -450,
+   "z": -221,
+   "length": 4.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-011",
+   "kind": "road",
+   "name": "Calle Estación",
+   "x": -453,
+   "z": -209,
+   "length": 19.8,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-012",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": -539,
+   "z": 33,
+   "length": 37.4,
+   "style": "generic",
+   "under": "Calle Estación",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-013",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": -546,
+   "z": -182,
+   "length": 4.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-014",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": -545,
+   "z": -204,
+   "length": 16.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-015",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": -539,
+   "z": -256,
+   "length": 73.7,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-016",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": -520,
+   "z": 38,
+   "length": 2.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-017",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -646,
+   "z": 298,
+   "length": 5.7,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-018",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -666,
+   "z": 290,
+   "length": 41.9,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-019",
+   "kind": "road",
+   "name": "Calle Conde de Valmaseda",
+   "x": -1568,
+   "z": 476,
+   "length": 32.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-020",
+   "kind": "road",
+   "name": "Calle Conde de Valmaseda",
+   "x": -1579,
+   "z": 451,
+   "length": 17.3,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-021",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -538,
+   "z": -240,
+   "length": 13.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-022",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -538,
+   "z": 23,
+   "length": 25.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-023",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -520,
+   "z": 13,
+   "length": 30.1,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-024",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -529,
+   "z": -5,
+   "length": 26.8,
+   "style": "generic",
+   "under": "Calle Estación",
+   "clearance": 6.1,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-025",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -514,
+   "z": -7,
+   "length": 10.4,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-026",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -553,
+   "z": 19,
+   "length": 5.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-027",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -521,
+   "z": 28,
+   "length": 6.9,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-028",
+   "kind": "pedestrian",
+   "name": "",
+   "x": -682,
+   "z": 276,
+   "length": 5.9,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-029",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": 1088,
+   "z": -2286,
+   "length": 49.8,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-030",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": 1113,
+   "z": -2302,
+   "length": 9.8,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-031",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": 876,
+   "z": -2148,
+   "length": 13.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-032",
+   "kind": "road",
+   "name": "Calle las Cruces",
+   "x": -422,
+   "z": -209,
+   "length": 60,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-033",
+   "kind": "road",
+   "name": "",
+   "x": 1185,
+   "z": -2484,
+   "length": 8.7,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-034",
+   "kind": "road",
+   "name": "CR-506",
+   "x": 1634,
+   "z": -2320,
+   "length": 19.3,
+   "style": "generic",
+   "under": "Carretera Puertollano - Ciudad Real",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-035",
+   "kind": "road",
+   "name": "Carretera de Puertollano a Calzada de Calatrava",
+   "x": 1222,
+   "z": -225,
+   "length": 19.9,
+   "style": "generic",
+   "under": "CR-506",
+   "clearance": 4.9,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-036",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": 1378,
+   "z": -2368,
+   "length": 14.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-037",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": 1378,
+   "z": -2373,
+   "length": 14.3,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-038",
+   "kind": "road",
+   "name": "",
+   "x": 781,
+   "z": -3698,
+   "length": 79.8,
+   "style": "generic",
+   "under": "PT-10",
+   "clearance": 4.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-039",
+   "kind": "road",
+   "name": "CR-4116",
+   "x": 1744,
+   "z": -5332,
+   "length": 10.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-040",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 1015,
+   "z": -4189,
+   "length": 11.6,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-041",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 1023,
+   "z": -4220,
+   "length": 14.7,
+   "style": "generic",
+   "under": "class 8",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-042",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 1004,
+   "z": -4226,
+   "length": 14.7,
+   "style": "generic",
+   "under": "class 8",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-043",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 997,
+   "z": -4195,
+   "length": 8.7,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-044",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 995,
+   "z": -4188,
+   "length": 4.6,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-045",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 992,
+   "z": -4178,
+   "length": 11.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-046",
+   "kind": "road",
+   "name": "PT-10",
+   "x": 1013,
+   "z": -4181,
+   "length": 4.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-047",
+   "kind": "road",
+   "name": "N-420",
+   "x": 2840,
+   "z": -5913,
+   "length": 19.3,
+   "style": "generic",
+   "under": "A-41",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-048",
+   "kind": "road",
+   "name": "N-420",
+   "x": 2853,
+   "z": -5894,
+   "length": 24.3,
+   "style": "generic",
+   "under": "A-41",
+   "clearance": 4.8,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-049",
+   "kind": "road",
+   "name": "A-41",
+   "x": 2024,
+   "z": -5599,
+   "length": 65.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 2.5,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-050",
+   "kind": "road",
+   "name": "A-41",
+   "x": 2068,
+   "z": -5624,
+   "length": 22.6,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-051",
+   "kind": "road",
+   "name": "Autovía Ciudad Real - Puertollano",
+   "x": 2044,
+   "z": -5633,
+   "length": 93.7,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 2.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-052",
+   "kind": "road",
+   "name": "A-41",
+   "x": 1713,
+   "z": -5359,
+   "length": 4.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-053",
+   "kind": "road",
+   "name": "CR-4116",
+   "x": 1944,
+   "z": -5268,
+   "length": 30.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-054",
+   "kind": "road",
+   "name": "",
+   "x": 1166,
+   "z": -2506,
+   "length": 49,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 5.2,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-055",
+   "kind": "road",
+   "name": "N-420",
+   "x": 2952,
+   "z": -5981,
+   "length": 39.6,
+   "style": "generic",
+   "under": "A-41",
+   "clearance": 4.3,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-056",
+   "kind": "road",
+   "name": "Carretera Puertollano - Ciudad Real",
+   "x": 2513,
+   "z": -2877,
+   "length": 12.4,
+   "style": "generic",
+   "under": "class 4",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-057",
+   "kind": "road",
+   "name": "A-41",
+   "x": 1722,
+   "z": -5341,
+   "length": 15.4,
+   "style": "generic",
+   "under": "CR-4116",
+   "clearance": 4.4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-058",
+   "kind": "road",
+   "name": "A-41",
+   "x": 1706,
+   "z": -5351,
+   "length": 16.2,
+   "style": "generic",
+   "under": "CR-4116",
+   "clearance": 4.4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-059",
+   "kind": "road",
+   "name": "A-41",
+   "x": 2093,
+   "z": -5659,
+   "length": 6.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-060",
+   "kind": "road",
+   "name": "A-41",
+   "x": 1728,
+   "z": -5349,
+   "length": 4.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-061",
+   "kind": "railway",
+   "name": "",
+   "x": -1323,
+   "z": 689,
+   "length": 27.4,
+   "style": "steel",
+   "under": "Carretera Córdoba - Puertollano",
+   "clearance": 4.4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-062",
+   "kind": "railway",
+   "name": "",
+   "x": -1261,
+   "z": 626,
+   "length": 12.1,
+   "style": "steel",
+   "under": "class 7",
+   "clearance": 4.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-063",
+   "kind": "railway",
+   "name": "",
+   "x": -1313,
+   "z": 675,
+   "length": 6.6,
+   "style": "steel",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-064",
+   "kind": "railway",
+   "name": "",
+   "x": -379,
+   "z": 1896,
+   "length": 12.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-065",
+   "kind": "railway",
+   "name": "",
+   "x": -1364,
+   "z": 1167,
+   "length": 16.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-066",
+   "kind": "railway",
+   "name": "",
+   "x": -335,
+   "z": 1895,
+   "length": 19.6,
+   "style": "generic",
+   "under": "CR-502",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-067",
+   "kind": "railway",
+   "name": "",
+   "x": -948,
+   "z": 439,
+   "length": 8.2,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-068",
+   "kind": "railway",
+   "name": "",
+   "x": -1270,
+   "z": 458,
+   "length": 13.8,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-069",
+   "kind": "railway",
+   "name": "",
+   "x": -1270,
+   "z": 454,
+   "length": 15,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 3.3,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-070",
+   "kind": "railway",
+   "name": "",
+   "x": -940,
+   "z": 432,
+   "length": 8.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-071",
+   "kind": "railway",
+   "name": "",
+   "x": -1267,
+   "z": 494,
+   "length": 16,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.4,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-072",
+   "kind": "railway",
+   "name": "",
+   "x": -470,
+   "z": -218,
+   "length": 22.3,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-073",
+   "kind": "railway",
+   "name": "",
+   "x": -462,
+   "z": -215,
+   "length": 22.3,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-074",
+   "kind": "railway",
+   "name": "",
+   "x": -474,
+   "z": -219,
+   "length": 21.3,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-075",
+   "kind": "railway",
+   "name": "",
+   "x": -506,
+   "z": -235,
+   "length": 26.3,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-076",
+   "kind": "railway",
+   "name": "",
+   "x": -486,
+   "z": -225,
+   "length": 22.2,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-077",
+   "kind": "railway",
+   "name": "",
+   "x": -502,
+   "z": -233,
+   "length": 25.2,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.9,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-078",
+   "kind": "railway",
+   "name": "",
+   "x": -493,
+   "z": -229,
+   "length": 23.2,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.8,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-079",
+   "kind": "railway",
+   "name": "",
+   "x": -498,
+   "z": -230,
+   "length": 24.3,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-080",
+   "kind": "railway",
+   "name": "",
+   "x": -554,
+   "z": 70,
+   "length": 31.3,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-081",
+   "kind": "railway",
+   "name": "",
+   "x": -466,
+   "z": -216,
+   "length": 20.2,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-082",
+   "kind": "railway",
+   "name": "",
+   "x": -482,
+   "z": -223,
+   "length": 23.2,
+   "style": "generic",
+   "under": "class 10",
+   "clearance": 2.8,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-083",
+   "kind": "railway",
+   "name": "",
+   "x": -169,
+   "z": -752,
+   "length": 103.9,
+   "style": "viaduct",
+   "under": "class 10",
+   "clearance": 2.8,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-084",
+   "kind": "railway",
+   "name": "",
+   "x": 964,
+   "z": -2029,
+   "length": 14.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.1,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-085",
+   "kind": "railway",
+   "name": "",
+   "x": 951,
+   "z": -2036,
+   "length": 13.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.5,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-086",
+   "kind": "railway",
+   "name": "",
+   "x": 958,
+   "z": -2032,
+   "length": 14.2,
+   "style": "generic",
+   "under": "class 9",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-087",
+   "kind": "railway",
+   "name": "",
+   "x": -213,
+   "z": -720,
+   "length": 3.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-088",
+   "kind": "railway",
+   "name": "",
+   "x": -211,
+   "z": -717,
+   "length": 4.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-089",
+   "kind": "railway",
+   "name": "",
+   "x": -172,
+   "z": -756,
+   "length": 106.1,
+   "style": "viaduct",
+   "under": "class 10",
+   "clearance": 2.8,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-090",
+   "kind": "railway",
+   "name": "",
+   "x": -123,
+   "z": -791,
+   "length": 5.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-091",
+   "kind": "railway",
+   "name": "",
+   "x": -176,
+   "z": -763,
+   "length": 108.4,
+   "style": "viaduct",
+   "under": "class 10",
+   "clearance": 2.6,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-092",
+   "kind": "railway",
+   "name": "",
+   "x": 4150,
+   "z": 1970,
+   "length": 18.3,
+   "style": "generic",
+   "under": "class 6",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-093",
+   "kind": "railway",
+   "name": "",
+   "x": 4161,
+   "z": 1972,
+   "length": 3.6,
+   "style": "generic",
+   "under": "",
+   "clearance": null,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-094",
+   "kind": "railway",
+   "name": "",
+   "x": 4339,
+   "z": 2007,
+   "length": 12,
+   "style": "generic",
+   "under": "class 8",
+   "clearance": 4.5,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-095",
+   "kind": "railway",
+   "name": "",
+   "x": 4154,
+   "z": 1975,
+   "length": 11.4,
+   "style": "generic",
+   "under": "class 6",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-096",
+   "kind": "railway",
+   "name": "",
+   "x": 1695,
+   "z": -4344,
+   "length": 20.3,
+   "style": "generic",
+   "under": "class 6",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-097",
+   "kind": "railway",
+   "name": "",
+   "x": 1691,
+   "z": -4345,
+   "length": 19.9,
+   "style": "generic",
+   "under": "class 6",
+   "clearance": 4.9,
+   "source": "OpenStreetMap"
+  },
+  {
+   "id": "BR-098",
+   "kind": "railway",
+   "name": "",
+   "x": 1683,
+   "z": -4347,
+   "length": 21.4,
+   "style": "generic",
+   "under": "class 6",
+   "clearance": 4.7,
+   "source": "OpenStreetMap"
+  }
+ ],
+ "slabs": [
+  "RED-BRIDGE"
+ ],
+ "places": [
+  {
+   "name": "Concha de la Música",
+   "x": -26,
+   "z": -40,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Reloj Floral",
+   "x": -44,
+   "z": -108,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Fuente del Obelisco",
+   "x": -161,
+   "z": -576,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Fuente de los Leones",
+   "x": 8,
+   "z": 72,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Parroquia de Nuestra Señora de Gracia",
+   "x": -149,
+   "z": -668,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Parroquia Santa Bárbara",
+   "x": 1113,
+   "z": 163,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Pilancón de los Burros",
+   "x": -63,
+   "z": 430,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": 0
+  },
+  {
+   "name": "Hospital Santa Bárbara",
+   "x": -318,
+   "z": -2102,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Nuevo hospital",
+   "x": -421,
+   "z": -1946,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": ""
+  },
+  {
+   "name": "Parque de Bomberos",
+   "x": -309,
+   "z": -1300,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Policía Nacional",
+   "x": -520,
+   "z": -2042,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": ""
+  },
+  {
+   "name": "Estadio Ciudad de Puertollano",
+   "x": 1592,
+   "z": 555,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": 7500
+  },
+  {
+   "name": "Repsol",
+   "x": 118,
+   "z": -1074,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Repsol",
+   "x": -212,
+   "z": 960,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": "no room for pumps"
+  },
+  {
+   "name": "Repsol",
+   "x": 3321,
+   "z": 286,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Repsol",
+   "x": 3140,
+   "z": -3352,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Estación de servicio Cepsa",
+   "x": -169,
+   "z": 988,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Estación de Servicio Repsol",
+   "x": 3497,
+   "z": 360,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Cooperativa Ntra.Sra. Del Socorro",
+   "x": 3450,
+   "z": -4751,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Carrefour",
+   "x": 463,
+   "z": -1536,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Petroprix",
+   "x": 678,
+   "z": -1762,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Plenergy Puertollano I",
+   "x": 212,
+   "z": -1217,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Pasaje del Bosque",
+   "x": -215,
+   "z": -274,
+   "fidelity": "UNVERIFIED",
+   "note": ""
+  },
+  {
+   "name": "Pasaje del Bosque",
+   "x": -150,
+   "z": -280,
+   "fidelity": "UNVERIFIED",
+   "note": ""
+  },
+  {
+   "name": "Bazar (Calle Los Navarros)",
+   "x": -700,
+   "z": -125,
+   "fidelity": "UNVERIFIED",
+   "note": ""
+  }
+ ],
+ "routes": [
+  [
+   "Paseo",
+   "Roundabout behind the Paseo",
+   741,
+   0
+  ],
+  [
+   "Roundabout behind the Paseo",
+   "Red bridge",
+   1185,
+   0
+  ],
+  [
+   "Red bridge",
+   "Calle Granada footbridge",
+   343,
+   0
+  ],
+  [
+   "Calle Granada footbridge",
+   "Carretera de Córdoba",
+   823,
+   0
+  ],
+  [
+   "Carretera de Córdoba",
+   "Towards Ciudad Real",
+   4270,
+   0
+  ],
+  [
+   "Towards Ciudad Real",
+   "Recinto Ferial",
+   4990,
+   0
+  ],
+  [
+   "Recinto Ferial",
+   "Hospital",
+   4526,
+   0
+  ],
+  [
+   "Hospital",
+   "Stadium",
+   4415,
+   0
+  ],
+  [
+   "Stadium",
+   "Fernando el Santo",
+   3391,
+   0
+  ],
+  [
+   "Fernando el Santo",
+   "García de Paredes",
+   1648,
+   0
+  ],
+  [
+   "García de Paredes",
+   "Los Navarros",
+   1105,
+   0
+  ],
+  [
+   "Los Navarros",
+   "Pilancón",
+   1085,
+   0
+  ],
+  [
+   "Pilancón",
+   "Las Pocitas",
+   3046,
+   0
+  ],
+  [
+   "Las Pocitas",
+   "Paseo",
+   2452,
+   0
+  ]
+ ],
+ "widths": {
+  "streets": 1283,
+  "tooWide": 0,
+  "ex": []
+ },
+ "totals": {
+  "buildings": 43943,
+  "trees": 61003,
+  "stops": 134,
+  "roundabouts": 49
+ },
+ "counts": {
+  "override": 77,
+  "stop_duplicate": 111,
+  "stop_moved": 47,
+  "crossing_removed": 57,
+  "sign_no_room": 283,
+  "sign_duplicate": 100,
+  "tree_removed": 1294,
+  "gate_opened": 12
+ },
+ "roundabouts": [
+  {
+   "x": -1497,
+   "z": 741,
+   "radius": 26.7,
+   "min": 26.6,
+   "max": 26.8,
+   "smoothed": true
+  },
+  {
+   "x": -3542,
+   "z": 957,
+   "radius": 20.7,
+   "min": 20.6,
+   "max": 20.7,
+   "smoothed": true
+  },
+  {
+   "x": -3661,
+   "z": 1444,
+   "radius": 18.1,
+   "min": 18,
+   "max": 18.1,
+   "smoothed": true
+  },
+  {
+   "x": 2601,
+   "z": 2402,
+   "radius": 35,
+   "min": 34.9,
+   "max": 35.1,
+   "smoothed": false
+  },
+  {
+   "x": 2721,
+   "z": 2181,
+   "radius": 35.2,
+   "min": 35.1,
+   "max": 35.2,
+   "smoothed": false
+  },
+  {
+   "x": -312,
+   "z": 2055,
+   "radius": 27.8,
+   "min": 27.6,
+   "max": 27.9,
+   "smoothed": true
+  },
+  {
+   "x": -548,
+   "z": -142,
+   "radius": 15.1,
+   "min": 15,
+   "max": 15.1,
+   "smoothed": false
+  },
+  {
+   "x": -873,
+   "z": 512,
+   "radius": 13.5,
+   "min": 13.5,
+   "max": 13.5,
+   "smoothed": true
+  },
+  {
+   "x": -534,
+   "z": -1957,
+   "radius": 19.2,
+   "min": 19.1,
+   "max": 19.2,
+   "smoothed": true
+  },
+  {
+   "x": -1264,
+   "z": -1996,
+   "radius": 15.9,
+   "min": 15.7,
+   "max": 16,
+   "smoothed": true
+  },
+  {
+   "x": -535,
+   "z": -1745,
+   "radius": 9,
+   "min": 9,
+   "max": 9.1,
+   "smoothed": true
+  },
+  {
+   "x": -612,
+   "z": 280,
+   "radius": 7.8,
+   "min": 7.7,
+   "max": 8,
+   "smoothed": false
+  },
+  {
+   "x": -535,
+   "z": -333,
+   "radius": 12.2,
+   "min": 12.2,
+   "max": 12.4,
+   "smoothed": false
+  },
+  {
+   "x": -1587,
+   "z": 400,
+   "radius": 22.8,
+   "min": 22.8,
+   "max": 22.9,
+   "smoothed": false
+  },
+  {
+   "x": -3050,
+   "z": -2051,
+   "radius": 22,
+   "min": 21.8,
+   "max": 22.1,
+   "smoothed": true
+  },
+  {
+   "x": -3060,
+   "z": -1688,
+   "radius": 6.8,
+   "min": 6.7,
+   "max": 6.8,
+   "smoothed": true
+  },
+  {
+   "x": 24,
+   "z": -1968,
+   "radius": 12.9,
+   "min": 12.8,
+   "max": 12.9,
+   "smoothed": true
+  },
+  {
+   "x": -420,
+   "z": -692,
+   "radius": 33.7,
+   "min": 20.4,
+   "max": 43.2,
+   "smoothed": true
+  },
+  {
+   "x": -172,
+   "z": -755,
+   "radius": 38.7,
+   "min": 26.7,
+   "max": 45.7,
+   "smoothed": false
+  },
+  {
+   "x": 564,
+   "z": -1784,
+   "radius": 22.8,
+   "min": 22.7,
+   "max": 23,
+   "smoothed": true
+  },
+  {
+   "x": 97,
+   "z": -1141,
+   "radius": 23,
+   "min": 22.9,
+   "max": 23.1,
+   "smoothed": true
+  },
+  {
+   "x": 40,
+   "z": -2141,
+   "radius": 19.4,
+   "min": 19.3,
+   "max": 19.5,
+   "smoothed": true
+  },
+  {
+   "x": 88,
+   "z": -2415,
+   "radius": 24,
+   "min": 23.9,
+   "max": 24.3,
+   "smoothed": true
+  },
+  {
+   "x": -63,
+   "z": 430,
+   "radius": 23,
+   "min": 15.6,
+   "max": 27.7,
+   "smoothed": true
+  },
+  {
+   "x": -333,
+   "z": 231,
+   "radius": 13.7,
+   "min": 8.7,
+   "max": 16.7,
+   "smoothed": true
+  },
+  {
+   "x": 817,
+   "z": 222,
+   "radius": 19,
+   "min": 18.9,
+   "max": 19.1,
+   "smoothed": true
+  },
+  {
+   "x": 478,
+   "z": -464,
+   "radius": 17.1,
+   "min": 17,
+   "max": 17.2,
+   "smoothed": true
+  },
+  {
+   "x": 408,
+   "z": -419,
+   "radius": 18,
+   "min": 17.8,
+   "max": 18.1,
+   "smoothed": true
+  },
+  {
+   "x": -257,
+   "z": -1977,
+   "radius": 10.7,
+   "min": 10.5,
+   "max": 10.8,
+   "smoothed": true
+  },
+  {
+   "x": 338,
+   "z": -2314,
+   "radius": 20.2,
+   "min": 20.1,
+   "max": 20.3,
+   "smoothed": true
+  },
+  {
+   "x": 332,
+   "z": -2116,
+   "radius": 21.7,
+   "min": 21.2,
+   "max": 21.7,
+   "smoothed": true
+  },
+  {
+   "x": 776,
+   "z": -2061,
+   "radius": 20.2,
+   "min": 20.1,
+   "max": 20.4,
+   "smoothed": true
+  },
+  {
+   "x": 438,
+   "z": -1570,
+   "radius": 7,
+   "min": 6.9,
+   "max": 7.1,
+   "smoothed": true
+  },
+  {
+   "x": 537,
+   "z": -1710,
+   "radius": 6.5,
+   "min": 6.5,
+   "max": 6.5,
+   "smoothed": true
+  },
+  {
+   "x": 1276,
+   "z": -2384,
+   "radius": 41.1,
+   "min": 41,
+   "max": 41.2,
+   "smoothed": true
+  },
+  {
+   "x": 1513,
+   "z": 436,
+   "radius": 21.3,
+   "min": 21.1,
+   "max": 21.4,
+   "smoothed": true
+  },
+  {
+   "x": 1980,
+   "z": 554,
+   "radius": 19.7,
+   "min": 19.6,
+   "max": 19.7,
+   "smoothed": true
+  },
+  {
+   "x": 2067,
+   "z": 255,
+   "radius": 9.6,
+   "min": 9.6,
+   "max": 9.7,
+   "smoothed": true
+  },
+  {
+   "x": 2034,
+   "z": 345,
+   "radius": 9.7,
+   "min": 9.6,
+   "max": 9.8,
+   "smoothed": true
+  },
+  {
+   "x": 3866,
+   "z": 451,
+   "radius": 24.4,
+   "min": 24.3,
+   "max": 24.5,
+   "smoothed": true
+  },
+  {
+   "x": 3379,
+   "z": 252,
+   "radius": 24.6,
+   "min": 24.6,
+   "max": 24.7,
+   "smoothed": true
+  },
+  {
+   "x": 5007,
+   "z": 766,
+   "radius": 35.7,
+   "min": 35.4,
+   "max": 35.8,
+   "smoothed": true
+  },
+  {
+   "x": 2899,
+   "z": -5941,
+   "radius": 66.4,
+   "min": 65.7,
+   "max": 67.2,
+   "smoothed": false
+  },
+  {
+   "x": 3661,
+   "z": -4999,
+   "radius": 35.7,
+   "min": 35.5,
+   "max": 35.8,
+   "smoothed": true
+  },
+  {
+   "x": 2545,
+   "z": -2834,
+   "radius": 15.8,
+   "min": 15.4,
+   "max": 16.2,
+   "smoothed": true
+  },
+  {
+   "x": 2489,
+   "z": -2908,
+   "radius": 16,
+   "min": 15.6,
+   "max": 16.4,
+   "smoothed": true
+  },
+  {
+   "x": 2795,
+   "z": -3467,
+   "radius": 15,
+   "min": 15,
+   "max": 15,
+   "smoothed": true
+  },
+  {
+   "x": 2544,
+   "z": -5257,
+   "radius": 12.2,
+   "min": 12,
+   "max": 12.2,
+   "smoothed": true
+  },
+  {
+   "x": 2123,
+   "z": -4260,
+   "radius": 6.3,
+   "min": 6.3,
+   "max": 6.4,
+   "smoothed": true
+  }
+ ],
+ "stops": [
+  {
+   "id": "n14481356270",
+   "name": "Apartadero de Calatrava",
+   "x": -1031,
+   "z": 585,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481356294",
+   "name": "Bda. Los Chozos",
+   "x": -2388,
+   "z": 861,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634032",
+   "name": "Apartadero de Calatrava",
+   "x": -1024,
+   "z": 602,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14492784440",
+   "name": "Plaza de Curtidores",
+   "x": -733,
+   "z": 744,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750835",
+   "name": "Ctra. CR-503 - Cementerio",
+   "x": 2297,
+   "z": 648,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750838",
+   "name": "Ctra. CR-503 - Polígono Sepes",
+   "x": 2640,
+   "z": 743,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017221",
+   "name": "Zamora - Family Cash",
+   "x": 1927,
+   "z": 690,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017223",
+   "name": "C/ Dos (Polígono Sepes)",
+   "x": 2681,
+   "z": 826,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311241",
+   "name": "Jaén - San Felipe",
+   "x": 1199,
+   "z": 692,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311245",
+   "name": "Jaén - Naves Industriales",
+   "x": 1118,
+   "z": 1076,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311246",
+   "name": "Jaén - Naves Industriales",
+   "x": 1130,
+   "z": 1073,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14471311253",
+   "name": "Gran Capitán - Cazador",
+   "x": 199,
+   "z": 660,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311255",
+   "name": "Guadiana",
+   "x": 191,
+   "z": 821,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311256",
+   "name": "Guadiana",
+   "x": 200,
+   "z": 829,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14471311259",
+   "name": "Cervantes",
+   "x": 48,
+   "z": 723,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311260",
+   "name": "Cervantes",
+   "x": 40,
+   "z": 732,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311262",
+   "name": "Asdrúbal",
+   "x": -132,
+   "z": 776,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311263",
+   "name": "Asdrúbal",
+   "x": -127,
+   "z": 788,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14471311266",
+   "name": "Molinos de Viento",
+   "x": -247,
+   "z": 934,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311269",
+   "name": "Plaza Cañamares",
+   "x": -426,
+   "z": 894,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14489869869",
+   "name": "Edison",
+   "x": 1146,
+   "z": 634,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492784443",
+   "name": "Antonio Machado",
+   "x": -420,
+   "z": 601,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492784445",
+   "name": "Doce de Octubre",
+   "x": -172,
+   "z": 680,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492784447",
+   "name": "Piscina Modesto Eiroa",
+   "x": 254,
+   "z": 619,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12196418266",
+   "name": "Conde Valmaseda - Bajada del Pino",
+   "x": -1211,
+   "z": 435,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12234394770",
+   "name": "Ciudad Jardín",
+   "x": -1538,
+   "z": -1841,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12250446214",
+   "name": "San Sebastián - El Minero",
+   "x": -552,
+   "z": -11,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14457177996",
+   "name": "Federica Montseny",
+   "x": -514,
+   "z": -2303,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14457177997",
+   "name": "Federica Montseny - Dulcinea",
+   "x": -529,
+   "z": -2072,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14458986899",
+   "name": "Malagón - Pisos Paular",
+   "x": -515,
+   "z": -1759,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481356262",
+   "name": "Hernán Cortés",
+   "x": -559,
+   "z": 454,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481356264",
+   "name": "Hernán Cortés - Bar La Parada",
+   "x": -816,
+   "z": 515,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412016",
+   "name": "Conde Valmaseda - Bajada del Pino",
+   "x": -1277,
+   "z": 418,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412017",
+   "name": "Conde Valmaseda - Castilla",
+   "x": -941,
+   "z": 397,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412018",
+   "name": "Conde Valmaseda - Parque",
+   "x": -701,
+   "z": 277,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412038",
+   "name": "San Sebastián - Centro de Salud",
+   "x": -608,
+   "z": -222,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412039",
+   "name": "Cardenal Monescillo",
+   "x": -605,
+   "z": -399,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412040",
+   "name": "Cardenal Monescillo - Bar Charly",
+   "x": -469,
+   "z": -646,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412043",
+   "name": "Fernando III El Santo - Parque de La Rincona",
+   "x": -530,
+   "z": -1400,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412044",
+   "name": "Fernando III El Santo - Parque de La Rincona",
+   "x": -595,
+   "z": -1529,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412048",
+   "name": "Red Virtus Tanatorio",
+   "x": -1136,
+   "z": -1915,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412049",
+   "name": "Ctra. Almodóvar - Residencia de Mayores",
+   "x": -819,
+   "z": -1779,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14482100862",
+   "name": "Reina Sofía",
+   "x": -690,
+   "z": -2116,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14482100864",
+   "name": "Reina Sofía - Centro Discapacitados",
+   "x": -729,
+   "z": -1864,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14489869860",
+   "name": "Real",
+   "x": -493,
+   "z": -9,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634013",
+   "name": "Lepanto - Núñez de Arce",
+   "x": -607,
+   "z": -573,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634015",
+   "name": "Asoc. Vecinos El Carmen",
+   "x": -944,
+   "z": -571,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634017",
+   "name": "El Carmen - San Juan",
+   "x": -839,
+   "z": -441,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634019",
+   "name": "San Froilán - El Carmen",
+   "x": -875,
+   "z": -238,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634021",
+   "name": "San Froilán - Núñez de Arce",
+   "x": -719,
+   "z": -199,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634023",
+   "name": "Plaza La Calva",
+   "x": -741,
+   "z": 58,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634026",
+   "name": "Murillo",
+   "x": -777,
+   "z": 168,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634028",
+   "name": "Plaza de las 13 Rosas",
+   "x": -1010,
+   "z": 165,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492784438",
+   "name": "San Andrés",
+   "x": -817,
+   "z": 552,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12234394773",
+   "name": "Hospital Sta. Bárbara - Residencia",
+   "x": -207,
+   "z": -1997,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405739287",
+   "name": "Daimiel - Residencia",
+   "x": -138,
+   "z": -1799,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405739289",
+   "name": "Manzanares - Dámaso Alonso",
+   "x": -102,
+   "z": -1817,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405739298",
+   "name": "Almagro - Bar Antonio",
+   "x": -146,
+   "z": -1645,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405739299",
+   "name": "Socuéllamos - Pza. Argamasilla",
+   "x": -130,
+   "z": -1455,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750801",
+   "name": "Socuéllamos - Tomelloso",
+   "x": -122,
+   "z": -1179,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750813",
+   "name": "Estación de Autobuses (Exterior)",
+   "x": -158,
+   "z": -816,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750814",
+   "name": "Pº San Gregorio - Bingo",
+   "x": -184,
+   "z": -540,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750815",
+   "name": "Pº San Gregorio - La Gamba",
+   "x": -115,
+   "z": -255,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750818",
+   "name": "Pº San Gregorio - Carrefour",
+   "x": -43,
+   "z": 36,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750819",
+   "name": "Av. 1º de Mayo - Ambulatorio Barataria",
+   "x": 197,
+   "z": 118,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750821",
+   "name": "Av. 1º de Mayo",
+   "x": 425,
+   "z": 154,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750823",
+   "name": "Pza. Mª Auxiliadora",
+   "x": 642,
+   "z": 205,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750826",
+   "name": "Res. Mayores Poblado",
+   "x": 975,
+   "z": 286,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14457177994",
+   "name": "Icíar Bollain - Av. 8 Marzo",
+   "x": -77,
+   "z": -2171,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14457177995",
+   "name": "Av. Marie Curie",
+   "x": -343,
+   "z": -2439,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017206",
+   "name": "Estación de Autobuses (Exterior)",
+   "x": -120,
+   "z": -829,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017207",
+   "name": "Bretón de los Herreros",
+   "x": -220,
+   "z": -947,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017208",
+   "name": "Pº San Gregorio - Auditorio",
+   "x": -116,
+   "z": -441,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017212",
+   "name": "Pza. Dr. Fleming",
+   "x": 263,
+   "z": 108,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017214",
+   "name": "Pza. Mª Auxiliadora",
+   "x": 654,
+   "z": 199,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14459017216",
+   "name": "Res. Mayores Poblado",
+   "x": 968,
+   "z": 275,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14459017217",
+   "name": "Res. Mayores Poblado",
+   "x": 928,
+   "z": 187,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459999445",
+   "name": "Malagón - Patronato",
+   "x": 438,
+   "z": -1871,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14460000260",
+   "name": "Pº San Gregorio - Edif. Tauro",
+   "x": 58,
+   "z": 54,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14460000261",
+   "name": "Pº San Gregorio - Mabenka",
+   "x": -54,
+   "z": -235,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14460000264",
+   "name": "Polígono Escaparate - Variety",
+   "x": 222,
+   "z": -1260,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14460000266",
+   "name": "Polígono Escaparate - Carrefour",
+   "x": 516,
+   "z": -1667,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14464458635",
+   "name": "Socuéllamos - Tomelloso",
+   "x": -112,
+   "z": -1171,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14464458636",
+   "name": "Almagro - Bar Antonio",
+   "x": -146,
+   "z": -1632,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14471311249",
+   "name": "Plaza Vía Crucis",
+   "x": -95,
+   "z": 272,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311251",
+   "name": "Pilancón de los Burros",
+   "x": -47,
+   "z": 455,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471905681",
+   "name": "Gran Capitán - Motos Carrasco",
+   "x": 161,
+   "z": 514,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471905684",
+   "name": "Gran Capitán - Bar Bomba",
+   "x": 129,
+   "z": 340,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14480590203",
+   "name": "Estación Municipal de Autobuses de Puertollano",
+   "x": -182,
+   "z": -889,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14481356260",
+   "name": "Córdoba",
+   "x": -271,
+   "z": 441,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481412041",
+   "name": "Fernando III El Santo - Joan Miró",
+   "x": -438,
+   "z": -992,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14481412050",
+   "name": "Ctra. Almodóvar - Pza. La Mancha",
+   "x": -229,
+   "z": -827,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14481838522",
+   "name": "Est. Ave (Renfe Puertollano)",
+   "x": -396,
+   "z": -353,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14482100858",
+   "name": "Av. 8 de Marzo",
+   "x": -236,
+   "z": -2164,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14482100860",
+   "name": "Av. 8 de Marzo - Dulcinea",
+   "x": -382,
+   "z": -2148,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14489869862",
+   "name": "Real - Pza. Ramón y Cajal",
+   "x": -404,
+   "z": -155,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14489869865",
+   "name": "Tortosa",
+   "x": 934,
+   "z": 341,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14489869867",
+   "name": "Filipinas - Pista de Fútbol",
+   "x": 891,
+   "z": 492,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492485099",
+   "name": "Pamplona - Parroquia Sta. Bárbara",
+   "x": 1138,
+   "z": 129,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515703",
+   "name": "Plaza Don Bosco (Gayarre)",
+   "x": 901,
+   "z": -12,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515706",
+   "name": "Agustina de Aragón",
+   "x": 590,
+   "z": -113,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515708",
+   "name": "Padre Manjón",
+   "x": 424,
+   "z": -72,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515710",
+   "name": "General Aguilera - San Gregorio",
+   "x": 297,
+   "z": -140,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515712",
+   "name": "General Aguilera - El Pozo",
+   "x": 238,
+   "z": -331,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515714",
+   "name": "Velázquez",
+   "x": 119,
+   "z": -400,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492515716",
+   "name": "Joaquín Sabina",
+   "x": 516,
+   "z": -2056,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492634011",
+   "name": "Fernando III El Santo - Bar Charly",
+   "x": -427,
+   "z": -719,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492784449",
+   "name": "Asilo",
+   "x": 627,
+   "z": 557,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492784451",
+   "name": "Abajo - Colegio",
+   "x": 490,
+   "z": 459,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750828",
+   "name": "Av. Andalucía - Fremap",
+   "x": 1264,
+   "z": 365,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750832",
+   "name": "Parque Cerrú - Estadio",
+   "x": 1582,
+   "z": 451,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750834",
+   "name": "Av. Andalucía, 66",
+   "x": 1732,
+   "z": 491,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017219",
+   "name": "Av. Andalucía - Fremap",
+   "x": 1213,
+   "z": 342,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459029994",
+   "name": "Av. Andalucía, 25",
+   "x": 1914,
+   "z": 541,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14459029996",
+   "name": "Parque Cerrú - Estadio",
+   "x": 1595,
+   "z": 454,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14471311238",
+   "name": "Jaén - Galileo Galilei",
+   "x": 1279,
+   "z": 401,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14471311239",
+   "name": "Jaén - Galileo Galilei",
+   "x": 1289,
+   "z": 394,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14492485092",
+   "name": "Valladolid",
+   "x": 1928,
+   "z": 367,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492485095",
+   "name": "Galicia",
+   "x": 1691,
+   "z": 155,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14492485097",
+   "name": "Galicia - Alcalá",
+   "x": 1314,
+   "z": 136,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750852",
+   "name": "Planta de Polipropileno",
+   "x": 4092,
+   "z": 1517,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12405750853",
+   "name": "Planta de Polipropileno",
+   "x": 4103,
+   "z": 1524,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n12405750930",
+   "name": "Repsol Petróleo - Puerta 1",
+   "x": 4270,
+   "z": 2058,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14459017225",
+   "name": "Polígono Sepes - ITV",
+   "x": 2940,
+   "z": 898,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n12479604590",
+   "name": "Pza. Palacios (Argamasilla de Cva.)",
+   "x": 2406,
+   "z": -4326,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14480590204",
+   "name": "Ctra. Puertollano - Pol. Ind. El Cabezuelo",
+   "x": 1757,
+   "z": -3412,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14480590205",
+   "name": "Ctra. Puertollano - Mesón Castilla",
+   "x": 2166,
+   "z": -3981,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14480590206",
+   "name": "Ramón y Cajal - Ermita",
+   "x": 2493,
+   "z": -4702,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n14480671202",
+   "name": "Ramón y Cajal - Ermita",
+   "x": 2484,
+   "z": -4710,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14480671203",
+   "name": "Pza. Palacios (Argamasilla de Cva.)",
+   "x": 2395,
+   "z": -4319,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14480671204",
+   "name": "Ctra. Puertollano - Mesón Castilla",
+   "x": 2154,
+   "z": -3978,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n14480671205",
+   "name": "Ctra. Puertollano - Pol. Ind. El Cabezuelo",
+   "x": 1743,
+   "z": -3407,
+   "fidelity": "VERIFIED_GEOMETRY"
+  },
+  {
+   "id": "n247378681",
+   "name": "Puertollano",
+   "x": -375,
+   "z": -394,
+   "fidelity": "REFERENCE_BASED"
+  },
+  {
+   "id": "n12479604589",
+   "name": "Estación de Autobuses de Puertollano",
+   "x": -192,
+   "z": -896,
+   "fidelity": "REFERENCE_BASED"
+  }
+ ],
+ "overrides": [
+  {
+   "kind": "override",
+   "id": "STADIUM",
+   "x": 1583.2,
+   "z": 521.2,
+   "what": "One solid block with windows. Rebuilt as stands round a pitch"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-GRACIA",
+   "x": -162.3,
+   "z": -677.1,
+   "what": "Rebuilt after public photographs: rubble walls, brick bell gable"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-GRACIA",
+   "x": -151.4,
+   "z": -668.5,
+   "what": "Rebuilt after public photographs: rubble walls, brick bell gable"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-SANTA-BARBARA",
+   "x": 1106.2,
+   "z": 162.2,
+   "what": "Rebuilt after public photographs: white walls, brick piers, bell gable"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-SANTA-BARBARA",
+   "x": 1117.3,
+   "z": 152,
+   "what": "Rebuilt after public photographs: white walls, brick piers, bell gable"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-SANTA-BARBARA",
+   "x": 1121,
+   "z": 166.2,
+   "what": "Rebuilt after public photographs: white walls, brick piers, bell gable"
+  },
+  {
+   "kind": "override",
+   "id": "CONCHA",
+   "x": -25.8,
+   "z": -37.6,
+   "what": "A bandstand drawn as a house"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-RAMPS",
+   "x": -119.2,
+   "z": -317.4,
+   "what": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-RAMPS",
+   "x": -104.7,
+   "z": -291.2,
+   "what": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-RAMPS",
+   "x": -101,
+   "z": -316.4,
+   "what": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-RAMPS",
+   "x": -122.6,
+   "z": -291.7,
+   "what": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"
+  },
+  {
+   "kind": "override",
+   "id": "GARCIA-PAREDES",
+   "x": -946.5,
+   "z": -1702.5,
+   "what": "Owner report: too many parked cars"
+  },
+  {
+   "kind": "override",
+   "id": "GARCIA-PAREDES",
+   "x": -898.7,
+   "z": -1669.4,
+   "what": "Owner report: too many parked cars"
+  },
+  {
+   "kind": "override",
+   "id": "GARCIA-PAREDES",
+   "x": -857.7,
+   "z": -1641,
+   "what": "Owner report: too many parked cars"
+  },
+  {
+   "kind": "override",
+   "id": "GARCIA-PAREDES",
+   "x": -828.8,
+   "z": -1619.8,
+   "what": "Owner report: too many parked cars"
+  },
+  {
+   "kind": "override",
+   "id": "GARCIA-PAREDES",
+   "x": -807.9,
+   "z": -1603.4,
+   "what": "Owner report: too many parked cars"
+  },
+  {
+   "kind": "override",
+   "id": "GARCIA-PAREDES",
+   "x": -777.1,
+   "z": -1579,
+   "what": "Owner report: too many parked cars"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -594.2,
+   "z": -596.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -564.6,
+   "z": -621.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -554.7,
+   "z": -634.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -534.2,
+   "z": -648.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -501.2,
+   "z": -678.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -586.7,
+   "z": -1592.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -476.7,
+   "z": -712.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -458.1,
+   "z": -749.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -473.7,
+   "z": -1151.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -474.9,
+   "z": -1171.9,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -478.6,
+   "z": -1196.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -489.8,
+   "z": -1251.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -499.4,
+   "z": -1294.5,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -511.1,
+   "z": -1341.7,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -421.7,
+   "z": -786.6,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -422.9,
+   "z": -817.2,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -424.5,
+   "z": -853.7,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -426.2,
+   "z": -900.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -430.9,
+   "z": -971.9,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -436.6,
+   "z": -1033.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -440.5,
+   "z": -1075.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -444.1,
+   "z": -1114.7,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -447.6,
+   "z": -1155.9,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -449.2,
+   "z": -1182.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -465.2,
+   "z": -1241,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -496.8,
+   "z": -1336.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -537.3,
+   "z": -1400.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -441,
+   "z": -823.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -444.3,
+   "z": -850.3,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -447.2,
+   "z": -873,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -451.9,
+   "z": -910.5,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -459.1,
+   "z": -968.3,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -464.5,
+   "z": -1025.3,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -466.2,
+   "z": -1054.2,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -468.2,
+   "z": -1077,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -471.1,
+   "z": -1114.3,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -593.4,
+   "z": -1560.9,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -604.7,
+   "z": -1603.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -569.9,
+   "z": -1482.5,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -436.3,
+   "z": -758.8,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -428.1,
+   "z": -747.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -422.3,
+   "z": -760.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -416.2,
+   "z": -1096.1,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -420.6,
+   "z": -1146.7,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -413,
+   "z": -738.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -422.9,
+   "z": -745.6,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -415.9,
+   "z": -895.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -423,
+   "z": -976.4,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -430.3,
+   "z": -795.2,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -430.9,
+   "z": -766.6,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -444.3,
+   "z": -766,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -421.9,
+   "z": -776.5,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -442.4,
+   "z": -787.2,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO",
+   "x": -422.6,
+   "z": -727.3,
+   "what": "Owner report: bays after the roundabout and crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-VIADUCT",
+   "x": -169.2,
+   "z": -752.1,
+   "what": "The railway behind the Paseo runs on one open viaduct over the whole roundabout, on red and white pillars. It was drawn as an embankment with two short bridges per track. References: OpenStreetMap ways 43027971, 1079278391, 1079278393; PNOA; Wikimedia Commons 'Puertollano - Viaducto del ferrocarril.jpg' (CC0)"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-VIADUCT",
+   "x": -171.7,
+   "z": -755.8,
+   "what": "The railway behind the Paseo runs on one open viaduct over the whole roundabout, on red and white pillars. It was drawn as an embankment with two short bridges per track. References: OpenStreetMap ways 43027971, 1079278391, 1079278393; PNOA; Wikimedia Commons 'Puertollano - Viaducto del ferrocarril.jpg' (CC0)"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-VIADUCT",
+   "x": -175.5,
+   "z": -762.6,
+   "what": "The railway behind the Paseo runs on one open viaduct over the whole roundabout, on red and white pillars. It was drawn as an embankment with two short bridges per track. References: OpenStreetMap ways 43027971, 1079278391, 1079278393; PNOA; Wikimedia Commons 'Puertollano - Viaducto del ferrocarril.jpg' (CC0)"
+  },
+  {
+   "kind": "override",
+   "id": "CORDOBA-STEEL",
+   "x": -1323.2,
+   "z": 688.7,
+   "what": "Railway bridge over the Córdoba road. Steel girders are an assumption until the owner confirms"
+  },
+  {
+   "kind": "override",
+   "id": "CORDOBA-STEEL",
+   "x": -1313.5,
+   "z": 674.8,
+   "what": "Railway bridge over the Córdoba road. Steel girders are an assumption until the owner confirms"
+  },
+  {
+   "kind": "override",
+   "id": "CORDOBA-STEEL-2",
+   "x": -1261.2,
+   "z": 625.5,
+   "what": "Same line, second bridge"
+  }
+ ],
+ "checks": [
+  {
+   "name": "Carriageways are free of trees, lamps and signs",
+   "ok": true,
+   "info": {
+    "nt": 61003,
+    "nl": 9760,
+    "ns": 2643,
+    "trees": 0,
+    "lamps": 0,
+    "signs": 0,
+    "ex": []
+   }
+  },
+  {
+   "name": "Fountain basins hold water and nothing else",
+   "ok": true,
+   "info": {
+    "fountains": 22,
+    "trees": 0
+   }
+  },
+  {
+   "name": "Parking bays keep clear of junctions, roundabouts and pedestrian streets",
+   "ok": true,
+   "info": {
+    "n": 8125,
+    "lot": 3092,
+    "junction": 0,
+    "ring": 0,
+    "ped": 0,
+    "out": 0
+   }
+  },
+  {
+   "name": "Bus stops stand on the pavement beside their street",
+   "ok": true,
+   "info": {
+    "n": 134,
+    "road": 0,
+    "wall": 0
+   }
+  },
+  {
+   "name": "The road surface has no more steps than the listed ones",
+   "ok": false,
+   "info": {
+    "n": 368280,
+    "bad": 74,
+    "worst": 4.2,
+    "byStreet": {
+     "109": 2,
+     "2550": 5,
+     "6116": 1,
+     "6792": 4,
+     "6800": 2,
+     "6811": 2,
+     "6821": 1,
+     "6826": 2,
+     "6828": 2,
+     "6829": 2,
+     "6949": 2,
+     "7098": 2,
+     "Calle Torrecilla": 4,
+     "Calle Conde Valmaseda": 3,
+     "Calle Conde de Valmaseda": 7,
+     "Calle Estación": 1,
+     "Carretera Puertollano - Ciudad Real": 4,
+     "Calle las Cruces": 2,
+     "CR-5031": 2,
+     "Nueva Variante Argamasilla de Calatrava": 2,
+     "PT-10": 8,
+     "A-41": 3,
+     "CR-4116": 4,
+     "Autovía Ciudad Real - Puertollano": 3,
+     "CM-4134": 4
+    },
+    "ex": [
+     [
+      109,
+      -2710,
+      1384,
+      0.52
+     ],
+     [
+      109,
+      -2709,
+      1383,
+      0.58
+     ],
+     [
+      "Calle Torrecilla",
+      -516,
+      38,
+      0.4
+     ],
+     [
+      "Calle Torrecilla",
+      -515,
+      38,
+      0.4
+     ],
+     [
+      "Calle Torrecilla",
+      -513,
+      38,
+      0.75
+     ],
+     [
+      "Calle Torrecilla",
+      -512,
+      38,
+      0.61
+     ],
+     [
+      "Calle Conde Valmaseda",
+      -558,
+      33,
+      0.52
+     ],
+     [
+      "Calle Conde Valmaseda",
+      -558,
+      34,
+      0.43
+     ],
+     [
+      "Calle Conde de Valmaseda",
+      -1561,
+      491,
+      0.74
+     ],
+     [
+      "Calle Conde de Valmaseda",
+      -1562,
+      490,
+      1.6
+     ],
+     [
+      "Calle Conde de Valmaseda",
+      -1562,
+      489,
+      0.82
+     ],
+     [
+      "Calle Conde de Valmaseda",
+      -1575,
+      460,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Railway: no buried track and no impossible gradient",
+   "ok": true,
+   "info": {
+    "metres": 53882,
+    "buried": 0,
+    "steep": 0
+   }
+  },
+  {
+   "name": "Bridge registry: every deck listed once, with the clearance beneath it",
+   "ok": true,
+   "info": {
+    "dup": [],
+    "slabs": [
+     "RED-BRIDGE"
+    ],
+    "low": [
+     [
+      "BR-011",
+      -453,
+      -209,
+      2.6,
+      "class 10"
+     ],
+     [
+      "BR-012",
+      -539,
+      33,
+      2.7,
+      "Calle Estación"
+     ],
+     [
+      "BR-049",
+      2024,
+      -5599,
+      2.5,
+      "class 9"
+     ],
+     [
+      "BR-051",
+      2044,
+      -5633,
+      2.6,
+      "class 9"
+     ],
+     [
+      "BR-072",
+      -470,
+      -218,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-073",
+      -462,
+      -215,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-074",
+      -474,
+      -219,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-075",
+      -506,
+      -235,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-076",
+      -486,
+      -225,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-077",
+      -502,
+      -233,
+      2.9,
+      "class 10"
+     ],
+     [
+      "BR-078",
+      -493,
+      -229,
+      2.8,
+      "class 10"
+     ],
+     [
+      "BR-079",
+      -498,
+      -230,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-081",
+      -466,
+      -216,
+      2.7,
+      "class 10"
+     ],
+     [
+      "BR-082",
+      -482,
+      -223,
+      2.8,
+      "class 10"
+     ],
+     [
+      "BR-083",
+      -169,
+      -752,
+      2.8,
+      "class 10"
+     ],
+     [
+      "BR-089",
+      -172,
+      -756,
+      2.8,
+      "class 10"
+     ],
+     [
+      "BR-091",
+      -176,
+      -763,
+      2.6,
+      "class 10"
+     ]
+    ],
+    "decks": 98
+   }
+  },
+  {
+   "name": "Fences, railings and walls of plots can be bumped into",
+   "ok": true,
+   "info": {
+    "sampled": 855,
+    "without": 0,
+    "pct": 0,
+    "ex": []
+   }
+  },
+  {
+   "name": "Handmade places exist and none is inside another building",
+   "ok": true,
+   "info": [
+    {
+     "name": "Concha de la Música",
+     "x": -26,
+     "z": -40,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Reloj Floral",
+     "x": -44,
+     "z": -108,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Fuente del Obelisco",
+     "x": -161,
+     "z": -576,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Fuente de los Leones",
+     "x": 8,
+     "z": 72,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Parroquia de Nuestra Señora de Gracia",
+     "x": -149,
+     "z": -668,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Parroquia Santa Bárbara",
+     "x": 1113,
+     "z": 163,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Pilancón de los Burros",
+     "x": -63,
+     "z": 430,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": 0
+    },
+    {
+     "name": "Hospital Santa Bárbara",
+     "x": -318,
+     "z": -2102,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Nuevo hospital",
+     "x": -421,
+     "z": -1946,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": ""
+    },
+    {
+     "name": "Parque de Bomberos",
+     "x": -309,
+     "z": -1300,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Policía Nacional",
+     "x": -520,
+     "z": -2042,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": ""
+    },
+    {
+     "name": "Estadio Ciudad de Puertollano",
+     "x": 1592,
+     "z": 555,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": 7500
+    },
+    {
+     "name": "Repsol",
+     "x": 118,
+     "z": -1074,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Repsol",
+     "x": -212,
+     "z": 960,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": "no room for pumps"
+    },
+    {
+     "name": "Repsol",
+     "x": 3321,
+     "z": 286,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Repsol",
+     "x": 3140,
+     "z": -3352,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Estación de servicio Cepsa",
+     "x": -169,
+     "z": 988,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Estación de Servicio Repsol",
+     "x": 3497,
+     "z": 360,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Cooperativa Ntra.Sra. Del Socorro",
+     "x": 3450,
+     "z": -4751,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Carrefour",
+     "x": 463,
+     "z": -1536,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Petroprix",
+     "x": 678,
+     "z": -1762,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Plenergy Puertollano I",
+     "x": 212,
+     "z": -1217,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Pasaje del Bosque",
+     "x": -215,
+     "z": -274,
+     "fidelity": "UNVERIFIED",
+     "note": ""
+    },
+    {
+     "name": "Pasaje del Bosque",
+     "x": -150,
+     "z": -280,
+     "fidelity": "UNVERIFIED",
+     "note": ""
+    },
+    {
+     "name": "Bazar (Calle Los Navarros)",
+     "x": -700,
+     "z": -125,
+     "fidelity": "UNVERIFIED",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "name": "Roads between the places named by the owner are open",
+   "ok": true,
+   "info": [
+    [
+     "Paseo",
+     "Roundabout behind the Paseo",
+     741,
+     0
+    ],
+    [
+     "Roundabout behind the Paseo",
+     "Red bridge",
+     1185,
+     0
+    ],
+    [
+     "Red bridge",
+     "Calle Granada footbridge",
+     343,
+     0
+    ],
+    [
+     "Calle Granada footbridge",
+     "Carretera de Córdoba",
+     823,
+     0
+    ],
+    [
+     "Carretera de Córdoba",
+     "Towards Ciudad Real",
+     4270,
+     0
+    ],
+    [
+     "Towards Ciudad Real",
+     "Recinto Ferial",
+     4990,
+     0
+    ],
+    [
+     "Recinto Ferial",
+     "Hospital",
+     4526,
+     0
+    ],
+    [
+     "Hospital",
+     "Stadium",
+     4415,
+     0
+    ],
+    [
+     "Stadium",
+     "Fernando el Santo",
+     3391,
+     0
+    ],
+    [
+     "Fernando el Santo",
+     "García de Paredes",
+     1648,
+     0
+    ],
+    [
+     "García de Paredes",
+     "Los Navarros",
+     1105,
+     0
+    ],
+    [
+     "Los Navarros",
+     "Pilancón",
+     1085,
+     0
+    ],
+    [
+     "Pilancón",
+     "Las Pocitas",
+     3046,
+     0
+    ],
+    [
+     "Las Pocitas",
+     "Paseo",
+     2452,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Street width against the space between facades",
+   "ok": true,
+   "info": {
+    "streets": 1283,
+    "tooWide": 0,
+    "ex": []
+   }
+  }
+ ]
+}

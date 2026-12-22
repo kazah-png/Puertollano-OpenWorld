@@ -54,6 +54,7 @@ export async function loadWorld(worldB64, demB64) {
     for (let k = 1; k < n; k++) cum[k] = cum[k - 1] + Math.hypot(pts[2 * k] - pts[2 * k - 2], pts[2 * k + 1] - pts[2 * k - 1]);
     return { i, a: e[0], b: e[1], c: e[2], w: e[3], sw: e[4], one: e[5], name: raw.names[e[6]], v: e[7], ln: e[8], f: e[9], pk: e[10], pts, cum, len: cum[n - 1] };
   });
+  roundRings(W, new Set([...raw.grade.map(g => g[0]), ...raw.decks.filter(d => !d[0]).map(d => d[1])]));
   W.buildings = raw.buildings.map((b, i) => {
     const ring = path(b[6]); let cx = 0, cz = 0; for (let k = 0; k < ring.length; k += 2) { cx += ring[k]; cz += ring[k + 1]; }
     return { i, h: b[0] / 10, l: b[1], t: b[2], g: b[3], roof: b[4], tile: b[5], ring, holes: b.slice(7).map(path), x: cx / (ring.length / 2), z: cz / (ring.length / 2) };
@@ -72,6 +73,18 @@ export async function loadWorld(worldB64, demB64) {
   W.trees = raw.trees; W.lamps = raw.lamps; W.props = raw.props.map(([x, z, yaw, k, w]) => ({ x, z, yaw, k, w }));
   buildEdgeHash(W);
   return W;
+}
+
+/**
+ * Roundabouts are mapped with a handful of points, so they arrive as polygons. Draw each one as a smooth closed curve through those same points:
+ * the radius changes gently with the angle, which keeps oval and irregular ones as they are and leaves every junction node in place.
+ */
+export function roundRings(W, skip) {
+  const E = W.edges.filter(e => e.f & 2), by = new Map(), seen = new Set(); W.rings = []; for (const e of E) for (const n of [e.a, e.b]) { let l = by.get(n); if (!l) by.set(n, l = []); l.push(e); }
+  for (const e0 of E) { if (seen.has(e0)) continue; const C = [], q = [e0]; seen.add(e0); while (q.length) { const e = q.pop(); C.push(e); for (const n of [e.a, e.b]) for (const o of by.get(n)) if (!seen.has(o)) { seen.add(o); q.push(o); } } let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const e of C) for (let i = 0; i < e.pts.length; i += 2) { x0 = Math.min(x0, e.pts[i]); x1 = Math.max(x1, e.pts[i]); z0 = Math.min(z0, e.pts[i + 1]); z1 = Math.max(z1, e.pts[i + 1]); } const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, P = []; for (const e of C) for (let i = 0; i < e.pts.length - 2; i += 2) P.push([Math.atan2(e.pts[i + 1] - cz, e.pts[i] - cx), Math.hypot(e.pts[i] - cx, e.pts[i + 1] - cz)]); P.sort((a, b) => a[0] - b[0]); const n = P.length, rm = P.reduce((a, p) => a + p[1], 0) / n; let gap = P[0][0] + 6.2832 - P[n - 1][0]; for (let i = 1; i < n; i++) gap = Math.max(gap, P[i][0] - P[i - 1][0]); const ring = { x: cx, z: cz, r: rm, rmin: Math.min(...P.map(p => p[1])), rmax: Math.max(...P.map(p => p[1])), n, edges: C.map(e => e.i), smooth: 0 }; W.rings.push(ring); if (n < 5 || gap > 1.7 || ring.rmin < rm * .45 || rm > 60) continue;
+    const at = a => { let i = P.findIndex(p => p[0] > a); if (i < 0) i = n; const g = k => { const j = (k % n + n) % n; return [P[j][0] + 6.283185 * Math.floor(k / n), P[j][1]]; }, [a0, r0] = g(i - 1), [a1, r1] = g(i), rp = g(i - 2), rn = g(i + 1), h = a1 - a0 || 1, t = (a - a0) / h, m0 = (r1 - rp[1]) / (a1 - rp[0]) * h, m1 = (rn[1] - r0) / (rn[0] - a0) * h; return (2 * t ** 3 - 3 * t * t + 1) * r0 + (t ** 3 - 2 * t * t + t) * m0 + (3 * t * t - 2 * t ** 3) * r1 + (t ** 3 - t * t) * m1; };
+    for (const e of C) { if (skip.has(e.i)) continue; const o = [], N = e.pts.length / 2; for (let k = 0; k < N - 1; k++) { const x = e.pts[2 * k], z = e.pts[2 * k + 1], X = e.pts[2 * k + 2], Z = e.pts[2 * k + 3], a = Math.atan2(z - cz, x - cx); let d = Math.atan2(Z - cz, X - cx) - a; d -= 6.283185 * Math.round(d / 6.283185); const m = Math.max(1, Math.ceil(Math.hypot(X - x, Z - z) / 2.5)); o.push(x, z); for (let j = 1; j < m; j++) { let q = a + d * j / m; if (q > Math.PI) q -= 6.283185; if (q < -Math.PI) q += 6.283185; const r = at(q); o.push(cx + Math.cos(q) * r, cz + Math.sin(q) * r); } } o.push(e.pts[2 * N - 2], e.pts[2 * N - 1]); e.pts = new Float32Array(o); e.cum = new Float32Array(o.length / 2); for (let k = 1; k < e.cum.length; k++) e.cum[k] = e.cum[k - 1] + Math.hypot(o[2 * k] - o[2 * k - 2], o[2 * k + 1] - o[2 * k - 1]); e.len = e.cum[e.cum.length - 1]; ring.smooth++; }
+  }
 }
 
 function coarse(g, fx, fz) {
@@ -149,7 +162,7 @@ export const deckAt = (w, s) => { if (w.decks) for (const d of w.decks) if (s >=
 /** Height an agent travelling along edge e should have at arc length s: deck surface on bridges, ground elsewhere. */
 export function edgeY(e, s, x, z) { return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
 const DC = 24, deckHash = new Map();
-function buildDeckHash(W) {
+export function buildDeckHash(W) {
   for (const d of W.decks) { const p = d.w.pts, c = d.w.cum; for (let k = 0; k < c.length - 1; k++) { if (c[k + 1] < d.s0 || c[k] > d.s1) continue; const r = d.hw + 1; for (let i = Math.floor((Math.min(p[2 * k], p[2 * k + 2]) - r) / DC); i <= Math.floor((Math.max(p[2 * k], p[2 * k + 2]) + r) / DC); i++) for (let j = Math.floor((Math.min(p[2 * k + 1], p[2 * k + 3]) - r) / DC); j <= Math.floor((Math.max(p[2 * k + 1], p[2 * k + 3]) + r) / DC); j++) { const q = key(i, j); let l = deckHash.get(q); if (!l) deckHash.set(q, l = []); l.push(d, k); } } }
 }
 /** Ground height, or the bridge deck above it when the reference altitude says the agent is up there. */

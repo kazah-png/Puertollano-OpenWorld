@@ -101,7 +101,7 @@ const blocked = (x, z, r) => { const n = nearestEdge(x, z, e => e.c < 10, 0); re
 export const LANDMARKS = { fuente: [0, 0], minero: [403898 - 403713, 4282700 - 4283420] };
 
 export class Props {
-  constructor(W, scene, S) {
+  constructor(W, scene, S, O) {
     this.scene = scene; this.group = new THREE.Group(); scene.add(this.group); const mat = this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, metalness: .12 }); const dbl = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, side: THREE.DoubleSide });
     const G = { 0: benchGeo(), 1: binGeo(), 2: busGeo(), 3: signalGeo(), 5: chimneyGeo(), 6: kioskGeo(), 7: coolingGeo(), 8: castillete(), 9: wagonGeo(), 10: locoGeo(), 11: stopGeo(0), 12: stopGeo(1), 13: fountainGeo(), 14: waterTower(), 15: memorialGeo() }; const R = { 1: .25, 3: .1, 5: 1.6, 6: 1.4, 7: 9.5, 11: .05, 12: .05, 13: 1.9, 15: .8, 9: .9 }; this.signals = []; this.far = [];
     const by = {}; for (const p of W.props) if (p.k !== 4 && p.k !== 11 && p.k !== 12) (by[p.k] ||= []).push(p); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
@@ -118,7 +118,7 @@ export class Props {
     const lm = (g, x, z, dy = 0, yaw = 0) => { const o = new THREE.Mesh(g, dbl); o.position.set(x, groundHeight(x, z) + dy, z); o.rotation.y = yaw; o.castShadow = o.receiveShadow = true; this.group.add(o); return o; };
     let fy = -1e9; for (let i = 0; i < 24; i++) for (const r of [0, 3, 5.6]) fy = Math.max(fy, groundHeight(Math.cos(i * .262) * r, Math.sin(i * .262) * r)); lm(fuenteAgria(), 0, 0, fy - groundHeight(0, 0) + .015); for (let i = 0; i < 8; i++) { const a = (i + .5) * Math.PI / 4; addCircle(Math.cos(a) * 5.35, Math.sin(a) * 5.35, .2, groundHeight(0, 0) - 1, groundHeight(0, 0) + 4); } addCircle(0, 0, .75, groundHeight(0, 0) - 1, groundHeight(0, 0) + 3);
     const [mx, mz] = LANDMARKS.minero; lm(hilltopMiner(), mx, mz, -.4, .3); addCircle(mx, mz, 3.6, groundHeight(mx, mz) - 2, groundHeight(mx, mz) + 9);
-    this.structures = new Structures(W, this.group); this.street = new Street(W, this.group); this.places = new Landmarks(W, S, this.group); if (this.places.row) this.street.addRow(this.places.row); this.skyline(W, mat); this.steam();
+    this.structures = new Structures(W, this.group); this.street = new Street(W, this.group); this.places = new Landmarks(W, S, this.group, O); if (this.places.row) this.street.addRow(this.places.row); this.skyline(W, mat); this.steam();
   }
   /** Generalised, fictional refinery silhouettes: scenery only, not a layout of the real plant. */
   skyline(W, mat) {
