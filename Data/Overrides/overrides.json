@@ -84,6 +84,9 @@
   {"id": "ESTANCO-130065", "name": "Estanco · Enrique Ferrándiz 16", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Enrique Ferrándiz, 16", "near": [2431.8, -4368.3], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130065; position from the CartoCiudad geocoder"},
   {"id": "ESTANCO-130066", "name": "Estanco · José María Roales 1", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle José María Roales, 1", "near": [2559.5, -4389.5], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130066; position from the CartoCiudad geocoder"}
  ],
+ "ease": [
+  {"id":"PASEO-CHURCH-ROUNDABOUT","at":[-170,-745],"r":88,"slope":0.5,"soft":[[-131,-756,24]],"why":"Owner report: sharp drops and vertical steps in the ground around the roundabout by the church"}
+ ],
  "fountains": [
   {"id": "FUENTE-LEONES", "near": [7.9, 72], "r": 10, "set": {"bare": 1}, "why": "Four bronze lions, wide bowl and water bell are modelled in landmarks5.js"},
   {"id": "FUENTE-ALARGADA", "near": [-162, -616.6], "r": 10, "set": {"bare": 1, "pond": null}, "why": "The owner reported that the central jets were missing. The aerial photograph shows a raised trough of about 20 x 4.5 m down the middle of the pool"},

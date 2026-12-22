@@ -1,0 +1,330 @@
+{
+ "date": "2026-12-22T16:59:09.697Z",
+ "results": [
+  {
+   "name": "Overrides: every correction has its own id and a reason",
+   "ok": false,
+   "info": {
+    "n": 69,
+    "repeated": [
+     "CONCHA",
+     "STADIUM",
+     "CHURCH-GRACIA",
+     "STADIUM",
+     "FUENTE-ALARGADA",
+     "FLEMING"
+    ],
+    "noWhy": []
+   }
+  },
+  {
+   "name": "Overrides survive a rebuild: the generated world still holds the raw data and the game replaces it on load",
+   "ok": true,
+   "info": {
+    "replaced": [
+     "STADIUM",
+     "CHURCH-GRACIA",
+     "CHURCH-SANTA-BARBARA",
+     "CONCHA",
+     "CHURCH-SALESIANOS",
+     "POLICE-NATIONAL"
+    ],
+    "fountains": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "eased": [
+     {
+      "id": "PASEO-CHURCH-ROUNDABOUT",
+      "moved": 2763,
+      "worst": 4.47
+     }
+    ],
+    "raw": true
+   }
+  },
+  {
+   "name": "Every landmark is built from finite geometry in its own part and switches off with distance",
+   "ok": true,
+   "info": {
+    "missing": [],
+    "bad": 0,
+    "parts": 90,
+    "near": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "far": [
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "name": "Concha de la Música faces north over the pond and its steps lead to the stage",
+   "ok": false,
+   "info": {
+    "stuck": [
+     -28.6,
+     -46.5
+    ],
+    "want": [
+     -27.8,
+     -41.8
+    ],
+    "rise": 0,
+    "north": true,
+    "stage": 0.03
+   }
+  },
+  {
+   "name": "Fountains: four lions, eighteen central jets and water in every basin",
+   "ok": true,
+   "info": {
+    "lions": 4,
+    "jets": 18,
+    "basins": 23,
+    "all": 23,
+    "drops": 6966
+   }
+  },
+  {
+   "name": "Salesianos: the steps and the zigzag ramp both reach the church door",
+   "ok": false,
+   "info": {
+    "H": 1.35,
+    "ramp": {
+     "rise": 1.69,
+     "top": 1.67,
+     "jump": 0.03
+    },
+    "up": -0.1,
+    "steps": {
+     "stuck": [
+      709.1,
+      24.8
+     ],
+     "want": [
+      705.779315754233,
+      23.754980302452687
+     ],
+     "rise": 0
+    },
+    "up2": -0.45
+   }
+  },
+  {
+   "name": "Barataria: the outside ramp can be walked from the yard to the first floor",
+   "ok": true,
+   "info": {
+    "rise": 2.73,
+    "top": 2.73,
+    "jump": 0.01,
+    "H": 2.7
+   }
+  },
+  {
+   "name": "Ground by the church roundabout: no drops beside the paths any more",
+   "ok": true,
+   "info": {
+    "moved": 2763,
+    "worst": 4.47,
+    "n": 6264,
+    "bad": 14,
+    "ex": [
+     [
+      -213,
+      -723,
+      1.53
+     ],
+     [
+      -213,
+      -722,
+      1.56
+     ],
+     [
+      -213,
+      -702,
+      1.65
+     ],
+     [
+      -212,
+      -721,
+      1.65
+     ],
+     [
+      -212,
+      -720,
+      1.56
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Las Pocitas: gates open by day, shut at night, and always let people out",
+   "ok": true,
+   "info": {
+    "gates": 5,
+    "day": {
+     "rise": -0.15,
+     "top": 0,
+     "jump": 0
+    },
+    "shut": true,
+    "night": {
+     "stuck": [
+      -380.5,
+      -1335
+     ],
+     "want": [
+      -380.2314398719398,
+      -1338.7947499386191
+     ],
+     "rise": 0
+    },
+    "leave": {
+     "rise": 0.15,
+     "top": 0.14,
+     "jump": 0
+    }
+   }
+  },
+  {
+   "name": "Las Pocitas court: 26 x 17 m, flat, fenced, with goals one cannot walk through",
+   "ok": true,
+   "info": {
+    "size": [
+     26,
+     16.8
+    ],
+    "flat": 0,
+    "inn": {
+     "rise": 0.02,
+     "top": 0.02,
+     "jump": 0.08
+    },
+    "fence": {
+     "stuck": [
+      -315.8,
+      -1377.7
+     ],
+     "want": [
+      -313.4055458613177,
+      -1379.4434107042277
+     ],
+     "rise": 0
+    },
+    "goal": {
+     "stuck": [
+      -316.9,
+      -1361.3
+     ],
+     "want": [
+      -315.6859216719641,
+      -1359.3297365952487
+     ],
+     "rise": 0
+    }
+   }
+  },
+  {
+   "name": "Tobacconists stand at the official addresses and their signs hang at street level",
+   "ok": true,
+   "info": {
+    "n": 19,
+    "far": 12.6,
+    "over5": 1,
+    "high": 0,
+    "old": 0
+   }
+  },
+  {
+   "name": "A tobacconist asks for the age once, sells invented goods and gives a receipt",
+   "ok": true,
+   "info": {
+    "inn": "tobacco",
+    "gate": true,
+    "rows0": 0,
+    "goods": true,
+    "real": false,
+    "paid": 1.64,
+    "own": 5,
+    "again": false,
+    "snap": 1
+   }
+  },
+  {
+   "name": "Station: a hall in scale with the building, open through to the platform; no ticket is sold",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "size": [
+     58,
+     36,
+     9
+    ],
+    "w": "platform",
+    "dest": 6,
+    "disabled": true,
+    "honest": true,
+    "money": 0,
+    "people": 18,
+    "seats": 24
+   }
+  },
+  {
+   "name": "Ambulance base: invented depot, shift starts there",
+   "ok": true,
+   "info": {
+    "inn": "ambbase",
+    "job": "amb",
+    "near": 18,
+    "parked": 3
+   }
+  },
+  {
+   "name": "Patrols: three invented liveries, pairs on foot, never crowding the street",
+   "ok": true,
+   "info": {
+    "M": {
+     "cars": 0,
+     "pairs": 1,
+     "inc": 1,
+     "amb": 0
+    },
+    "seen": [
+     "local"
+    ],
+    "stats": {
+     "cars": 0,
+     "pairs": 2,
+     "incidents": 2,
+     "ambulances": 0
+    }
+   }
+  },
+  {
+   "name": "Roadside incident: officers, cones and a broken-down car; helping counts once",
+   "ok": true,
+   "info": {
+    "cars": 2,
+    "cones": 4,
+    "who": 3,
+    "siren": 0,
+    "helped": 1,
+    "first": 5,
+    "second": 0,
+    "left": 0
+   }
+  },
+  {
+   "name": "No runtime errors",
+   "ok": true,
+   "info": []
+  }
+ ]
+}

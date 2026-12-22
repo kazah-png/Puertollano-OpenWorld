@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node ../Tests/unit.mjs && node ../Tests/handling.mjs && node ../Tests/facade_diversity.mjs && node ../Tests/playthrough.mjs && node ../Tests/systems.mjs && node ../Tests/world.mjs && node ../Tests/services.mjs && node ../Tests/placement.mjs"
+    "test": "node ../Tests/unit.mjs && node ../Tests/handling.mjs && node ../Tests/facade_diversity.mjs && node ../Tests/playthrough.mjs && node ../Tests/systems.mjs && node ../Tests/world.mjs && node ../Tests/services.mjs && node ../Tests/phase5.mjs && node ../Tests/landmarks.mjs && node ../Tests/placement.mjs"
   },
   "dependencies": {
     "three": "0.188.0",
