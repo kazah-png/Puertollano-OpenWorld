@@ -31,3 +31,5 @@ Tests/last_run_landmarks.json
 # Personal notes for editors and assistants stay on each machine
 CLAUDE.md
 AGENTS.md
+# Local copy of the packaged game for testing
+Juego/
