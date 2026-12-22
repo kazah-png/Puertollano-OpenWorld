@@ -5,7 +5,10 @@
   "description": "Open-world game set in a geographically faithful Puertollano, Spain.",
   "homepage": "https://github.com/kazah-png/Puertollano-OpenWorld",
   "author": "kazah-png",
-  "repository": { "type": "git", "url": "https://github.com/kazah-png/Puertollano-OpenWorld.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld.git"
+  },
   "license": "MIT",
   "private": true,
   "main": "src/main.cjs",
@@ -14,19 +17,98 @@
     "start": "npm run prepare-game && electron .",
     "dist": "npm run prepare-game && electron-builder --publish never"
   },
-  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
   "build": {
     "appId": "io.github.kazah-png.puertollano-openworld",
     "productName": "PuertollanoOpenWorld",
     "electronVersion": "45.8.2",
-    "electronLanguages": ["es", "en-US"],
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ],
     "compression": "normal",
     "asar": true,
-    "files": ["src/**", "game/**", "package.json"],
-    "extraFiles": [{ "from": "../LICENSE", "to": "LICENSE.txt" }, { "from": "LEEME.txt", "to": "LEEME.txt" }],
-    "directories": { "output": "release", "buildResources": "build" },
-    "win": { "target": [{ "target": "zip", "arch": ["x64"] }], "icon": "build/icon.ico", "executableName": "PuertollanoOpenWorld", "artifactName": "Puertollano-OpenWorld-v${version}-Windows-x64.${ext}" },
-    "linux": { "target": ["tar.gz", "AppImage"], "icon": "build/icon.png", "category": "Game", "executableName": "puertollano-openworld", "artifactName": "Puertollano-OpenWorld-v${version}-Linux-x64.${ext}" },
-    "mac": { "target": [{ "target": "zip", "arch": ["arm64", "x64"] }], "icon": "build/icon.png", "category": "public.app-category.games", "identity": "-", "hardenedRuntime": false, "gatekeeperAssess": false, "artifactName": "Puertollano-OpenWorld-v${version}-macOS-${arch}.${ext}" }
+    "files": [
+      "src/**",
+      "game/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "PuertollanoOpenWorld",
+      "artifactName": "Puertollano-OpenWorld-v${version}-Windows-x64.${ext}",
+      "extraFiles": [
+        {
+          "from": "../LICENSE",
+          "to": "LICENSE.txt"
+        },
+        {
+          "from": "LEEME.txt",
+          "to": "LEEME.txt"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        "tar.gz",
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Game",
+      "executableName": "puertollano-openworld",
+      "artifactName": "Puertollano-OpenWorld-v${version}-Linux-x64.${ext}",
+      "extraFiles": [
+        {
+          "from": "../LICENSE",
+          "to": "LICENSE.txt"
+        },
+        {
+          "from": "LEEME.txt",
+          "to": "LEEME.txt"
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "Puertollano-OpenWorld-v${version}-macOS-${arch}.${ext}",
+      "extraResources": [
+        {
+          "from": "../LICENSE",
+          "to": "LICENSE.txt"
+        },
+        {
+          "from": "LEEME.txt",
+          "to": "LEEME.txt"
+        }
+      ]
+    }
   }
 }
