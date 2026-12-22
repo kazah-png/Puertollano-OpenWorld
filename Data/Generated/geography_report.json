@@ -1,0 +1,140 @@
+{
+ "Landmark positions": {
+  "ok": true,
+  "detail": "38 landmarks, median 0.1 m, worst Hospital Santa Bárbara 25.3 m"
+ },
+ "Landmark distances": {
+  "ok": true,
+  "detail": "703 pairs against geodesic distance: median error 0.7 m (0.03 %), worst Hospital Santa Bárbara – Parque del Terry 26.1 m of 3348 m"
+ },
+ "reference_distances": {
+  "Plaza del Pilancón de los Burros – Auditorio Municipal Pedro Almodóvar": {
+   "real_m": 919,
+   "world_m": 919
+  },
+  "Plaza del Pilancón de los Burros – Policía Local de Puertollano": {
+   "real_m": 453,
+   "world_m": 453
+  },
+  "Auditorio Municipal Pedro Almodóvar – Policía Local de Puertollano": {
+   "real_m": 635,
+   "world_m": 635
+  },
+  "Policía Local de Puertollano – Policía Nacional": {
+   "real_m": 2126,
+   "world_m": 2126
+  },
+  "Auditorio Municipal Pedro Almodóvar – Policía Nacional": {
+   "real_m": 1612,
+   "world_m": 1614
+  },
+  "Fuente Agria – Auditorio Municipal Pedro Almodóvar": {
+   "real_m": 494,
+   "world_m": 494
+  },
+  "Fuente Agria – Estación de Puertollano": {
+   "real_m": 569,
+   "world_m": 572
+  },
+  "Ayuntamiento de Puertollano – Ayuntamiento de Argamasilla de Calatrava": {
+   "real_m": 5329,
+   "world_m": 5327
+  },
+  "Estación de Puertollano – Policía Nacional": {
+   "real_m": 1631,
+   "world_m": 1629
+  }
+ },
+ "Reference distances": {
+  "ok": true,
+  "detail": {
+   "Plaza del Pilancón de los Burros – Auditorio Municipal Pedro Almodóvar": {
+    "real_m": 919,
+    "world_m": 919
+   },
+   "Plaza del Pilancón de los Burros – Policía Local de Puertollano": {
+    "real_m": 453,
+    "world_m": 453
+   },
+   "Auditorio Municipal Pedro Almodóvar – Policía Local de Puertollano": {
+    "real_m": 635,
+    "world_m": 635
+   },
+   "Policía Local de Puertollano – Policía Nacional": {
+    "real_m": 2126,
+    "world_m": 2126
+   },
+   "Auditorio Municipal Pedro Almodóvar – Policía Nacional": {
+    "real_m": 1612,
+    "world_m": 1614
+   },
+   "Fuente Agria – Auditorio Municipal Pedro Almodóvar": {
+    "real_m": 494,
+    "world_m": 494
+   },
+   "Fuente Agria – Estación de Puertollano": {
+    "real_m": 569,
+    "world_m": 572
+   },
+   "Ayuntamiento de Puertollano – Ayuntamiento de Argamasilla de Calatrava": {
+    "real_m": 5329,
+    "world_m": 5327
+   },
+   "Estación de Puertollano – Policía Nacional": {
+    "real_m": 1631,
+    "world_m": 1629
+   }
+  }
+ },
+ "Independent address check": {
+  "ok": true,
+  "detail": "35 premises: OpenStreetMap position against the IGN geocoder, median 13 m, p90 82 m"
+ },
+ "Premises: outside its building": {
+  "ok": true,
+  "detail": "0 of 447 []"
+ },
+ "Premises: overlapping entrances": {
+  "ok": true,
+  "detail": "0 of 447 []"
+ },
+ "Premises: duplicates": {
+  "ok": true,
+  "detail": "0 of 447 []"
+ },
+ "Premises: entrance buried in another building": {
+  "ok": true,
+  "detail": "0 of 447 []"
+ },
+ "Premises: every shop has a source": {
+  "ok": true,
+  "detail": "447 shops, all from the registry; 296 verified by two sources or by address"
+ },
+ "premises_flags": {
+  "front on a different street from the published address": 68,
+  "premises in a building the cadastre lists without commercial use": 31,
+  "outside its building": 0,
+  "overlapping entrances": 0,
+  "duplicates": 0,
+  "entrance buried in another building": 0
+ },
+ "registry": {
+  "verified": 296,
+  "verified (not placed)": 9,
+  "single (not placed)": 18,
+  "single": 151,
+  "unverified (not placed)": 182
+ },
+ "Clearance at bridges and underpasses": {
+  "ok": true,
+  "detail": "111 crossings ({'rail_over': 52, 'over_rail': 28, 'over_road': 31}), smallest margin -0.58 m"
+ },
+ "Ramp gradients": {
+  "ok": true,
+  "detail": "528 regraded streets, median 4.5 %, steepest 18.5 %"
+ },
+ "Terrain patches": {
+  "ok": true,
+  "detail": "4667 blocks of 25 m refined to 1.25 m; largest change 8.5 m, 99th percentile 1.9 m"
+ }
+}

@@ -12,13 +12,13 @@ W = json.loads(gzip.open(gen / 'world.json.gz').read()); raw = gzip.open(gen / '
 def grid(nc, nr):
     global p; n = nc * nr; b = np.frombuffer(raw, np.uint8, 2 * n, p); p += 2 * n
     return (b[:n].astype(np.uint16) | b[n:].astype(np.uint16) << 8).view(np.int16).reshape(nr, nc).astype(np.int64).cumsum(1) / 20
-h10, h25 = grid(800, 1050), grid(480, 480)
+h5, h25 = grid(1600, 2100), grid(480, 480)
 def bil(h, c, r):
     c = np.clip(c, 0, h.shape[1] - 1.001); r = np.clip(r, 0, h.shape[0] - 1.001); i, j = r.astype(int), c.astype(int); u, v = c - j, r - i
     return h[i, j]*(1-u)*(1-v) + h[i, j+1]*u*(1-v) + h[i+1, j]*(1-u)*v + h[i+1, j+1]*u*v
 def height(e, n):
     e, n = np.atleast_1d(np.asarray(e, float)), np.atleast_1d(np.asarray(n, float)); a = bil(h25, (e - 398000) / 25 - .5, (4290000 - n) / 25 - .5); m = (e > 401005) & (e < 408995) & (n > 4279005) & (n < 4289495)
-    return np.where(m, bil(h10, (e - 401000) / 10 - .5, (4289500 - n) / 10 - .5), a)
+    return np.where(m, bil(h5, (e - 401000) / 5 - .5, (4289500 - n) / 5 - .5), a)
 S, X0, Y0, BASE = 1009, 400000.0, 4289090.0, 600.0
 ee, nn = np.meshgrid(X0 + np.arange(S) * 10.0, Y0 - np.arange(S) * 10.0); H = height(ee, nn)
 # Landscape encoding: world_z_cm = (value - 32768) / 128 * scale_z

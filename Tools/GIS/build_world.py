@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert cached geographic sources into the game-ready world package.
 
-Inputs  (Data/Geographic): osm_extract.json.gz, cadastre_buildings.json.gz, ortho/, dem10.npz, dem25.npz
+Inputs  (Data/Geographic): osm_extract.json.gz, cadastre_buildings.json.gz, ortho/, dem5.npz, dem25.npz, ../Commercial/overture_places.json
 Outputs (Data/Generated) : world.json.gz, dem.bin.gz, world_stats.json
 
 World frame: right-handed, metres. +X east, +Y up, -Z north.
@@ -13,13 +13,14 @@ from pathlib import Path
 import numpy as np
 from pyproj import Transformer
 from scipy.ndimage import gaussian_filter
-from shapely.geometry import LineString, Point, Polygon, MultiPolygon, box
+from shapely.geometry import LineString, Point, Polygon, MultiPolygon, box, MultiPoint
 from shapely.ops import unary_union, polygonize
 from shapely.strtree import STRtree
 from shapely import contains_xy, prepare
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import architecture as arch
+import grade, places
 
 E0, N0 = 403713.0, 4282700.0            # world origin, EPSG:25830
 INNER = (401000, 4279000, 409000, 4289500)   # 10 m terrain
@@ -102,13 +103,13 @@ def main():
         return name_ix[s]
 
     # ---- terrain -------------------------------------------------------
-    d10, d25 = np.load(src / 'dem10.npz'), np.load(src / 'dem25.npz')
-    h10, h25 = gaussian_filter(d10['h'], 0.8), d25['h']
+    d5, d25 = np.load(src / 'dem5.npz'), np.load(src / 'dem25.npz')
+    h5, h25 = gaussian_filter(d5['h'].astype(np.float64), 0.7), d25['h']
     def height(x, z):
-        c = (x + E0 - INNER[0]) / 10 - .5; r = (INNER[3] - (N0 - z)) / 10 - .5
-        c = min(max(c, 0), h10.shape[1] - 1.001); r = min(max(r, 0), h10.shape[0] - 1.001)
+        c = (x + E0 - INNER[0]) / 5 - .5; r = (INNER[3] - (N0 - z)) / 5 - .5
+        c = min(max(c, 0), h5.shape[1] - 1.001); r = min(max(r, 0), h5.shape[0] - 1.001)
         i, j = int(r), int(c); fr, fc = r - i, c - j
-        return float(h10[i, j]*(1-fr)*(1-fc) + h10[i, j+1]*(1-fr)*fc + h10[i+1, j]*fr*(1-fc) + h10[i+1, j+1]*fr*fc)
+        return float(h5[i, j]*(1-fr)*(1-fc) + h5[i, j+1]*(1-fr)*fc + h5[i+1, j]*fr*(1-fc) + h5[i+1, j+1]*fr*fc)
 
     # ---- collect features ----------------------------------------------
     raw_b, areas, walls, treerows, rails, streams = [], [], [], [], [], []
@@ -126,7 +127,7 @@ def main():
         if t.get('barrier') in ('wall', 'city_wall', 'retaining_wall', 'hedge', 'fence'):
             walls.append((xy, {'hedge': 1, 'fence': 2}.get(t['barrier'], 0)))
         if t.get('natural') == 'tree_row': treerows.append(xy); continue
-        if t.get('railway') == 'rail' and t.get('tunnel') != 'yes': rails.append(xy); continue
+        if t.get('railway') == 'rail': rails.append((xy, t)); continue
         if t.get('waterway') in ('river', 'stream', 'canal', 'drain'): streams.append((xy, 5 if t['waterway'] == 'river' else 2)); continue
         k = cover_class(t)
         if closed and k is not None:
@@ -196,7 +197,7 @@ def main():
                     elif not foot and not len(near) and code >= 4: ssw = 0
                     if t.get('surface') in ('unpaved', 'gravel', 'dirt', 'ground', 'compacted', 'earth') and not foot: code = 9
                     edges.append(dict(a=a, b=b, c=code, w=round(ww, 2), sw=round(ssw, 2), o=int(one), n=nid(t.get('name') or t.get('ref')),
-                                      v=int(sp), ln=lanes, pk=pk, f=flags | urban, p=seg, L=L, id=oid))
+                                      v=int(sp), ln=lanes, pk=pk, f=flags | urban, p=seg, L=L, id=oid, t=t, i=len(edges)))
                 s = i
     stats['road_edges'] = sum(e['c'] < 10 for e in edges); stats['foot_edges'] = sum(e['c'] >= 10 for e in edges); stats['nodes'] = len(nodes)
     stats['edges_with_kerb_parking'] = sum(e['pk'] for e in edges)
@@ -207,14 +208,7 @@ def main():
 
     # ---- architecture, commerce and homes ------------------------------
     groups, parts, ptree, facade, brng = arch.build(root, [(p, t, i) for p, t, i in raw_b], edges, zones, E0, N0, stats)
-    bpts = []
-    for kind, item in [('n', e) for e in osm['nodes']] + [('w', e) for e in osm['ways']]:
-        t = item[1]; v = t.get('shop') or t.get('amenity') or t.get('leisure') or t.get('office') or t.get('craft')
-        if v not in arch.KINDS or arch.KINDS[v] is None: continue
-        if kind == 'n': x, y = TO_UTM.transform(item[3] / 1e7, item[2] / 1e7)
-        else: q = decode(item[2])[0].mean(0); x, y = q[0] + E0, N0 - q[1]
-        x, z = x - E0, N0 - y; pt = Point(x, z); near = sorted(ptree.query(pt.buffer(28)), key=lambda j: parts[j]['p'].distance(pt)); bpts.append((x, z, v, f'osm:{kind}{item[0]}', list(dict.fromkeys(parts[j]['g'] for j in near))[:5]))
-    shops = arch.businesses(groups, facade, bpts, brng, stats); homes = arch.properties(groups, facade, brng); stats['homes_for_sale'] = len(homes)
+    registry = places.merge(); shops = arch.businesses(groups, parts, ptree, facade, registry, stats); homes = arch.properties(groups, facade, brng); stats['homes_for_sale'] = len(homes)
     fam_count = collections.Counter(arch.FAMILY_NAMES[g['fam']] for g in groups); stats['families'] = dict(fam_count.most_common())
     LM_DOORS = {}
     for (px, pz), k in arch.LANDMARKS + [((0, 0), arch.LM_STATION)]:
@@ -222,6 +216,84 @@ def main():
         if gi is None: continue
         hint = {arch.LM_AUDITORIUM: (-66, -458), arch.LM_TOWNHALL: (-330, 112), arch.LM_MUSEUM: (-300, 101), arch.LM_CULTURE: (-50, -532), arch.LM_BATHS: (12, 40), arch.LM_STATION: (-398, -398)}[k]; f = facade(gi, hint, 2.5)
         if f: LM_DOORS[k] = f
+    TO = Transformer.from_crs(4326, 25830, always_xy=True); r1 = lambda v: round(float(v), 1)
+    # Real names on real public buildings: exteriors only, except the few that lead to an invented interior.
+    PUBK = {'police': 'police', 'hospital': 'health', 'clinic': 'health', 'school': 'school', 'kindergarten': 'school', 'childcare': 'school', 'library': 'culture', 'post_office': 'post', 'bus_station': 'transport', 'fire_station': 'fire', 'place_of_worship': 'church', 'cinema': 'culture', 'social_facility': 'social', 'conference_centre': 'culture', 'townhall': 'townhall', 'sports_centre': 'sport', 'sports_hall': 'sport', 'stadium': 'sport'}
+    SHORT = [('Colegio de Educación Infantil y Primaria', 'CEIP'), ('Instituto de Educación Secundaria', 'IES'), ('Centro de Formación y Rehabilitación ', ''), ('Estación Municipal de Autobuses de Puertollano', 'Estación de Autobuses')]; pubs, done = [], set(fg for fg in LM_DOORS)
+    pt2 = STRtree([q['p'] for q in parts]); etree_ = STRtree([e['L'] for e in edges]); lmg = {i for i, g in enumerate(groups) if g['fam'] >= 20}
+    for kind_, items in (('node', osm['nodes']), ('way', osm['ways'])):
+        for e in items:
+            t = e[1]; k = PUBK.get(t.get('amenity') or t.get('leisure'))
+            if not k or not t.get('name'): continue
+            if kind_ == 'node': P = [TO.transform(e[3] / 1e7, e[2] / 1e7)]
+            else: q = np.asarray(e[2], float).reshape(-1, 2).cumsum(0) / 1e7; P = [TO.transform(b, a) for a, b in q]
+            shp = (Polygon([(x - E0, N0 - y) for x, y in P]).buffer(0) if len(P) > 3 else Point(P[0][0] - E0, N0 - P[0][1])); c = shp.centroid
+            if abs(c.x) > 6000 or abs(c.y) > 8000: continue
+            near = collections.Counter()
+            for j in pt2.query(shp.buffer(12)): near[parts[j]['g']] += parts[j]['p'].intersection(shp.buffer(1)).area if len(P) > 3 else max(0, 12 - parts[j]['p'].distance(shp))
+            gi = next((g for g, a in near.most_common(1) if a > 0), None)
+            if gi is None or (gi, k) in done or gi in lmg: continue
+            r = etree_.nearest(c); h = edges[r]['L'].interpolate(edges[r]['L'].project(c)); f = facade(gi, (h.x, h.y), 2.5)
+            if not f:                                                  # set back behind a yard: the longest wall that faces the street and is not covered by another part
+                best = None
+                for pi in groups[gi]['parts']:
+                    q = parts[pi]['p']; cs = list(q.exterior.coords)
+                    for a, b in zip(cs, cs[1:]):
+                        L = math.dist(a, b)
+                        if L < 3: continue
+                        mx, mz, nx, nz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (b[1] - a[1]) / L, -(b[0] - a[0]) / L
+                        if q.contains(Point(mx + nx * .2, mz + nz * .2)): nx, nz = -nx, -nz
+                        o = Point(mx + nx * 1.3, mz + nz * 1.3)
+                        if any(parts[z]['p'].contains(o) for z in pt2.query(o)): continue
+                        d = math.hypot(h.x - mx, h.y - mz); v = d - min(L, 12) * 1.2 - 6 * ((h.x - mx) * nx + (h.y - mz) * nz) / max(d, 1)
+                        if best is None or v < best[0]: best = (v, mx, mz, math.atan2(nx, nz), L)
+                f = best and best[1:]
+            if not f or any(math.hypot(f[0] - b['x'], f[1] - b['z']) < 3.4 for b in shops): continue
+            n = t['name']
+            for a, b in SHORT: n = n.replace(a, b)
+            if groups[gi]['fam'] in (arch.INDUSTRIAL, arch.RETAIL) and k not in ('sport', 'transport'):
+                groups[gi]['fam'] = arch.PUBLIC
+                for pi in groups[gi]['parts']: parts[pi]['fam'] = arch.PUBLIC
+            done.add((gi, k)); pubs.append([k, r1(f[0]), r1(f[1]), round(f[2], 2), n.strip(), f'osm:{kind_}{e[0]}', r1(f[3])])
+    stats['public_buildings_named'] = len(pubs)
+    # Station platforms, open canopies and petrol-station forecourts.
+    plats, roofs, ways_ = [], [], []
+    for e in osm['ways']:
+        t = e[1]
+        if t.get('railway') == 'platform' or t.get('building') == 'roof' or t.get('amenity') == 'fuel':
+            q = np.asarray(e[2], float).reshape(-1, 2).cumsum(0) / 1e7; P = [(x - E0, N0 - y) for x, y in (TO.transform(b, a) for a, b in q)]; ways_.append((t, P))
+    for t, P in ways_:
+        if t.get('railway') == 'platform': plats.append(P)
+        elif t.get('building') == 'roof' and len(P) > 3: roofs.append((0, Polygon(P).buffer(0)))
+    for t, P in ways_:
+        if t.get('amenity') != 'fuel' or len(P) < 4: continue
+        a = Polygon(P).buffer(0); own = [r for k, r in roofs if r.intersects(a) and r.area > 30]
+        if own: roofs = [(1 if r is own[0] else k, r) for k, r in roofs]; continue
+        box_ = np.array(a.minimum_rotated_rectangle.exterior.coords)[:4]; u = box_[1] - box_[0]; v = box_[2] - box_[1]; lu, lv = np.hypot(*u), np.hypot(*v)
+        if lu < lv: u, v, lu, lv = v, u, lv, lu
+        u, v = u / max(lu, 1e-6), v / max(lv, 1e-6); W_, D_ = min(16, lu * .7), min(9, lv * .7); best = None
+        for r in range(0, 40, 3):
+            for ang in range(0, 360, 30):
+                c = np.array([a.centroid.x + r * math.cos(math.radians(ang)), a.centroid.y + r * math.sin(math.radians(ang))]); R = Polygon([c + u * W_ / 2 * i + v * D_ / 2 * j for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+                if R.within(a.buffer(3)) and not any(parts[j]['p'].intersects(R.buffer(1)) for j in pt2.query(R.buffer(1))) and not any(edges[j]['c'] < 8 and edges[j]['L'].distance(R) < edges[j]['w'] / 2 + .5 for j in etree_.query(R.buffer(7))): best = R; break
+            if best is not None: break
+        if best is not None: roofs.append((1, best))
+    # The cadastre draws shelters over platforms and pumps as closed buildings. Turn those parts into open structures.
+    def drop(j): parts[j]['p'] = Point(9e5 + j * 9, 9.4e5).buffer(2, 1)
+    PL = [Polygon(P).buffer(0) if len(P) > 3 and math.dist(P[0], P[-1]) < .5 else LineString(P).buffer(2.4) for P in plats]; opened = 0
+    for q in PL:
+        for j in pt2.query(q):
+            if parts[j]['p'].area > 8 and parts[j]['p'].intersection(q).area > .45 * parts[j]['p'].area: drop(j); opened += 1
+    hosts = {b['g'] for b in shops}; keep_ = []; doorpts = MultiPoint([(b['x'], b['z']) for b in shops] + [(q[1], q[2]) for q in pubs])
+    for k, r in roofs:
+        ov = [j for j in pt2.query(r) if parts[j]['p'].area > 4 and parts[j]['p'].intersection(r).area > .35 * min(r.area, parts[j]['p'].area)]
+        if any(parts[j]['g'] in hosts and len(groups[parts[j]['g']]['parts']) == 1 for j in ov): continue
+        for j in ov:
+            if parts[j]['p'].intersection(r).area > .5 * parts[j]['p'].area and parts[j]['p'].distance(doorpts) > 1.6: drop(j); opened += 1
+        if any(parts[j]['p'].area < 8e3 and parts[j]['p'].centroid.x < 8e5 and parts[j]['p'].intersection(r).area > .5 * parts[j]['p'].area for j in ov): continue
+        keep_.append((k, r))
+    roofs = keep_; stats['closed_shelters_opened'] = opened
+    stats['station_platforms'], stats['canopies'], stats['forecourts'] = len(plats), len(roofs), sum(k == 1 for k, r in roofs)
     buildings = parts
     btree = STRtree([b['p'] for b in buildings])
     # Mapped street centrelines often run closer to one facade than the other. Recentre narrow streets between the cadastral walls,
@@ -262,6 +334,11 @@ def main():
     road_poly = [e['L'].buffer(e['w'] / 2 + .3, cap_style=1) for e in edges if e['c'] < 10]
     rtree = STRtree(road_poly)
 
+    # ---- bridges, underpasses and rail profile --------------------------
+    crossings, rail_prof = grade.build(edges, nodes, [(LineString(xy), t) for xy, t in rails if len(xy) > 1], height, stats)
+
+    fine_blocks, decks, rwalls = grade.carve(edges, rail_prof, [(LineString(xy), t) for xy, t in rails if len(xy) > 1], crossings, np.round(h5 * 20) / 20, INNER[0] - E0, N0 - INNER[3], stats)
+
     # ---- land cover raster (10 m inner, 25 m outer) ---------------------
     def raster(x0, y0, x1, y1, cs):
         nc, nr = int((x1 - x0) / cs), int((y1 - y0) / cs); g = np.full((nr, nc), 255, np.uint8)
@@ -282,7 +359,7 @@ def main():
     c10[(c10 == 255) & (dens > 7)] = URBAN
     c10[(c10 == URBAN) & (dens < 3)] = DRY                       # zoned but still unbuilt plots
     # Steep, unmapped ground around Santa Ana reads as scrub; the rest as dry pasture.
-    gy, gx = np.gradient(h10, 10); sl = np.hypot(gx, gy)
+    gy, gx = np.gradient(h5.reshape(1050, 2, 800, 2).mean((1, 3)), 10); sl = np.hypot(gx, gy)
     c10[(c10 == 255) & (sl > .16)] = SCRUB; c10[c10 == 255] = DRY
     gy, gx = np.gradient(h25, 25); c25[(c25 == 255) & (np.hypot(gx, gy) > .16)] = SCRUB; c25[c25 == 255] = DRY
 
@@ -393,17 +470,22 @@ def main():
         edges=[[e['a'], e['b'], e['c'], e['w'], e['sw'], e['o'], e['n'], e['v'], e['ln'], e['f'], e['pk'], d(e['p'])] for e in edges],
         groups=[[g['fam'], g['year'], g['dwell'], g['units'], g['com'], nid(g['name']), g['floors'], g['fid']] for g in groups],
         buildings=[[int(round(q['h'] * 10)), q['f'], q['fam'], q['g'], q['roof'], q['tile'], d(ring_out(q['p'].exterior))] + [d(ring_out(h)) for h in q['p'].interiors if Polygon(h).area > 3] for q in parts],
-        shops=[[b['k'], r1(b['x']), r1(b['z']), round(b['yaw'], 2), b['n'], b['src'], b['g'], b['o'][0], b['o'][1], r1(b['L']), b['sub']] for b in shops],
+        shops=[[b['k'], r1(b['x']), r1(b['z']), round(b['yaw'], 2), b['n'], b['src'], b['g'], b['o'][0], b['o'][1], r1(b['L']), b['sub'], int(b['st'] == 'verified')] for b in shops],
         homes=[[h['t'], r1(h['x']), r1(h['z']), round(h['yaw'], 2), h['g'], h['m2'], h['price'], names[h['street']], h['year'], h['fam'], h['garage'], h['fl']] for h in homes],
-        lmdoors=[[k, r1(f[0]), r1(f[1]), round(f[2], 2)] for k, f in LM_DOORS.items()],
+        plats=[d(P) for P in plats], roofs=[[k, d(list(r.exterior.coords)[:-1])] for k, r in roofs], pubs=pubs, lmdoors=[[k, r1(f[0]), r1(f[1]), round(f[2], 2)] for k, f in LM_DOORS.items()],
         areas=[[k, d(list(p.simplify(.2).exterior.coords)[:-1])] for k, p, t in sorted(areas, key=lambda a: -a[1].area) if k in (GRASS, PLAZA, PITCH, PARKING, SAND, WATER) and p.area < 4e5],
-        walls=[[k, d(LineString(xy).simplify(.1).coords)] for xy, k in walls], rails=[d(xy) for xy in rails], streams=[[w, d(xy)] for xy, w in streams],
+        walls=[[k, d(LineString(xy).simplify(.1).coords)] for xy, k in walls], rails=[[[int(round(v * 100)) for v in q[0]]] + [[int(round(v * 100)) for v in b - a] for a, b in zip(q[:-1], q[1:])] for q in rail_prof],
+        railt=[(1 if t.get('electrified') in ('contact_line', 'yes') else 0) | (8 if t.get('highspeed') == 'yes' else 0) for xy, t in rails if len(xy) > 1],
+        grade=[[e['i'], [int(round(v * 100)) for v in e['z']]] for e in edges if 'z' in e],
+        cross=[[x['kind'], x['e'], r1(x['s']), r1(x['p'][0]), r1(x['p'][1]), round(x.get('ry', x.get('y', 0)), 2), round(x.get('y', 0), 2), round(x.get('ly', 0), 2), r1(x['half']), x.get('r', -1), x.get('low', -1)] for x in crossings], decks=[[int(k == 'rail'), i, r1(a), r1(b)] for k, i, a, b in decks], rwalls=[[int(f) * 100] + [int(round(v * 100)) for q in w for v in q] for f, w in rwalls], streams=[[w, d(xy)] for xy, w in streams],
         trees=[v for t in trees for v in (int(t[0]*10), int(t[1]*10), t[2])], lamps=[v for t in lamps for v in (int(t[0]*10), int(t[1]*10), int(t[2]*100))],
         props=[[r1(x), r1(z), round(y, 2), k, r1(w)] for x, z, y, k, w in props], pois=[[n, r1(x), r1(z), k] for n, x, z, k in pois])
+    for q in registry: q['street'] = names[q['street']] if isinstance(q.get('street'), int) else ''
+    (out / 'business_registry.json').write_text(json.dumps([{k: q.get(k) for k in ('name', 'kind', 'cat', 'status', 'placed', 'why', 'addr', 'street', 'x', 'z', 'dx', 'res', 'src', 'date', 'named', 'shop', 'g')} for q in registry], ensure_ascii=False, indent=0))
     raw = json.dumps(world, ensure_ascii=False, separators=(',', ':')).encode(); (out / 'world.json.gz').write_bytes(gzip.compress(raw, 9, mtime=0))
     def pack(h):
         a = np.round(h * 20).astype(np.int32); q = np.diff(a, axis=1, prepend=0).astype(np.int16).view(np.uint16).reshape(-1); return (q & 255).astype(np.uint8).tobytes() + (q >> 8).astype(np.uint8).tobytes()
-    blob = pack(h10) + pack(h25) + c10.tobytes() + c25.tobytes(); (out / 'dem.bin.gz').write_bytes(gzip.compress(blob, 9, mtime=0))
+    blob = pack(h5) + pack(h25) + c10.tobytes() + c25.tobytes() + np.array([len(fine_blocks)], np.int32).tobytes() + np.array(list(fine_blocks), np.int16).tobytes() + b''.join(np.diff(w, axis=1, prepend=0).astype(np.int16).tobytes() for w in fine_blocks.values()); (out / 'dem.bin.gz').write_bytes(gzip.compress(blob, 9, mtime=0))
     stats['building_parts'] = len(parts); stats['buildings_total'] = len(groups); stats['areas'] = len(world['areas']); stats['pois'] = len(pois); stats['walls'] = len(walls)
     stats['terrain_min_m'], stats['terrain_max_m'] = round(float(h25.min()), 1), round(float(h25.max()), 1)
     (out / 'world_stats.json').write_text(json.dumps(dict(sorted(stats.items())), indent=1, ensure_ascii=False))

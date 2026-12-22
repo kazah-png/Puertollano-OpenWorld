@@ -8,9 +8,9 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 # Architectural families. The runtime mirrors these codes in Prototype/src/arch.js.
-WORKER, HISTORIC, MID_HOUSE, MID_BLOCK, BRICK_BLOCK, HOUSE80, BLOCK90, MODERN, ROW_PAU, COLONY, INDUSTRIAL, RETAIL, PUBLIC, AGRI, CHURCH = range(15)
+WORKER, HISTORIC, MID_HOUSE, MID_BLOCK, BRICK_BLOCK, HOUSE80, BLOCK90, MODERN, ROW_PAU, COLONY, INDUSTRIAL, RETAIL, PUBLIC, AGRI, CHURCH, STORE = range(16)
 LM_AUDITORIUM, LM_TOWNHALL, LM_MUSEUM, LM_MUSEUM_ANNEX, LM_CULTURE, LM_STATION, LM_BATHS = range(20, 27)
-FAMILY_NAMES = {WORKER: 'traditional low-rise house', HISTORIC: 'historic residential', MID_HOUSE: 'mid-century house', MID_BLOCK: 'mid-century block', BRICK_BLOCK: 'brick apartment block', HOUSE80: 'brick house 1970-1989', BLOCK90: 'late-century block', MODERN: 'contemporary block', ROW_PAU: 'PAU terraced house', COLONY: 'mining colony', INDUSTRIAL: 'industrial', RETAIL: 'commercial', PUBLIC: 'public building', AGRI: 'agricultural', CHURCH: 'church',
+FAMILY_NAMES = {STORE: 'large store', WORKER: 'traditional low-rise house', HISTORIC: 'historic residential', MID_HOUSE: 'mid-century house', MID_BLOCK: 'mid-century block', BRICK_BLOCK: 'brick apartment block', HOUSE80: 'brick house 1970-1989', BLOCK90: 'late-century block', MODERN: 'contemporary block', ROW_PAU: 'PAU terraced house', COLONY: 'mining colony', INDUSTRIAL: 'industrial', RETAIL: 'commercial', PUBLIC: 'public building', AGRI: 'agricultural', CHURCH: 'church',
                 LM_AUDITORIUM: 'landmark: auditorium', LM_TOWNHALL: 'landmark: town hall', LM_MUSEUM: 'landmark: museum', LM_MUSEUM_ANNEX: 'landmark: museum annex', LM_CULTURE: 'landmark: culture centre', LM_STATION: 'landmark: railway station', LM_BATHS: 'landmark: bath house'}
 # Landmark footprints by a point inside them, metres from the world origin.
 LANDMARKS = [((-62, -483), LM_AUDITORIUM), ((-349, 114), LM_TOWNHALL), ((-310, 85), LM_MUSEUM), ((-76, -525), LM_CULTURE), ((33, 37), LM_BATHS)]
@@ -156,37 +156,43 @@ KINDS = {  # OSM tag value -> game category
     'restaurant': 'restaurant', 'fast_food': 'restaurant', 'bar': 'bar', 'pub': 'bar', 'cafe': 'bar', 'ice_cream': 'bakery', 'nightclub': 'bar', 'pharmacy': 'pharmacy', 'bank': 'bank', 'supermarket': 'super', 'convenience': 'super', 'greengrocer': 'super', 'frozen_food': 'super', 'bakery': 'bakery', 'pastry': 'bakery', 'clothes': 'clothes', 'fabric': 'clothes', 'sports': 'clothes', 'shoes': 'clothes', 'variety_store': 'bazaar', 'toys': 'bazaar', 'electronics': 'electronics', 'telecommunication': 'electronics', 'mobile_phone': 'electronics', 'video_games': 'electronics', 'hearing_aids': 'electronics', 'optician': 'optician', 'books': 'books', 'hairdresser': 'hair', 'furniture': 'furniture', 'hardware': 'hardware', 'trade': 'hardware', 'repair': 'garage', 'car_repair': 'garage', 'tyres': 'garage', 'car_parts': 'garage', 'car': 'dealer', 'jewelry': 'clothes', 'pet': 'bazaar', 'lottery': 'books', 'tobacco': 'books', 'kiosk': None, 'travel_agency': 'agency', 'insurance': 'agency', 'fitness_centre': 'gym', 'laundry': 'bazaar', 'wholesale': 'super'}
 A = ['Santa Ana', 'del Terri', 'Ojailén', 'Valle de Alcudia', 'La Jaula', 'El Pilancón', 'Calatrava', 'Las Pocitas', 'Pozo Hondo', 'La Rincona', 'El Candil', 'La Lampistería', 'El Relevo', 'Agua Dulce', 'La Escombrera', 'San Gregorio Chico', 'Los Raíles', 'El Barreno', 'La Vagoneta', 'Tercer Turno', 'La Noria', 'El Carburo', 'Sierra Alta', 'La Galería', 'El Entibador', 'Doña Manuela', 'Hermanos Quero', 'La Comarca', 'El Botijo', 'La Bellota']
 FMT = {'bar': ['Bar {}', 'Cafetería {}', 'Taberna {}', 'Cervecería {}'], 'restaurant': ['Mesón {}', 'Restaurante {}', 'Casa {}', 'Asador {}'], 'super': ['Supermercado {}', 'Alimentación {}', 'Ultramarinos {}', 'Frutería {}'], 'bakery': ['Panadería {}', 'Horno {}', 'Confitería {}'], 'clothes': ['Modas {}', 'Boutique {}', 'Vaqueros {}', 'Calzados {}'], 'bazaar': ['Bazar {}', 'Todo Hogar {}', 'Bazar Gran {}'], 'electronics': ['Electro {}', 'Telefonía {}', 'Informática {}'], 'pharmacy': ['Farmacia {}'], 'bank': ['Caja {}'], 'optician': ['Óptica {}'], 'books': ['Librería {}', 'Papelería {}'], 'hair': ['Peluquería {}', 'Barbería {}'], 'furniture': ['Muebles {}'], 'hardware': ['Ferretería {}', 'Suministros {}'], 'garage': ['Taller {}', 'Neumáticos {}'], 'dealer': ['Automoción {}'], 'agency': ['Gestoría {}', 'Seguros {}'], 'gym': ['Gimnasio {}']}
-OPEN = {'bar': (7, 24), 'restaurant': (12.5, 24), 'super': (9, 21.5), 'bakery': (7.5, 20.5), 'pharmacy': (9.5, 21), 'bank': (8.5, 14.5), 'garage': (8.5, 19.5), 'gym': (7, 22.5), 'dealer': (9.5, 20), 'bazaar': (9.5, 21.5)}
+OPEN = {'bar': (7, 24), 'restaurant': (12.5, 24), 'super': (9, 21.5), 'bakery': (7.5, 20.5), 'pharmacy': (9.5, 21), 'bank': (8.5, 14.5), 'garage': (8.5, 19.5), 'gym': (7, 22.5), 'dealer': (9.5, 20), 'bazaar': (9.5, 21.5), 'fuel': (6, 24), 'hotel': (0, 24), 'florist': (9.5, 20.5), 'jewelry': (10, 20.5)}
 
 
-def businesses(groups, facade, osm_points, rng, stats):
-    """Real categories at their mapped position with invented names, plus generated premises in mixed-use buildings."""
-    out, used, names = [], [], set()
-    def name(k):
-        for _ in range(60):
-            n = rng.choice(FMT[k]).format(rng.choice(A)).replace('de El ', 'del ')
-            if n not in names: names.add(n); return n
-        return rng.choice(FMT[k]).format(rng.choice(A) + ' II')
-    def add(k, d, src, g, sub=''):
-        if any(math.hypot(d[0] - x, d[1] - z) < 3.4 for x, z in used): return False
-        used.append((d[0], d[1])); h = OPEN.get(k, (10, 20.5)); out.append(dict(k=k, x=d[0], z=d[1], yaw=d[2], n=name(k), src=src, g=g, o=h, L=d[3], sub=sub)); return True
-    known = placed = 0
-    for x, z, v, src, near in osm_points:
-        k = KINDS.get(v)
-        if k is None: continue
-        known += 1
-        for gi in near:
-            f = facade(gi, (x, z), 2.6)
-            if f and math.hypot(f[0] - x, f[1] - z) < 45: placed += add(k, f, src, gi, v); break
-    stats['businesses_known_osm'], stats['businesses_placed_from_osm'] = known, placed
-    weights = [('bar', 17), ('restaurant', 6), ('clothes', 13), ('super', 8), ('bakery', 6), ('bazaar', 6), ('hair', 9), ('electronics', 5), ('pharmacy', 2), ('books', 5), ('hardware', 3), ('furniture', 3), ('optician', 2), ('agency', 6), ('bank', 2), ('gym', 1), ('garage', 2)]
-    order = [i for i, g in enumerate(groups) if g['com'] > 0 and g['fam'] < 20 and g['fam'] not in (INDUSTRIAL, AGRI)]; rng.shuffle(order); n = 0
-    for gi in order:
-        if n >= 330: break
-        for _ in range(min(3, 1 + groups[gi]['com'] // 3)):
-            f = facade(gi, None if _ == 0 else (used[-1][0] + rng.choice((-7, 7)), used[-1][1] + rng.choice((-7, 7))), 3.4)
-            if f: n += add(rng.choices([w[0] for w in weights], [w[1] for w in weights])[0], f, 'generated', gi)
-    stats['businesses_generated'] = n; return out
+def businesses(groups, parts, ptree, facade, places, stats):
+    """Every entry comes from the registry (places.py). Nothing is invented: what cannot be anchored to a building front is reported, not moved."""
+    out, used = [], []
+    from shapely.geometry import Point
+    order = {'verified': 0, 'single': 1, 'unverified': 2}
+    for p in sorted(places, key=lambda p: (order[p['status']], -len(p['src']))):
+        p['placed'] = False
+        if p['status'] == 'unverified': p['why'] = 'position not verified'; continue
+        if not p['kind'] or abs(p['x']) > 7000 or abs(p['z']) > 7000: p['why'] = 'outside the map'; continue
+        if p['kind'] == 'kiosk': p['why'] = 'drawn as street furniture'; continue
+        pt = Point(p['x'], p['z']); D = {}
+        for j in ptree.query(pt.buffer(30)): D[parts[j]['g']] = min(D.get(parts[j]['g'], 99), parts[j]['p'].distance(pt))
+        near = sorted(D, key=D.get)
+        if not near or D[near[0]] > 26: p['why'] = 'no building within 26 m'; continue
+        com = [g for g in near if (groups[g]['com'] > 0 or groups[g]['fam'] in (RETAIL, INDUSTRIAL)) and D[g] < D[near[0]] + 7]; best = None
+        for g in dict.fromkeys(com + near[:3]):
+            for dx, dz in ((0, 0), (4.5, 0), (-4.5, 0), (0, 4.5), (0, -4.5), (7, 7), (-7, -7), (7, -7), (-7, 7), (11, 0), (-11, 0), (0, 11), (0, -11)):
+                f = facade(g, (p['x'] + dx, p['z'] + dz), 2.6)
+                if not f or math.hypot(f[0] - p['x'], f[1] - p['z']) > 40 or any(math.hypot(f[0] - a, f[1] - b) < 3.6 for a, b in used): continue
+                best = (g, f); break
+            if best: break
+        if not best: p['why'] = 'no free street front'; continue
+        g, f = best; used.append((f[0], f[1])); p.update(placed=True, g=g, dx=round(math.hypot(f[0] - p['x'], f[1] - p['z']), 1), street=(f[4] or {}).get('n'), res=groups[g]['com'] == 0 and groups[g]['fam'] not in (RETAIL, INDUSTRIAL, PUBLIC)); h = OPEN.get(p['kind'], (10, 20.5))
+        out.append(dict(k=p['kind'], x=f[0], z=f[1], yaw=f[2], n=p['name'], src=p['src'][0], g=g, o=h, L=f[3], sub=p['cat'], st=p['status'])); p['shop'] = len(out) - 1
+    # Large single-use sheds that house a real shop get the large-store family instead of a generic box.
+    for o in out:
+        g = groups[o['g']]; big = max(parts[k]['p'].area for k in g['parts'])
+        if o['k'] in ('super', 'hardware', 'furniture', 'bazaar', 'clothes', 'electronics', 'dealer', 'restaurant') and big > 620 and g['floors'] <= 3 and g['dwell'] == 0 and (g['fam'] in (INDUSTRIAL, RETAIL, AGRI) or o['k'] == 'super' and big > 900 and g['fam'] < 14):
+            g['fam'] = STORE
+            for k in g['parts']:
+                if parts[k]['p'].area > 200: parts[k]['fam'] = STORE; parts[k]['h'] = min(max(parts[k]['h'], 5.2), 9.5)
+                else: parts[k]['fam'] = STORE
+    stats['places_registry'], stats['places_verified'], stats['places_single_source'], stats['places_unverified'] = len(places), sum(p['status'] == 'verified' for p in places), sum(p['status'] == 'single' for p in places), sum(p['status'] == 'unverified' for p in places)
+    stats['places_placed'] = len(out); stats['places_unplaced_reasons'] = dict(collections.Counter(p['why'] for p in places if not p['placed'])); return out
 
 
 def properties(groups, facade, rng):
