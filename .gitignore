@@ -16,3 +16,4 @@ __pycache__/
 Tests/last_run.json
 # The compressed copy is committed
 Data/Geographic/osm_extract.json
+Tests/last_run_systems.json
