@@ -163,6 +163,7 @@ export const deckAt = (w, s) => { if (w.decks) for (const d of w.decks) if (s >=
 export function edgeY(e, s, x, z) { return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
 const DC = 24, deckHash = new Map();
 export function buildDeckHash(W) {
+  deckHash.clear();
   for (const d of W.decks) { const p = d.w.pts, c = d.w.cum; for (let k = 0; k < c.length - 1; k++) { if (c[k + 1] < d.s0 || c[k] > d.s1) continue; const r = d.hw + 1; for (let i = Math.floor((Math.min(p[2 * k], p[2 * k + 2]) - r) / DC); i <= Math.floor((Math.max(p[2 * k], p[2 * k + 2]) + r) / DC); i++) for (let j = Math.floor((Math.min(p[2 * k + 1], p[2 * k + 3]) - r) / DC); j <= Math.floor((Math.max(p[2 * k + 1], p[2 * k + 3]) + r) / DC); j++) { const q = key(i, j); let l = deckHash.get(q); if (!l) deckHash.set(q, l = []); l.push(d, k); } } }
 }
 /** Ground height, or the bridge deck above it when the reference altitude says the agent is up there. */
