@@ -32,3 +32,7 @@ What changes between presets: resolution scale, shadow map size and reach, view 
 City tiles are built one at a time as the player moves. Interiors are built on first entry and kept.
 
 Target of 60 fps at 1080p on an RTX 4060: met in the standing measurements above, still to verify at driving speed.
+
+## Memory
+
+About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, read once during the systems test with software rendering at the low preset. Reducing it is pending: the city keeps every built tile in memory.
