@@ -90,6 +90,7 @@ export class Terrain {
         float n4=vn(vec2(p.x*23.+n3*2.,p.y*23.)), n5=vn(p*57.); float near2=1.-smoothstep(6.,26.,dist); c*=.72+.62*n1; c*=mix(1.,.66+.4*n4+.3*n5,near2); c*=mix(1.,.82+.36*n2,.8); c*=mix(1.,.86+.28*n3,fade);
         float dryg=step(vCls,.5)+step(5.5,vCls)*step(vCls,6.5); c=mix(c,vec3(.17,.17,.075),dryg*smoothstep(.42,.62,fbm(p*.02+9.))*.45);
         c=mix(c,c*(.86+.14*sin(p.x*1.3+p.y*.9)),farm*fade);
+        float urb=step(${COVER.URBAN-.5},vCls)*step(vCls,${COVER.URBAN+.5}); { float pk=smoothstep(.36,.40,fbm(p*.03+21.)); vec3 pave=mix(vec3(.335,.315,.285),vec3(.40,.355,.295),step(.5,fbm(p*.013+5.)))*(.84+.26*n2)*(1.+(n4-.5)*.16*near2); vec3 conc=vec3(.30,.29,.27)*(.8+.3*n2)*(1.-.25*smoothstep(.02,.0,abs(fract(p.x/3.)-.5)*3.)*fade); c=mix(c,mix(conc,tiles(p,pave,.4,fade),pk),urb); }
         float ac=(A.a-.1)/.06, hasA=smoothstep(.05,.1,A.a);
         vec3 a=A.rgb/max(hasA,.01); a=a*a; if(A.a>.05){ float gr=step(3.5,ac)*step(ac,4.5), pl=step(9.5,ac)*step(ac,10.5), wt=step(7.5,ac)*step(ac,8.5);
           a*=mix(1.,.7+.6*n2,gr); a*=mix(1.,.82+.36*n3,gr*fade); a*=mix(1.,.5+.62*n4+.42*n5,gr*near2); a=mix(a,a*vec3(1.5,1.25,.9),gr*smoothstep(.45,.75,n1)*.5); a=mix(a,tiles(p,a,.6,fade),pl); a*=.9+.2*n2; c=mix(c,a,hasA); if(wt>.5&&uNear>.5) gRough=.12; }
@@ -100,6 +101,7 @@ export class Terrain {
         float curb=smoothstep(-.17-aa,-.17+aa,D.r)*step(.001,S.g); c=mix(c,vec3(.50,.49,.47)*(.85+.2*n3),curb*(1.-smoothstep(40.,140.,dist)));
         float road=smoothstep(-aa,aa,D.r); float patchy=smoothstep(.56,.6,fbm(p*.11+40.)); float crack=smoothstep(.007,.0,abs(fbm(p*1.9)-.47))*fade*smoothstep(.55,.7,fbm(p*.05+11.))*.6; float grit=vn(p*31.)*vn(p*17.+4.);
         vec3 as=vec3(.088,.087,.088)*(.78+.4*n2)*(1.-.22*patchy)*(.86+.28*n3*fade)*(1.+(grit-.25)*.55*fade)*(1.-.5*crack); as*=mix(.72,1.,smoothstep(0.,.45,D.r)*step(.001,S.g)+step(S.g,.001));
+        { vec2 cl=floor(p/vec2(13.,17.)), lp=p-(cl+.5)*vec2(13.,17.)-(vec2(h21(mod(cl,331.)),h21(mod(cl+7.,331.)))-.5)*vec2(7.,10.); float md=length(lp), mh=smoothstep(.35,.33,md)*step(.45,h21(mod(cl+3.,331.))), rg=.75+.25*step(.5,fract((lp.x+lp.y)*9.))*step(.5,fract((lp.x-lp.y)*9.)); as=mix(as,vec3(.10,.098,.095)*rg,mh*fade); as*=1.-.5*smoothstep(.03,.0,abs(md-.36))*fade*step(.45,h21(mod(cl+3.,331.))); vec2 pc=abs(lp-vec2(2.4,1.))-vec2(.5+h21(mod(cl+11.,331.))*1.6,.45+h21(mod(cl+13.,331.))); float pt=step(max(pc.x,pc.y),0.)*step(.6,h21(mod(cl+17.,331.))); as*=1.-.28*pt; as*=1.-.4*smoothstep(.03,0.,abs(max(pc.x,pc.y)))*step(.6,h21(mod(cl+17.,331.)))*fade; }
         c=mix(c,as,road); gRough=mix(gRough,.88,road);
         float wetm=uWet*(1.-.55*(1.-road)*(1.-walk)); float pud=smoothstep(.5,.62,fbm(p*.23+3.))*uWet; c*=1.-.42*wetm; gRough=mix(gRough,mix(.42,.08,pud),wetm);
         diffuseColor.rgb=c;`)

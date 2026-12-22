@@ -47,8 +47,12 @@ export async function loadWorld(worldB64, demB64) {
   });
   W.buildings = raw.buildings.map((b, i) => {
     const ring = path(b[6]); let cx = 0, cz = 0; for (let k = 0; k < ring.length; k += 2) { cx += ring[k]; cz += ring[k + 1]; }
-    return { i, h: b[0], l: b[1], t: b[2], a: b[3], s: b[4], name: raw.names[b[5]], ring, holes: b.slice(7).map(path), x: cx / (ring.length / 2), z: cz / (ring.length / 2) };
+    return { i, h: b[0] / 10, l: b[1], t: b[2], g: b[3], roof: b[4], tile: b[5], ring, holes: b.slice(7).map(path), x: cx / (ring.length / 2), z: cz / (ring.length / 2) };
   });
+  W.groups = raw.groups.map((g, i) => ({ i, fam: g[0], year: g[1], dwell: g[2], units: g[3], com: g[4], name: raw.names[g[5]], floors: g[6], fid: g[7] }));
+  W.shops = raw.shops.map((s, i) => ({ i, kind: s[0], k: s[0], x: s[1], z: s[2], yaw: s[3], name: s[4], src: s[5], g: s[6], open: s[7], close: s[8], L: s[9], sub: s[10] }));
+  W.homes = raw.homes.map((h, i) => ({ i, type: h[0], x: h[1], z: h[2], yaw: h[3], g: h[4], m2: h[5], price: h[6], street: h[7], year: h[8], fam: h[9], garage: h[10], floor: h[11] }));
+  W.lmdoors = Object.fromEntries(raw.lmdoors.map(d => [d[0], { x: d[1], z: d[2], yaw: d[3] }]));
   W.areas = raw.areas.map(a => ({ k: a[0], ring: path(a[1]) }));
   W.walls = raw.walls.map(a => ({ k: a[0], pts: path(a[1]) }));
   W.rails = raw.rails.map(path); W.streams = raw.streams.map(a => ({ w: a[0], pts: path(a[1]) }));
@@ -120,6 +124,7 @@ export function edgePoint(e, s, dir, off, out) {
 /** Ground height including bridge decks close to the reference altitude. */
 export function surfaceHeight(W, x, z, yRef) {
   let y = groundHeight(x, z);
+  if (W.platforms) for (const f of W.platforms) { const h = f(x, z); if (h !== null) y = h; }
   for (const e of W.bridges) {
     const p = e.pts, n = p.length; if (Math.abs(p[0] - x) + Math.abs(p[1] - z) > e.len + 60) continue;
     for (let k = 0; k < n - 2; k += 2) {
