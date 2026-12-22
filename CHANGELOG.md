@@ -26,6 +26,7 @@
 
 - Desktop program for Windows, Linux and macOS, with saves in the user folder and a log.
 - Automatic builds, self-tests and releases.
+- A graphics driver reset shows a notice that reloads the last autosave.
 
 ## 0.2.0 (2026-12-22)
 
