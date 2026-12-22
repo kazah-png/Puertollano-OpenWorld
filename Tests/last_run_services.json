@@ -1,27 +1,12 @@
 {
- "date": "2026-12-22T13:06:28.624Z",
+ "date": "2026-12-22T13:57:30.758Z",
  "results": [
   {
-   "name": "Take a bus: wait, board, ride to the next stop and get off",
+   "name": "Every taxi fare starts and ends on a street",
    "ok": true,
    "info": {
-    "sheet": true,
-    "stopped": true,
-    "on": true,
-    "fare": 1.2,
-    "off": true,
-    "moved": 303,
-    "name": "Pº San Gregorio - Carrefour"
-   }
-  },
-  {
-   "name": "Buses stay on the road",
-   "ok": true,
-   "info": {
-    "n": 5682,
-    "wall": 0,
-    "far": 29,
-    "bad": []
+    "n": 40,
+    "bad": 0
    }
   },
   {
