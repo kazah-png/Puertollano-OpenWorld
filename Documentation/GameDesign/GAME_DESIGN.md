@@ -12,7 +12,7 @@ Nieves Cobo, 29, returns to Puertollano when her job elsewhere ends. Her grandfa
 
 ## Loop
 
-Explore on foot, take a car, earn through missions, taxi fares and discoveries, spend on repairs now and on vehicles, garage and property later.
+Explore on foot, take a car, earn through missions, taxi fares and discoveries, spend on food, clothes, vehicles, upgrades and a home. Rules in `GAME_SYSTEMS.md`.
 
 ## Campaign outline
 
@@ -23,7 +23,7 @@ Explore on foot, take a car, earn through missions, taxi fares and discoveries, 
 | 3 | What stays | A fictional redevelopment plan divides the neighbourhood association |
 | 4 | Decision | Nieves decides what to do with the archive, the business and herself; endings follow reputation |
 
-Acts 2 to 4 are planned. Three missions exist.
+Acts 2 to 4 are planned. Three missions of act 1 and a separate three-mission criminal story exist.
 
 ## Rules
 

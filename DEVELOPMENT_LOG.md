@@ -1,11 +1,31 @@
 # Development log
 
+## 2026-12-22, phase II
+
+- Diagnosis of the repeated facades: footprints without year or use fell into a handful of facade types, all drawn on flat walls with one opening pattern each; most of Argamasilla was generated infill. Colour was the main difference between neighbours.
+- Replaced footprints with the cadastre: 15,791 buildings in 43,765 parts with storeys, year, use and dwellings, plus 200 buildings only OpenStreetMap has. The infill is gone.
+- Classified buildings into 15 families and 6 landmarks. Every building gets a deterministic set of about 25 facade parameters. Roof colour and tile come from the orthophoto.
+- Wrote a repetition check: 12,435 distinct facades in 14,984 buildings. 0.18 % match their nearest neighbour, 2.48 % any building within 60 m. Limits: 1 % and 3 %.
+- New gait: heel strike, roll over the ball of the foot, toe-off, swing, solved with two-bone inverse kinematics. The first version overreached the leg by 8 % and lifted planted feet, so pelvis height now follows leg reach.
+- Interiors: a room kit and 26 layouts besides the existing bar. No photographs of the interiors of the Auditorio, town hall or Casa de Cultura were found under an open licence, so they are invented and marked as such.
+- Systems: economy, homes, garage, jobs, police career, wanted system, stunner combat, criminal story with a fictional heist.
+- The end-to-end drive failed after the cadastral switch: true walls left Calle Río narrower than the mapped centreline allowed. The pipeline now recentres 569 narrow streets between their walls and opens 29 building parts that straddled a street.
+- The pursuit test failed at first: the search cooled down before the first car arrived, and units could spawn on one-way dead ends. Both fixed.
+- Repository published at github.com/kazah-png/Puertollano-OpenWorld; the publication script was removed.
+
+### Decisions
+
+- Prices of homes and vehicles use about a tenth of a real order of magnitude, so jobs that pay 40 to 130 euros matter.
+- Combat is non-lethal and uses an invented device.
+- On duty, conduct is judged by warnings and suspension instead of the wanted meter.
+- The fictional station stands in an ordinary building near the hospital, at least 110 m from the real one.
+
 ## 2026-12-22
 
 - Target computer: Windows x64, NVIDIA GeForce RTX 4060, 12 logical processors, about 32 GB RAM reported by the browser. Git, GitHub CLI and Visual Studio Build Tools (MSVC 14.44.35207) found. Unreal Engine not found in the usual folders, although a user profile for editor 5.8 exists. Blender, QGIS and GDAL not found in the usual folders. Free disk space and exact CPU model not read.
 - Acquired OpenStreetMap and IGN elevation; built the world pipeline and its validation (11 checks).
 - Built the browser prototype. First playthrough stalled on a tree standing in the carriageway: 898 trees and 233 walls crossing roads are now cleared by the pipeline, and validation checks for it.
-- The GitHub repository could not be created from the build session; `Scripts/publish_to_github.cmd` does it from the owner's computer.
+- The GitHub repository could not be created from the build session.
 - Wrote the Unreal foundation: coordinate library, binary city loader, blockout builder. Not compiled.
 
 ### Decisions

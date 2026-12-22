@@ -2,30 +2,38 @@
 
 No third-party models, textures or recordings are included.
 
-| Asset | Source | Licence | Modified | Use |
-|---|---|---|---|---|
-| Vehicles (5 body types) | Original, generated in `Prototype/src/vehicles.js` | MIT | n/a | Player, traffic, parked cars |
-| People | Original, `people.js` | MIT | n/a | Player and fictional passers-by |
-| Trees, street furniture, headframes, locomotive | Original, `props.js` | MIT | n/a | World dressing |
-| Fuente Agria | Original model from the text of its heritage listing | MIT | n/a | Landmark |
-| Santa Ana hilltop figure | Original homage; does not reproduce the existing sculpture | MIT | n/a | Landmark marker |
-| Facades, asphalt, paving, grass | Procedural shaders | MIT | n/a | Surfaces |
-| Engine, ambience, radio loop, bell | Synthesised at runtime, `audio.js` | MIT | n/a | Audio |
-| Saira, Saira Condensed | Omnibus-Type, through Fontsource | SIL OFL 1.1 | Latin subset | Interface |
-| three.js 0.188.0 | mrdoob and contributors | MIT | No | Prototype renderer |
+| Asset | Source | Licence | Use |
+|---|---|---|---|
+| 20 vehicles, cockpit | Original, `Prototype/src/vehicles.js` | MIT | Player, traffic, parked, police |
+| People, clothes, gait | Original, `people.js`, `gait.js` | MIT | Player and fictional passers-by |
+| Facade families and landmark facades | Original shaders and geometry, `arch.js`, `city.js` | MIT | Buildings |
+| 27 interiors, furniture, goods | Original, `rooms.js`, `interior.js` | MIT | Shops, homes, landmarks |
+| Bullring | Original, `arena.js` | MIT | Landmark |
+| Trees, street furniture, headframes, locomotive | Original, `props.js` | MIT | World dressing |
+| Fuente Agria | Original model from its heritage listing and photographs | MIT | Landmark |
+| Santa Ana hilltop figure | Original homage; does not reproduce the existing sculpture | MIT | Landmark marker |
+| Asphalt, paving, grass | Procedural shaders | MIT | Surfaces |
+| Engine, ambience, radio loop, bell | Synthesised at runtime, `audio.js` | MIT | Audio |
+| PNOA orthophoto tiles | IGN, CC BY 4.0 scne.es | CC BY 4.0 | Build input: roof colour and tile detection. Not shipped in the game |
+| Saira, Saira Condensed | Omnibus-Type, through Fontsource | SIL OFL 1.1 | Interface, signs |
+| three.js 0.188.0 | mrdoob and contributors | MIT | Prototype renderer |
 
 ## Landmark registry
 
-Coordinates are EPSG:25830.
+Coordinates are EPSG:25830. Interior fidelity is listed in `Documentation/WorldDesign/LANDMARK_INTERIORS.md`.
 
-| Landmark | E, N | Reference | Status | Fidelity |
-|---|---|---|---|---|
-| Fuente Agria | 403713, 4282700 | OSM, DOCM 2024/2362 | Modelled | REFERENCE_BASED |
-| Paseo de San Gregorio | 403640, 4283000 | OSM | Layout, trees and paths | SOURCE_ACCURATE layout |
-| Monumento al Minero | 403898, 4283420 | OSM; reported height 9 m | Position marker | FICTIONALIZED shape |
-| Castillete de Santa María | 403809, 4283842 | OSM | Generic headframe | Position accurate, shape approximated |
-| Castillete Pozo Norte, museum | 404199, 4281448 | OSM | Generic headframe | Position accurate, shape approximated |
-| Auditorio Pedro Almodóvar | 403651, 4283183 | OSM | Extruded footprint | UNDER_DEVELOPMENT |
-| Plaza de la Constitución | 403419, 4282581 | OSM | Layout only | UNDER_DEVELOPMENT |
-| Railway station | 403297, 4283106 | OSM | Extruded footprint, tracks | UNDER_DEVELOPMENT |
-| Former cooling towers | 402105, 4282114 | OSM | Generic hyperboloids | Position accurate, shape approximated |
+| Landmark | E, N | Exterior | Class |
+|---|---|---|---|
+| Fuente Agria | 403713, 4282700 | Modelled | REFERENCE_BASED |
+| Paseo de San Gregorio | 403640, 4283000 | Layout, palms, lamps, paths | GEOMETRICALLY_ACCURATE layout |
+| Auditorio Pedro Almodóvar | 403651, 4283183 | Stone panels, blue glazing, fluted columns | REFERENCE_BASED |
+| Ayuntamiento | 403381, 4282590 | Stacked white volumes, ribbon windows | REFERENCE_BASED |
+| Museo Cristina García Rodero | 403413, 4282601 | Crimson front, white mouldings | REFERENCE_BASED |
+| Casa de Cultura | 403658, 4283231 | Pinkish stone, ribbon windows | REFERENCE_BASED |
+| Railway station | 403333, 4283112 | Orange brick, black glazing | REFERENCE_BASED |
+| Casa de Baños | 403755, 4282664 | Ochre front, arched openings | REFERENCE_BASED |
+| Plaza de Toros | 403784, 4284082 | Walkable | ARCHITECTURALLY_APPROXIMATED |
+| Castillete de Santa María | 403809, 4283842 | Dark steel headframe | Position accurate, shape approximated |
+| Castillete Pozo Norte, museum | 404199, 4281448 | Generic headframe | Position accurate, shape approximated |
+| Monumento al Minero | 403898, 4283420 | Position marker | FICTIONALIZED shape |
+| Former cooling towers | 402105, 4282114 | Generic hyperboloids | Position accurate, shape approximated |
