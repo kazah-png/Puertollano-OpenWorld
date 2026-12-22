@@ -11,6 +11,7 @@
 - Systems: economy, homes, garage, jobs, police career, wanted system, stunner combat, criminal story with a fictional heist.
 - The end-to-end drive failed after the cadastral switch: true walls left Calle Río narrower than the mapped centreline allowed. The pipeline now recentres 569 narrow streets between their walls and opens 29 building parts that straddled a street.
 - The pursuit test failed at first: the search cooled down before the first car arrived, and units could spawn on one-way dead ends. Both fixed.
+- Measured on the owner's RTX 4060 in Chromium: 8 to 9 ms per frame at medium and 11 to 13 ms at Ultra, 1080p, on foot.
 - Repository published at github.com/kazah-png/Puertollano-OpenWorld; the publication script was removed.
 
 ### Decisions

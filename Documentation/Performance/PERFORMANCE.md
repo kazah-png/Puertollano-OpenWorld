@@ -1,6 +1,20 @@
 # Performance
 
-Frame rate has **not** been measured on the target computer. Press `F3` in the game and note fps, draw calls and preset.
+## Measured on the target computer
+
+RTX 4060, Chromium with Direct3D 11, 1920 x 1080, build cdc98a7, 2026-12-22. Time per frame in milliseconds, median and 95th percentile of 90 frames while turning the camera on foot, simulation included. Each frame waits for the GPU to finish, so real play should not be slower because of this method.
+
+| Place | Medium | High | Ultra |
+|---|---|---|---|
+| Paseo de San Gregorio | 8.7 / 11.4 | 9.9 / 11.7 | 11.7 / 15.7 |
+| Plaza de la Constitución | 8.1 / 10.8 | 9.5 / 11.5 | 11.2 / 13.3 |
+| Residential street | 9.0 / 10.5 | 10.6 / 14.7 | 12.7 / 15.4 |
+| N-420 | 7.9 / 12.1 | 9.8 / 10.9 | 12.8 / 14.6 |
+| Argamasilla centre | 8.6 / 11.6 | 9.9 / 12.0 | 11.5 / 15.0 |
+
+All values are under the 16.7 ms needed for 60 fps. Resolution scale was 1 in every preset; High and Ultra draw more pixels on screens with display scaling. Not measured: fast driving, where tiles are built while moving, and long sessions.
+
+## Scene load
 
 Scene load per preset, counted in automated captures at 11:00, shadow pass included. Draw calls / million triangles:
 
@@ -17,4 +31,4 @@ What changes between presets: resolution scale, shadow map size and reach, view 
 
 City tiles are built one at a time as the player moves. Interiors are built on first entry and kept.
 
-Target to verify: 60 fps at 1080p, medium preset, on an RTX 4060.
+Target of 60 fps at 1080p on an RTX 4060: met in the standing measurements above, still to verify at driving speed.
