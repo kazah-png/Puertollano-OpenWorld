@@ -31,6 +31,7 @@ A standard gamepad also works.
 | `Tools/AssetPipeline` | Unreal heightmap and city export |
 | `Prototype` | Playable prototype (three.js) |
 | `Game` | Unreal Engine 5 project foundation, not compiled yet |
+| `Scripts` | One-step GitHub publication |
 | `Tests` | Automated playthrough |
 | `Documentation` | Design, fidelity report, performance, licensing |
 

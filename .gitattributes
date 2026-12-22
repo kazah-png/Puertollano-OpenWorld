@@ -9,3 +9,4 @@
 *.bin binary
 *.r16 binary
 Prototype/dist/*.html -diff
+*.cmd text eol=crlf
