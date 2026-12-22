@@ -1,12 +1,12 @@
 {
   "name": "puertollano-open-world-prototype",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node ../Tests/unit.mjs && node ../Tests/facade_diversity.mjs && node ../Tests/playthrough.mjs && node ../Tests/systems.mjs"
+    "test": "node ../Tests/unit.mjs && node ../Tests/facade_diversity.mjs && node ../Tests/playthrough.mjs && node ../Tests/systems.mjs && node ../Tests/world.mjs"
   },
   "dependencies": {
     "three": "0.188.0",
