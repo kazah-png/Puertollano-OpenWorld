@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-22T13:47:11.735Z",
+ "generated": "2026-12-22T15:28:45.903Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 57,
+  "bad": 58,
   "worst": 1.43,
   "byStreet": {
    "109": 2,
@@ -16,12 +16,12 @@
    "6826": 2,
    "6828": 2,
    "6829": 2,
-   "6949": 2,
    "7098": 2,
    "Calle Torrecilla": 4,
    "Calle Conde Valmaseda": 3,
    "Calle Estación": 1,
    "Calle las Cruces": 2,
+   "Calle Ancha": 3,
    "CR-5031": 2,
    "Nueva Variante Argamasilla de Calatrava": 2,
    "PT-10": 8,
@@ -138,78 +138,6 @@
    "id": "BR-003",
    "kind": "road",
    "name": "",
-   "x": 2300,
-   "z": 2459,
-   "length": 10.3,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-004",
-   "kind": "road",
-   "name": "",
-   "x": 2272,
-   "z": 2513,
-   "length": 5.2,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-005",
-   "kind": "road",
-   "name": "",
-   "x": 2251,
-   "z": 2533,
-   "length": 5.2,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-006",
-   "kind": "road",
-   "name": "",
-   "x": 2237,
-   "z": 2547,
-   "length": 5.3,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-007",
-   "kind": "road",
-   "name": "",
-   "x": 2231,
-   "z": 2552,
-   "length": 5.3,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-008",
-   "kind": "road",
-   "name": "",
-   "x": 2226,
-   "z": 2557,
-   "length": 5.2,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-009",
-   "kind": "road",
-   "name": "",
    "x": 2217,
    "z": 2566,
    "length": 16.4,
@@ -219,7 +147,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-010",
+   "id": "BR-004",
    "kind": "road",
    "name": "Calle Estación",
    "x": -450,
@@ -231,7 +159,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-011",
+   "id": "BR-005",
    "kind": "road",
    "name": "Calle Estación",
    "x": -453,
@@ -243,7 +171,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-012",
+   "id": "BR-006",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": -539,
@@ -255,43 +183,19 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-013",
+   "id": "BR-007",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
-   "x": -546,
-   "z": -182,
-   "length": 4.6,
+   "x": -541,
+   "z": -241,
+   "length": 10.9,
    "style": "generic",
    "under": "",
    "clearance": null,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-014",
-   "kind": "road",
-   "name": "Carretera Puertollano - Ciudad Real",
-   "x": -545,
-   "z": -204,
-   "length": 16.3,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-015",
-   "kind": "road",
-   "name": "Carretera Puertollano - Ciudad Real",
-   "x": -539,
-   "z": -256,
-   "length": 73.7,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-016",
+   "id": "BR-008",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": -520,
@@ -303,19 +207,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-017",
-   "kind": "pedestrian",
-   "name": "",
-   "x": -646,
-   "z": 298,
-   "length": 5.7,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-018",
+   "id": "BR-009",
    "kind": "pedestrian",
    "name": "",
    "x": -666,
@@ -327,7 +219,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-019",
+   "id": "BR-010",
    "kind": "road",
    "name": "Calle Conde de Valmaseda",
    "x": -1568,
@@ -339,7 +231,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-020",
+   "id": "BR-011",
    "kind": "road",
    "name": "Calle Conde de Valmaseda",
    "x": -1579,
@@ -351,7 +243,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-021",
+   "id": "BR-012",
    "kind": "pedestrian",
    "name": "",
    "x": -538,
@@ -363,7 +255,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-022",
+   "id": "BR-013",
    "kind": "pedestrian",
    "name": "",
    "x": -538,
@@ -375,7 +267,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-023",
+   "id": "BR-014",
    "kind": "pedestrian",
    "name": "",
    "x": -520,
@@ -387,7 +279,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-024",
+   "id": "BR-015",
    "kind": "pedestrian",
    "name": "",
    "x": -529,
@@ -399,7 +291,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-025",
+   "id": "BR-016",
    "kind": "pedestrian",
    "name": "",
    "x": -514,
@@ -411,7 +303,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-026",
+   "id": "BR-017",
    "kind": "pedestrian",
    "name": "",
    "x": -553,
@@ -423,7 +315,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-027",
+   "id": "BR-018",
    "kind": "pedestrian",
    "name": "",
    "x": -521,
@@ -435,19 +327,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-028",
-   "kind": "pedestrian",
-   "name": "",
-   "x": -682,
-   "z": 276,
-   "length": 5.9,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-029",
+   "id": "BR-019",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1088,
@@ -459,7 +339,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-030",
+   "id": "BR-020",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1113,
@@ -471,7 +351,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-031",
+   "id": "BR-021",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 876,
@@ -483,19 +363,19 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-032",
+   "id": "BR-022",
    "kind": "road",
    "name": "Calle las Cruces",
-   "x": -422,
-   "z": -209,
-   "length": 60,
+   "x": -445,
+   "z": -217,
+   "length": 11.5,
    "style": "generic",
    "under": "",
    "clearance": null,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-033",
+   "id": "BR-023",
    "kind": "road",
    "name": "",
    "x": 1185,
@@ -507,7 +387,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-034",
+   "id": "BR-024",
    "kind": "road",
    "name": "CR-506",
    "x": 1634,
@@ -519,7 +399,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-035",
+   "id": "BR-025",
    "kind": "road",
    "name": "Carretera de Puertollano a Calzada de Calatrava",
    "x": 1222,
@@ -531,7 +411,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-036",
+   "id": "BR-026",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1378,
@@ -543,7 +423,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-037",
+   "id": "BR-027",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1378,
@@ -555,7 +435,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-038",
+   "id": "BR-028",
    "kind": "road",
    "name": "",
    "x": 781,
@@ -567,19 +447,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-039",
-   "kind": "road",
-   "name": "CR-4116",
-   "x": 1744,
-   "z": -5332,
-   "length": 10.6,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-040",
+   "id": "BR-029",
    "kind": "road",
    "name": "PT-10",
    "x": 1015,
@@ -591,7 +459,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-041",
+   "id": "BR-030",
    "kind": "road",
    "name": "PT-10",
    "x": 1023,
@@ -603,7 +471,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-042",
+   "id": "BR-031",
    "kind": "road",
    "name": "PT-10",
    "x": 1004,
@@ -615,7 +483,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-043",
+   "id": "BR-032",
    "kind": "road",
    "name": "PT-10",
    "x": 997,
@@ -627,7 +495,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-044",
+   "id": "BR-033",
    "kind": "road",
    "name": "PT-10",
    "x": 995,
@@ -639,19 +507,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-045",
-   "kind": "road",
-   "name": "PT-10",
-   "x": 992,
-   "z": -4178,
-   "length": 11.2,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-046",
+   "id": "BR-034",
    "kind": "road",
    "name": "PT-10",
    "x": 1013,
@@ -663,7 +519,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-047",
+   "id": "BR-035",
    "kind": "road",
    "name": "N-420",
    "x": 2840,
@@ -675,7 +531,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-048",
+   "id": "BR-036",
    "kind": "road",
    "name": "N-420",
    "x": 2853,
@@ -687,7 +543,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-049",
+   "id": "BR-037",
    "kind": "road",
    "name": "A-41",
    "x": 2024,
@@ -699,7 +555,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-050",
+   "id": "BR-038",
    "kind": "road",
    "name": "A-41",
    "x": 2068,
@@ -711,7 +567,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-051",
+   "id": "BR-039",
    "kind": "road",
    "name": "Autovía Ciudad Real - Puertollano",
    "x": 2044,
@@ -723,7 +579,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-052",
+   "id": "BR-040",
    "kind": "road",
    "name": "A-41",
    "x": 1713,
@@ -735,7 +591,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-053",
+   "id": "BR-041",
    "kind": "road",
    "name": "CR-4116",
    "x": 1944,
@@ -747,7 +603,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-054",
+   "id": "BR-042",
    "kind": "road",
    "name": "",
    "x": 1166,
@@ -759,7 +615,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-055",
+   "id": "BR-043",
    "kind": "road",
    "name": "N-420",
    "x": 2952,
@@ -771,7 +627,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-056",
+   "id": "BR-044",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 2513,
@@ -783,7 +639,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-057",
+   "id": "BR-045",
    "kind": "road",
    "name": "A-41",
    "x": 1722,
@@ -795,7 +651,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-058",
+   "id": "BR-046",
    "kind": "road",
    "name": "A-41",
    "x": 1706,
@@ -807,19 +663,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-059",
-   "kind": "road",
-   "name": "A-41",
-   "x": 2093,
-   "z": -5659,
-   "length": 6.2,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-060",
+   "id": "BR-047",
    "kind": "road",
    "name": "A-41",
    "x": 1728,
@@ -831,7 +675,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-061",
+   "id": "BR-048",
    "kind": "railway",
    "name": "",
    "x": -1323,
@@ -843,7 +687,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-062",
+   "id": "BR-049",
    "kind": "railway",
    "name": "",
    "x": -1261,
@@ -855,7 +699,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-063",
+   "id": "BR-050",
    "kind": "railway",
    "name": "",
    "x": -1313,
@@ -867,7 +711,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-064",
+   "id": "BR-051",
    "kind": "railway",
    "name": "",
    "x": -379,
@@ -879,7 +723,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-065",
+   "id": "BR-052",
    "kind": "railway",
    "name": "",
    "x": -1364,
@@ -891,7 +735,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-066",
+   "id": "BR-053",
    "kind": "railway",
    "name": "",
    "x": -335,
@@ -903,7 +747,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-067",
+   "id": "BR-054",
    "kind": "railway",
    "name": "",
    "x": -948,
@@ -915,7 +759,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-068",
+   "id": "BR-055",
    "kind": "railway",
    "name": "",
    "x": -1270,
@@ -927,7 +771,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-069",
+   "id": "BR-056",
    "kind": "railway",
    "name": "",
    "x": -1270,
@@ -939,7 +783,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-070",
+   "id": "BR-057",
    "kind": "railway",
    "name": "",
    "x": -940,
@@ -951,7 +795,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-071",
+   "id": "BR-058",
    "kind": "railway",
    "name": "",
    "x": -1267,
@@ -963,7 +807,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-072",
+   "id": "BR-059",
    "kind": "railway",
    "name": "",
    "x": -470,
@@ -975,7 +819,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-073",
+   "id": "BR-060",
    "kind": "railway",
    "name": "",
    "x": -462,
@@ -987,7 +831,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-074",
+   "id": "BR-061",
    "kind": "railway",
    "name": "",
    "x": -474,
@@ -999,7 +843,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-075",
+   "id": "BR-062",
    "kind": "railway",
    "name": "",
    "x": -506,
@@ -1011,7 +855,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-076",
+   "id": "BR-063",
    "kind": "railway",
    "name": "",
    "x": -486,
@@ -1023,7 +867,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-077",
+   "id": "BR-064",
    "kind": "railway",
    "name": "",
    "x": -502,
@@ -1035,7 +879,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-078",
+   "id": "BR-065",
    "kind": "railway",
    "name": "",
    "x": -493,
@@ -1047,7 +891,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-079",
+   "id": "BR-066",
    "kind": "railway",
    "name": "",
    "x": -498,
@@ -1059,7 +903,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-080",
+   "id": "BR-067",
    "kind": "railway",
    "name": "",
    "x": -554,
@@ -1071,7 +915,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-081",
+   "id": "BR-068",
    "kind": "railway",
    "name": "",
    "x": -466,
@@ -1083,7 +927,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-082",
+   "id": "BR-069",
    "kind": "railway",
    "name": "",
    "x": -482,
@@ -1095,7 +939,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-083",
+   "id": "BR-070",
    "kind": "railway",
    "name": "",
    "x": -169,
@@ -1107,7 +951,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-084",
+   "id": "BR-071",
    "kind": "railway",
    "name": "",
    "x": 964,
@@ -1119,7 +963,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-085",
+   "id": "BR-072",
    "kind": "railway",
    "name": "",
    "x": 951,
@@ -1131,7 +975,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-086",
+   "id": "BR-073",
    "kind": "railway",
    "name": "",
    "x": 958,
@@ -1143,7 +987,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-087",
+   "id": "BR-074",
    "kind": "railway",
    "name": "",
    "x": -213,
@@ -1155,7 +999,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-088",
+   "id": "BR-075",
    "kind": "railway",
    "name": "",
    "x": -211,
@@ -1167,7 +1011,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-089",
+   "id": "BR-076",
    "kind": "railway",
    "name": "",
    "x": -172,
@@ -1179,7 +1023,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-090",
+   "id": "BR-077",
    "kind": "railway",
    "name": "",
    "x": -123,
@@ -1191,7 +1035,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-091",
+   "id": "BR-078",
    "kind": "railway",
    "name": "",
    "x": -176,
@@ -1203,7 +1047,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-092",
+   "id": "BR-079",
    "kind": "railway",
    "name": "",
    "x": 4150,
@@ -1215,7 +1059,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-093",
+   "id": "BR-080",
    "kind": "railway",
    "name": "",
    "x": 4161,
@@ -1227,7 +1071,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-094",
+   "id": "BR-081",
    "kind": "railway",
    "name": "",
    "x": 4339,
@@ -1239,7 +1083,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-095",
+   "id": "BR-082",
    "kind": "railway",
    "name": "",
    "x": 4154,
@@ -1251,7 +1095,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-096",
+   "id": "BR-083",
    "kind": "railway",
    "name": "",
    "x": 1695,
@@ -1263,7 +1107,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-097",
+   "id": "BR-084",
    "kind": "railway",
    "name": "",
    "x": 1691,
@@ -1275,7 +1119,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-098",
+   "id": "BR-085",
    "kind": "railway",
    "name": "",
    "x": 1683,
@@ -1560,19 +1404,21 @@
  },
  "totals": {
   "buildings": 43943,
-  "trees": 61003,
+  "trees": 60990,
   "stops": 134,
   "roundabouts": 49
  },
  "counts": {
-  "override": 77,
+  "override": 92,
+  "false_bridge": 15,
   "stop_duplicate": 111,
   "stop_moved": 47,
   "crossing_removed": 57,
   "sign_no_room": 283,
   "sign_duplicate": 100,
-  "tree_removed": 1294,
-  "gate_opened": 12
+  "tree_removed": 1307,
+  "gate_opened": 12,
+  "furniture_moved": 5
  },
  "roundabouts": [
   {
@@ -3033,378 +2879,483 @@
    "id": "FERNANDO-SANTO",
    "x": -594.2,
    "z": -596.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -564.6,
    "z": -621.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -554.7,
    "z": -634.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -534.2,
    "z": -648.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -501.2,
    "z": -678.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -586.7,
    "z": -1592.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -476.7,
    "z": -712.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -458.1,
    "z": -749.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -473.7,
    "z": -1151.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -474.9,
    "z": -1171.9,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -478.6,
    "z": -1196.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -489.8,
    "z": -1251.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -499.4,
    "z": -1294.5,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -511.1,
    "z": -1341.7,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -421.7,
    "z": -786.6,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -422.9,
    "z": -817.2,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -424.5,
    "z": -853.7,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -426.2,
    "z": -900.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -430.9,
    "z": -971.9,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -436.6,
    "z": -1033.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -440.5,
    "z": -1075.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -444.1,
    "z": -1114.7,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -447.6,
    "z": -1155.9,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -449.2,
    "z": -1182.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -465.2,
    "z": -1241,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -496.8,
    "z": -1336.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -537.3,
    "z": -1400.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -441,
    "z": -823.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -444.3,
    "z": -850.3,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -447.2,
    "z": -873,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -451.9,
    "z": -910.5,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -459.1,
    "z": -968.3,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -464.5,
    "z": -1025.3,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -466.2,
    "z": -1054.2,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -468.2,
    "z": -1077,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -471.1,
    "z": -1114.3,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -593.4,
    "z": -1560.9,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -604.7,
    "z": -1603.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -569.9,
    "z": -1482.5,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -436.3,
    "z": -758.8,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -428.1,
    "z": -747.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -422.3,
    "z": -760.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -416.2,
    "z": -1096.1,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -420.6,
    "z": -1146.7,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -413,
    "z": -738.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -422.9,
    "z": -745.6,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -415.9,
    "z": -895.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -423,
    "z": -976.4,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -430.3,
    "z": -795.2,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -430.9,
    "z": -766.6,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -444.3,
    "z": -766,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -421.9,
    "z": -776.5,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -442.4,
    "z": -787.2,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
   },
   {
    "kind": "override",
    "id": "FERNANDO-SANTO",
    "x": -422.6,
    "z": -727.3,
-   "what": "Owner report: bays after the roundabout and crowded kerbs"
+   "what": "Owner report: crowded kerbs"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -586.7,
+   "z": -1592.1,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -478.6,
+   "z": -1196.1,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -489.8,
+   "z": -1251.8,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -499.4,
+   "z": -1294.5,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -511.1,
+   "z": -1341.7,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -465.2,
+   "z": -1241,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -496.8,
+   "z": -1336.1,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -537.3,
+   "z": -1400.4,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -593.4,
+   "z": -1560.9,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -604.7,
+   "z": -1603.1,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-EXIT",
+   "x": -569.9,
+   "z": -1482.5,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-PROLONGACION",
+   "x": -589.7,
+   "z": -1458.7,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-PROLONGACION",
+   "x": -657.5,
+   "z": -1511,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-PROLONGACION",
+   "x": -721.3,
+   "z": -1544.2,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+  },
+  {
+   "kind": "override",
+   "id": "FERNANDO-SANTO-PROLONGACION",
+   "x": -878,
+   "z": -1621.1,
+   "what": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
   },
   {
    "kind": "override",
@@ -3454,7 +3405,7 @@
    "name": "Carriageways are free of trees, lamps and signs",
    "ok": true,
    "info": {
-    "nt": 61003,
+    "nt": 60990,
     "nl": 9760,
     "ns": 2643,
     "trees": 0,
@@ -3475,7 +3426,7 @@
    "name": "Parking bays keep clear of junctions, roundabouts and pedestrian streets",
    "ok": true,
    "info": {
-    "n": 8125,
+    "n": 8047,
     "lot": 3092,
     "junction": 0,
     "ring": 0,
@@ -3497,7 +3448,7 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 57,
+    "bad": 58,
     "worst": 1.43,
     "byStreet": {
      "109": 2,
@@ -3509,12 +3460,12 @@
      "6826": 2,
      "6828": 2,
      "6829": 2,
-     "6949": 2,
      "7098": 2,
      "Calle Torrecilla": 4,
      "Calle Conde Valmaseda": 3,
      "Calle Estación": 1,
      "Calle las Cruces": 2,
+     "Calle Ancha": 3,
      "CR-5031": 2,
      "Nueva Variante Argamasilla de Calatrava": 2,
      "PT-10": 8,
@@ -3617,126 +3568,126 @@
     ],
     "low": [
      [
-      "BR-011",
+      "BR-005",
       -453,
       -209,
       2.6,
       "class 10"
      ],
      [
-      "BR-012",
+      "BR-006",
       -539,
       33,
       2.7,
       "Calle Estación"
      ],
      [
-      "BR-049",
+      "BR-037",
       2024,
       -5599,
       2.5,
       "class 9"
      ],
      [
-      "BR-051",
+      "BR-039",
       2044,
       -5633,
       2.6,
       "class 9"
      ],
      [
-      "BR-072",
+      "BR-059",
       -470,
       -218,
       2.7,
       "class 10"
      ],
      [
-      "BR-073",
+      "BR-060",
       -462,
       -215,
       2.7,
       "class 10"
      ],
      [
-      "BR-074",
+      "BR-061",
       -474,
       -219,
       2.7,
       "class 10"
      ],
      [
-      "BR-075",
+      "BR-062",
       -506,
       -235,
       2.7,
       "class 10"
      ],
      [
-      "BR-076",
+      "BR-063",
       -486,
       -225,
       2.7,
       "class 10"
      ],
      [
-      "BR-077",
+      "BR-064",
       -502,
       -233,
       2.9,
       "class 10"
      ],
      [
-      "BR-078",
+      "BR-065",
       -493,
       -229,
       2.8,
       "class 10"
      ],
      [
-      "BR-079",
+      "BR-066",
       -498,
       -230,
       2.7,
       "class 10"
      ],
      [
-      "BR-081",
+      "BR-068",
       -466,
       -216,
       2.7,
       "class 10"
      ],
      [
-      "BR-082",
+      "BR-069",
       -482,
       -223,
       2.8,
       "class 10"
      ],
      [
-      "BR-083",
+      "BR-070",
       -169,
       -752,
       2.8,
       "class 10"
      ],
      [
-      "BR-089",
+      "BR-076",
       -172,
       -756,
       2.8,
       "class 10"
      ],
      [
-      "BR-091",
+      "BR-078",
       -176,
       -763,
       2.6,
       "class 10"
      ]
     ],
-    "decks": 98
+    "decks": 85
    }
   },
   {

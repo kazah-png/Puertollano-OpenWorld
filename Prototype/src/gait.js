@@ -5,6 +5,8 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + 
 /** Ground covered by one full gait cycle (two steps) at speed v, metres. */
 export const cycleLen = v => .66 + .46 * Math.max(0, v) + .01 * v * v;
 export const runBlend = v => { const x = clamp((v - 2.1) / 1.5, 0, 1); return x * x * (3 - 2 * x); };
+/** Animation follows the feet: speed and phase come from the distance really covered, so a body that is blocked or waiting stands still instead of walking on the spot. */
+export function track(p, dt) { if (dt <= 0) return p.av || 0; const d = p.tx_ === undefined ? 0 : Math.hypot(p.x - p.tx_, p.z - p.tz_); p.tx_ = p.x; p.tz_ = p.z; const v = d / dt; if (v < 12) { p.av = (p.av || 0) + (v - (p.av || 0)) * Math.min(1, dt * 9); if (p.av < .06) p.av = 0; p.ph = (p.ph || 0) + d / cycleLen(p.av); } return p.av || 0; }
 /** Ankle pose for one leg. p: cycle phase 0..1 with heel strike at 0. The ball of the foot stays fixed to the ground through stance. */
 export function footAt(p, v, out = {}) {
   p -= Math.floor(p); const run = runBlend(v), C = cycleLen(v), D = lerp(.61, .27, run), half = D * C / 2, bias = lerp(.02, -.03, run); let z, y, th;

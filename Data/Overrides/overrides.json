@@ -25,7 +25,31 @@
       "id": "FERNANDO-SANTO",
       "name": "Calle Fernando El Santo",
       "occupancy": 0.5,
-      "why": "Owner report: bays after the roundabout and crowded kerbs"
+      "why": "Owner report: crowded kerbs"
+    },
+    {
+      "id": "FERNANDO-SANTO-EXIT",
+      "name": "Calle Fernando El Santo",
+      "box": [
+        -620,
+        -1640,
+        -440,
+        -1195
+      ],
+      "parking": false,
+      "why": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
+    },
+    {
+      "id": "FERNANDO-SANTO-PROLONGACION",
+      "name": "Calle Prolongación Fernando el Santo",
+      "box": [
+        -900,
+        -1640,
+        -540,
+        -1400
+      ],
+      "parking": false,
+      "why": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
     }
   ],
   "grand": [

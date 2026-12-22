@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { clamp, lerp, hash, wrapPi, surfaceHeight, groundHeight, edgePoint, edgeY, edgesAround, nearestEdge, coverAt, COVER, FLAG } from './data.js';
 import { resolve, clearRay, addCircle } from './collide.js';
 import { look, similarity } from './people.js';
+import { Ragdoll } from './ragdoll.js';
+import { track } from './gait.js';
 import { Mesher } from './build3d.js';
 
 const EAT = new Set(['bar', 'restaurant', 'bakery']);
@@ -52,7 +54,7 @@ export class Crowd {
     if (this.list.length >= want * .85) this.warm = true;
     for (let i = this.list.length - 1; i >= 0; i--) {
       const p = this.list[i], D = Math.hypot(p.x - P.x, p.z - P.z); if (D > 150 || this.list.length > want + 6 && D > 45 && !this.visible(p.x, p.y, p.z)) { this.drop(i); continue; }
-      if (p.down > 0) { p.down -= dt; p.fall = lerp(p.fall, p.down > .8 ? 1 : 0, Math.min(1, dt * 6)); p.x += (p.kx || 0) * dt; p.z += (p.kz || 0) * dt; p.kx *= 1 - dt * 3; p.kz *= 1 - dt * 3; const r = { x: p.x, z: p.z }; resolve(r, .3, p.y, 1.6); p.x = r.x; p.z = r.z; p.y = surfaceHeight(this.W, p.x, p.z, p.y || 1e4); if (p.seat) this.release(p); continue; } p.fall = 0;
+      if (p.down > 0) { p.down -= dt; p.fall = lerp(p.fall, p.down > .8 ? 1 : 0, Math.min(1, dt * 6)); const R = p.rag ||= new Ragdoll(p.kx || 0, p.kz || 0, p.yaw, p.id); R.step(dt, (a, b) => { const r = { x: p.x + a, z: p.z + b }; resolve(r, .3, p.y, 1.6); p.x = r.x; p.z = r.z; }); p.v = p.av = 0; if (R.done) p.down = 0; else p.down = Math.max(p.down, .05); p.y = surfaceHeight(this.W, p.x, p.z, p.y || 1e4); if (p.seat) this.release(p); if (!p.down) { p.rag = null; p.fall = 0; } continue; } p.fall = 0; p.rag = null;
       for (const c of cars) { const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz); if (d > 11 || c.v < 1.5 || Math.abs((c.y ?? p.y) - p.y) > 2.5) continue; const f = dx * Math.sin(c.yaw) + dz * Math.cos(c.yaw), l = dx * Math.cos(c.yaw) - dz * Math.sin(c.yaw); if (c.player && f > -2.4 && f < 2.5 && Math.abs(l) < 1.15 && c.v > 2.5) { p.down = 3.4; p.kx = Math.sin(c.yaw) * c.v * .55; p.kz = Math.cos(c.yaw) * c.v * .55; c.onHit?.(p); break; } if (f > 0 && f < c.v * 1.1 + 2 && Math.abs(l) < 2) { p.flee = 1; p.fx = Math.cos(c.yaw) * (l > 0 ? 1 : -1); p.fz = -Math.sin(c.yaw) * (l > 0 ? 1 : -1); } }
       const face = (a, k = 6) => { p.yaw += wrapPi(a - p.yaw) * Math.min(1, dt * k); };
       if (p.flee > 0) { if (p.act !== 'walk') this.release(p); p.flee -= dt; p.v = lerp(p.v, 4.4, dt * 8); face(Math.atan2(p.fx, p.fz), 12); const r = { x: p.x + p.fx * p.v * dt, z: p.z + p.fz * p.v * dt }; resolve(r, .3, p.y, 1.6); p.x = r.x; p.z = r.z; }
@@ -73,13 +75,13 @@ export class Crowd {
         p.ox = p.x; p.oz = p.z; const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz), T = p.vt * (rain > .3 ? 1.5 : 1) * (p.buddy ? clamp(.4 + d, 0, 1.6) : 1); p.v = lerp(p.v, p.buddy && d < .15 ? p.buddy.v : T, Math.min(1, dt * 3)); if (d > .02) { const mv = Math.min(d, (p.v + Math.min(d, 2) * .5) * dt * 1.15), r = { x: p.x + dx / d * mv, z: p.z + dz / d * mv }; resolve(r, .22, p.y, 1.6); p.x = r.x; p.z = r.z; if (mv > dt * .12) { const ax = p.x - p.ox, az = p.z - p.oz; if (Math.hypot(ax, az) > dt * .12) face(Math.atan2(ax, az), 9); } }
         if (d > 7 && !p.buddy) { p.s -= p.dir * p.v * dt; p.stuck = (p.stuck || 0) + dt; if (p.stuck > 5 && !this.visible(p.x, p.y, p.z)) this.drop(i); else if (p.stuck > 9) { const n = nearestEdge(p.x, p.z, this.ok, 1); if (n) { p.e = n.e; p.s = n.s; p.stuck = 0; } } } else p.stuck = 0;
       }
-      p.y = surfaceHeight(this.W, p.x, p.z, p.y || 1e4); p.ph += p.v * dt / (.9 + p.v * .32);
+      p.y = surfaceHeight(this.W, p.x, p.z, p.y || 1e4); track(p, dt);
       if (p.dog) { const g = p.dog, tx = p.x + Math.sin(p.yaw) * .75 + Math.cos(p.yaw) * .55, tz = p.z + Math.cos(p.yaw) * .75 - Math.sin(p.yaw) * .55, dx = tx - g.x, dz = tz - g.z, d = Math.hypot(dx, dz); if (d > .08) { g.yaw += wrapPi(Math.atan2(dx, dz) - g.yaw) * Math.min(1, dt * 6); const m = Math.min(d, (p.v + d) * dt); g.x += dx / d * m; g.z += dz / d * m; } if (d > 5) { g.x = tx; g.z = tz; } }
     }
   }
   draw(R, t) {
     let nd = 0; const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), c = new THREE.Color(), L = this.lead.geometry.attributes.position; for (const p of this.list) {
-      const s = p.act === 'sit', k = s || p.act === 'stand' ? p.sub : '', drink = k === 'cup' ? Math.max(0, Math.sin((t + p.id * 3) * .5) - .55) * 2.2 : 0; R.add(p, p.L, { phase: p.ph, v: p.v, t: t + p.id, fall: p.fall, sit: s ? 1 : 0, talk: p.act === 'talk' || k === 'talk' || p.buddy?.act === 'talk' && p.v < .3, phone: k === 'phone', call: k === 'call', arms: k === 'arms', hips: k === 'hips', drink: k === 'cup' ? Math.max(.001, drink) : 0 });
+      const s = p.act === 'sit', k = s || p.act === 'stand' ? p.sub : '', drink = k === 'cup' ? Math.max(0, Math.sin((t + p.id * 3) * .5) - .55) * 2.2 : 0; R.add(p, p.L, { phase: p.ph, v: p.av || 0, t: t + p.id, ...(p.rag ? p.rag.pose() : null), sit: s ? 1 : 0, talk: p.act === 'talk' || k === 'talk' || p.buddy?.act === 'talk' && p.v < .3, phone: k === 'phone', call: k === 'call', arms: k === 'arms', hips: k === 'hips', drink: k === 'cup' ? Math.max(.001, drink) : 0 });
       if (p.dog && nd < 12) { const g = p.dog, y = surfaceHeight(this.W, g.x, g.z, p.y) + Math.abs(Math.sin(p.ph * 9)) * .02 * clamp(p.v, 0, 1); m.compose(V.set(g.x, y, g.z), q.setFromAxisAngle(up, g.yaw), S.set(g.k, g.k, g.k)); this.dog.setMatrixAt(nd, m); this.dog.setColorAt(nd, c.set(g.c)); const hx = p.x + Math.cos(p.yaw) * .24, hz = p.z - Math.sin(p.yaw) * .24; L.setXYZ(nd * 2, hx, p.y + .78 * p.L.k, hz); L.setXYZ(nd * 2 + 1, g.x + Math.sin(g.yaw) * .2, y + .45 * g.k, g.z + Math.cos(g.yaw) * .2); nd++; }
     }
     this.dog.count = nd; this.dog.instanceMatrix.needsUpdate = true; if (this.dog.instanceColor) this.dog.instanceColor.needsUpdate = true; L.needsUpdate = true; this.lead.geometry.setDrawRange(0, nd * 2);
