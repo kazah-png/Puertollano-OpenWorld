@@ -53,6 +53,27 @@ Same method for both builds, High preset at 18:00, turned the same way, shadow p
 
 It draws more: 15,000 trees more than 0.3.0, detailed car bodies and handmade places. Detailed trees now end at 180 m on High instead of 480 m. Start-up rose from 5 to 13 seconds on the test server, because streets are levelled and the placement rules run while loading. Frame time on the RTX 4060 has not been measured for this version.
 
+## Phase V: hitches
+
+Measured with `Tools/Validation/benchmark.mjs` on a build server without a graphics card: 2,400 steps per route, software rendering. The times are the game's own work per frame, without drawing. They compare builds; they are not the frame rate of a computer with a graphics card.
+
+"Before" is the last phase IV build, "now" the finished phase V build with all its new places.
+
+| Route | Longest step, before | now | Steps over 16 ms, before | now | Mean, before | now |
+|---|---|---|---|---|---|---|
+| Walking the Paseo | 95.8 ms | 18.6 ms | 12 | 5 | 2.63 ms | 2.83 ms |
+| Driving in the centre | 141.8 ms | 26.4 ms | 19 | 3 | 2.52 ms | 2.31 ms |
+| Driving in the north | 29 ms | 13.1 ms | 11 | 0 | 1.64 ms | 1.9 ms |
+| Driving to Argamasilla | 26.1 ms | 13.1 ms | 8 | 0 | 1.41 ms | 1.53 ms |
+
+JavaScript memory during the routes: 1320 to 1603 MB before, 961 to 1071 MB now. Shaders compiled after starting to play: 17 before, 5 now.
+
+What changed: city blocks, terrain and the drawn map are built in slices; shaders are prepared behind the loading screen; geometry leaves memory once it is on the graphics card; every landmark is its own part and is skipped with distance. The price is a longer start: 14.1 s before, 22.6 s now on that server.
+
+Draw calls and triangles are practically the same (1314 calls and 7.04 million triangles on the Paseo, 1288 and 6.71 before).
+
+Not measured: any of this on the reference computer (RTX 4060).
+
 ## Memory
 
 About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, read once during the systems test with software rendering at the low preset. Reducing it is pending: the city keeps every built tile in memory.

@@ -10,6 +10,10 @@
 | Handling | `node ../Tests/handling.mjs` | Steering, grip under throttle, presets, damage, fuel, collisions between masses; no browser |
 | Services | `node ../Tests/services.mjs` | Boarding, vehicles left behind, bailing out, fuel, repair by part, bus lines, fire and ambulance shifts, football, passage, character, key remapping, inspector, pedestrians’ heading |
 | Placement | `node ../Tests/placement.mjs` | Whole map: trees, lamps, signs, bays, stops, road surface, railway, bridges, fences, routes between the places named by the owner, street width. Writes `Data/Generated/placement_report.json` |
+| Phase V | `node ../Tests/phase5.mjs` | Defects reported more than once, phone, destination, boarding, stairs, falls, terraces, oncoming traffic, signs |
+| Places of phase V | `node ../Tests/landmarks.mjs` | Overrides, monuments, steps and ramps walked on foot, gates and hours, court, tobacconists, station, ambulance base, patrols |
+| Registries | `python ../Tools/Validation/registries.py` | References and shop fronts: fields, classes, dates; writes both pages |
+| Benchmark | `node ../Tools/Validation/benchmark.mjs` | Logic time per frame, draw calls and memory on four routes |
 | World | `python ../Tools/Validation/validate_world.py` | Geography against its sources |
 | Places | `python ../Tools/Validation/geography.py` | Landmark distances, premises, clearances, terrain patches; writes the dashboard |
 | Desktop | packaged program with `--smoke-test` | Picture, sound, saves |

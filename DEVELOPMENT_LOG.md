@@ -1,5 +1,24 @@
 # Development log
 
+## 2026-12-22, phase V
+
+- Defects the owner had reported more than once came first, each with a check that fails if it returns.
+- The phone gathers what was spread over panels. The backpack moved to B and Tab opens the phone.
+- Landmarks are split into parts with their own distance, so a street no longer draws the whole city's monuments.
+- Overrides grew: replaced buildings can bring their own outline, fountains can be added or marked, areas and single props corrected, ground eased.
+- Tobacconists come from the official list and are placed with the CartoCiudad geocoder.
+- The repository no longer carries files for coding assistants; working notes are in `CONTRIBUTING.md`.
+
+### Decisions
+
+- Real sculptures are protected works, so each monument has its silhouette and place but new figures.
+- The restaurant building of the lower Paseo was not placed: no source shows it.
+- Companies of the SEPES estate go on a board with their published plot. Only one could be tied to a building.
+- The refinery is dealt out by a seeded rule. It must not become a plan of the real one.
+- Opening hours of Las Pocitas are invented; the gates always let people out.
+- Train destinations are listed and switched off. Nothing is sold until trains run.
+
+
 ## 2026-12-22, phase IV
 
 - The disappearing car was a buffer limit: 120 instances per model, with the player's car added last. Buffers grow now, and vehicles left behind stay.

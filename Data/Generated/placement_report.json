@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T16:52:00.616Z",
+ "generated": "2026-12-22T17:14:05.171Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
@@ -1289,7 +1289,7 @@
    "z": 20,
    "fidelity": "PARTIALLY_RECONSTRUCTED",
    "note": {
-    "ridge": 12.95
+    "ridge": 13.606527319519227
    }
   },
   {
@@ -1345,7 +1345,7 @@
    }
   },
   {
-   "name": "Plaza Villareal",
+   "name": "Plaza Villarreal",
    "x": -180,
    "z": -114,
    "fidelity": "PARTIALLY_RECONSTRUCTED",
@@ -1765,7 +1765,7 @@
   "roundabouts": 49
  },
  "counts": {
-  "override": 100,
+  "override": 101,
   "false_bridge": 15,
   "stop_duplicate": 111,
   "stop_moved": 47,
@@ -3778,6 +3778,13 @@
   },
   {
    "kind": "override",
+   "id": "PASEO-CHURCH-ROUNDABOUT",
+   "x": -170,
+   "z": -745,
+   "what": "Owner report: sharp drops and vertical steps in the ground around the roundabout by the church (2763 points, up to 4.47 m)"
+  },
+  {
+   "kind": "override",
    "id": "FUENTE-LEONES",
    "x": 7.9,
    "z": 72,
@@ -4270,7 +4277,7 @@
      "z": 20,
      "fidelity": "PARTIALLY_RECONSTRUCTED",
      "note": {
-      "ridge": 12.95
+      "ridge": 13.606527319519227
      }
     },
     {
@@ -4326,7 +4333,7 @@
      }
     },
     {
-     "name": "Plaza Villareal",
+     "name": "Plaza Villarreal",
      "x": -180,
      "z": -114,
      "fidelity": "PARTIALLY_RECONSTRUCTED",

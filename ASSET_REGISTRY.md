@@ -43,3 +43,16 @@ Coordinates are EPSG:25830. Interior fidelity is listed in `Documentation/WorldD
 | Castillete Pozo Norte, museum | 404199, 4281448 | Generic headframe | Position accurate, shape approximated |
 | Monumento al Minero | 403898, 4283420 | Position marker | FICTIONALIZED shape |
 | Former cooling towers | 402105, 4282114 | Generic hyperboloids | Position accurate, shape approximated |
+
+## Phase V assets
+
+All made for this project, MIT. Nothing was imported.
+
+| Asset | Where | Note |
+|---|---|---|
+| Monuments, bandstand, fountains, letters, court, cemetery, station front, churches | `Prototype/src/landmarks5.js` | Sculptures are new works. The real bronzes and memorials belong to their authors and were not copied |
+| Shop fronts | `Prototype/src/facades.js` | Plain letters, no logos |
+| Police and ambulance liveries | `Prototype/src/carbody.js` | Invented; no crest or lettering of a real force |
+| Station, tobacconist, ambulance depot | `Prototype/src/rooms2.js` | Invented interiors |
+| Tobacconist goods | `Prototype/src/economy.js`, `items3d.js` | Invented brands, for adults, with a health warning and no benefit in the game |
+| Train at the platform | `Prototype/src/rooms2.js` | Generic unit without livery |

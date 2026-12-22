@@ -46,7 +46,7 @@
   {"id": "NEW-HOSPITAL", "at": [-421, -1946], "r": 62},
   {"id": "CHURCH-GRACIA", "at": [-149, -668], "r": 13},
   {"id": "CHURCH-SB", "at": [1113, 163], "r": 14},
-  {"id": "CONCHA-2", "at": [-27.8, -42], "r": 10},
+  {"id": "CONCHA-2", "at": [-27.8, -42], "r": 10}, {"id": "CONCHA-FRONT", "at": [-31, -54], "r": 10},
   {"id": "FLEMING", "at": [251.6, 93.8], "r": 5},
   {"id": "INDUSTRIAL", "at": [1978, 555], "r": 15.5},
   {"id": "REFINERY-MONUMENT", "at": [817, 220], "r": 9},

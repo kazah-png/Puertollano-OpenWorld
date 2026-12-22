@@ -46,6 +46,30 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P6 Character | Done: editor, body shape, heading | More clothes and hair |
 | P7 Checks | Done: whole-map suite and report | Desktop hardware |
 
+## Phase V: details of daily life
+
+| Priority | State | Missing |
+|---|---|---|
+| P0 Persistent defects | Done except one bank by the church roundabout | Frame time on a desktop graphics card |
+| P1 Phone, destination, boarding, stairs, traffic, terraces, falls | Done | Feel to be judged by players |
+| P2 Station, Las Pocitas, hospital, police, shop fronts | Partial | Photographs; fronts beyond the first 24 |
+| P3 Police, ambulances, tobacconists, neighbourhood park | Done | More kinds of incident |
+| P4 Monuments and squares | Done for 14 places, 8 of them partial | Photographs listed in the reference registry |
+| P5 Preparation for later updates | Destinations at the station, stage and court prepared in data | See below |
+| P6 Checks and release | Done | |
+
+## Later updates
+
+None of this can be played yet.
+
+| Update | Planned | What exists today |
+|---|---|---|
+| Region | More towns, trains between stations, regional roads, more bus lines | A list of six destinations at the ticket office, all switched off |
+| Football | Invented Calvo Sotelo matches, crowds in the stands, events | Stadium, ball and kick; no match |
+| Culture | Concerts at the Concha de la Música, local festivities, events at the Recinto Ferial | The stage can be climbed; nothing is performed |
+| Phone | More apps, invented contacts, more job tools, better photography, more shops | Eleven apps. The planned ones appear as plain text in Settings, not as icons |
+| Las Pocitas | Informal football with other people | Court, goals and collisions |
+
 Photographs needed: `Documentation/WorldDesign/SOLICITUD_FOTOS.md`.
 
 Defects: `Documentation/TechnicalDesign/DEFECT_REGISTER.md`.
@@ -54,6 +78,6 @@ Defects: `Documentation/TechnicalDesign/DEFECT_REGISTER.md`.
 
 1. Play the Windows build on several desktop computers; measure driving at speed and reduce memory use.
 2. Install Unreal Engine, compile `Game/`, import the landscape and run `APtoCityBuilder` with the cadastral `city.bin`.
-3. Own photographs of twenty facades on the Paseo and of public interiors, with permission where needed.
+3. Own photographs of twenty facades on the Paseo, starting with Mesón La Venta and Mercadona, and of the places marked REFERENCE_REQUIRED.
 4. Campaign act 2: Tote Laguna's delivery outfit, reusing the courier system.
 5. PNOA LiDAR heights for blocks above four storeys.

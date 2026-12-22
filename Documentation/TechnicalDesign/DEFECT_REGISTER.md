@@ -1,3 +1,55 @@
+# Defect register, phase V
+
+Third audit, from the owner's report of 22 December 2026. The words mean the same as below. Suites: `phase5` and `landmarks` in `Tests/`. A place marked partial has its evidence and its gaps in the [reference registry](../WorldDesign/REFERENCE_REGISTRY.md).
+
+| ID | Defect | Where | Subsystem | Severity | Root cause | Correction | State | Verification |
+|---|---|---|---|---|---|---|---|---|
+| P5-01 | False bridge near Calle Ancha | -540, -240 | Infrastructure | HIGH | The source profile left a deck wherever a street stood slightly above the sampled ground | Decks kept only where something passes under or beside them | Resolved | phase5: no bridge on the continuous street; every street deck has something under it |
+| P5-02 | Parking at Fernando el Santo came back | -560, -1500 | Parking | HIGH | Earlier fixes named one street; most bays belonged to Calle Prolongación Fernando el Santo | No parking on both streets near the junction | Resolved | phase5: no bay and no parked car |
+| P5-03 | Destination could not be removed | Map, phone | Interface | HIGH | No action to clear it | Button on the map and phone, Supr on the map; reaching it clears it | Resolved | phase5: waypoint checks |
+| P5-04 | English gear letters in Spanish | Vehicle panel | Localisation | LOW | Fixed letters | Names follow the language | Resolved | phase5: gears |
+| P5-05 | People walk on the spot | Interiors, crowd | NPC | HIGH | Animation used the wanted speed, not the ground covered | Phase and speed come from the distance moved | Resolved | phase5: nobody walks on the spot |
+| P5-06 | Getting into the car looks wrong | Everywhere | Character | MEDIUM | Body jumped to the seat | Approach to the handle, hinge, step in | Resolved; feel to be judged by players | phase5: boarding |
+| P5-07 | Slow on stairs | Stairs | Character | HIGH | Slope measured against a body lagging behind the ground | Measured between ground samples | Resolved | phase5: stairs at running speed |
+| P5-08 | Things standing on the road | Whole map | Infrastructure | HIGH | Posts and a cover slab left over by other rules | Whole-map sweep; slab lowered under the road | Resolved | phase5 and placement: carriageways |
+| P5-09 | Traffic drives into the player head-on | Streets | Traffic | HIGH | Drivers only looked at their own lane | Brake first, move over if there is free road | Resolved | phase5: oncoming car |
+| P5-10 | Terrace tables and chairs fixed | Terraces | Physics | LOW | Static models | Loose bodies that fall, slide and return | Resolved | phase5: terraces |
+| P5-11 | Falls look stiff | Everywhere | Character | MEDIUM | Two poses | Falling body with joints that settles and gets up | Resolved | phase5: falls |
+| P5-12 | Round signs drawn as octagons | Whole map | Traffic | MEDIUM | One shape for all signs | True outline for each family | Resolved | phase5: sign shapes |
+| P5-13 | Ground breaks at the stadium exit | 1592, 555 | Terrain | HIGH | Levelled disc ended abruptly at the streets | Eased over nine metres | Resolved | phase5: leaving the stadium |
+| P5-14 | Stutter while moving | Whole map | Performance | HIGH | Blocks, terrain and map built in one frame; shaders compiled on first sight | Work split in slices, shaders prepared at start | Improved; not measured on a desktop graphics card | `Tools/Validation/benchmark.mjs` |
+| P5-15 | Station far smaller than the building | -384, -422 | Interiors | HIGH | 15 x 9 m room | 58 x 36 m hall with platform | Resolved; layout invented | landmarks: station |
+| P5-16 | Fountain by the obelisk without its jets | -163, -618 | Missing content | HIGH | Flagged as a pond | Raised trough and 18 jets | Resolved | landmarks: fountains |
+| P5-17 | Las Pocitas open and flat | -462, -1439 | Geographic fidelity | HIGH | Lawn and paths only | Wall, five gates with hours, court, fountain | Partial: wall and hours need a photograph | landmarks: gates, court |
+| P5-18 | New hospital as one long wall | -421, -1946 | Geographic fidelity | MEDIUM | Two plain blocks | 19 bays, atrium, courtyards | Partial: finish assumed | Visual |
+| P5-19 | Emergency canopy crooked | -263, -2085 | Geographic fidelity | MEDIUM | Placed by angle, not by wall | Fixed to the wall; heliport deck redrawn | Resolved | Visual |
+| P5-20 | National Police without its shape | -505, -2036 | Geographic fidelity | MEDIUM | One low block | Two bars, portal, court; windows and flags kept | Partial: front not seen | Visual |
+| P5-21 | No red letters | 38, -2151 and 59, 2 | Missing content | HIGH | Not in open data | Both sets built | Market: resolved. Entrance: REFERENCE_REQUIRED | landmarks: parts |
+| P5-22 | Antonio Rivilla as a basketball hall | 375, -1892 | Interiors | MEDIUM | Generic court | Futsal court with goals and nets | Resolved | phase5: futsal hall |
+| P5-23 | No tobacconists | 19 addresses | Missing content | MEDIUM | Filed as book shops | Official list, own front and interior | Resolved | landmarks: tobacconists |
+| P5-24 | Sharp ground around the church roundabout | -170, -745 | Terrain | MEDIUM | Roads cut into slopes on a coarse grid | Gradient limit and smoothing | Partial: one paved bank should be a wall | landmarks: ground |
+| P5-25 | Bandstand turned the wrong way and small | -28, -42 | Geographic fidelity | HIGH | Orientation guessed | Rebuilt at size, facing north | Resolved | landmarks: bandstand |
+| P5-26 | Lions too simple | 8, 72 | Geographic fidelity | MEDIUM | Few shapes | New lions, bowl and water | Resolved | Visual; landmarks: fountains |
+| P5-27 | Doctor Fleming without bust | 252, 94 | Missing content | MEDIUM | Generic centrepiece | Pillar, letters, bust | Resolved | Visual |
+| P5-28 | Barataria without ramp | 238, 144 | Missing content | MEDIUM | Not in open data | 23 m ramp to the first floor | Partial: place inferred | landmarks: ramp |
+| P5-29 | Salesianos without steps or church | 701, 20 | Geographic fidelity | MEDIUM | Flat box | Nave, porch, steps, ramp, cross | Partial: front composition is ours | landmarks: steps and ramp |
+| P5-30 | Industrial monument generic | 1979, 553 | Geographic fidelity | MEDIUM | Placeholder block | Loader seen from above | Partial: needs a photograph | Visual |
+| P5-31 | Refinery empty | 4437, 1950 | Atmosphere | LOW | 46 scattered shapes | 51 fenced, invented compounds | Resolved | Visual |
+| P5-32 | No police in the streets | City | NPC | MEDIUM | Only in a chase | Cars, pairs and incidents, with limits | Resolved | landmarks: patrols, incident |
+| P5-33 | Shop signs hung a storey too high on slopes; neighbours overlapped | Sloping streets | Commerce | LOW | Height taken from the building, not from the pavement | Pavement level; width by distance to the next door | Resolved | landmarks: signs |
+
+## Still open after phase V
+
+| Item | What is missing |
+|---|---|
+| Building of the lower Paseo with a hamburger restaurant | Not found in any source; nothing placed |
+| Fronts of Mesón La Venta and Mercadona | Own recipes by trade; not compared with photographs |
+| Entrance letters, ambulance building, industrial monument, wall of Las Pocitas | Photograph |
+| Paved bank between the lower street and the Paseo by the church | Retaining wall |
+| Frame time with a desktop graphics card | Measurement on the reference computer |
+| Walls and lights of the Calle Ancha underpass | Photograph of both mouths |
+| 57 short steps on tracks and joints | Listed in the placement report |
+
 # Defect register, phase IV
 
 Second audit, from the owner's report on version 0.3. "Resolved" means the named check passes on the current build. "Visual" means looked at in captures, with no automatic check. Coordinates are game metres (east, south). `placement`, `services`, `world` and `handling` are files in `Tests/`.

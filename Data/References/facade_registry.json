@@ -1,0 +1,389 @@
+{
+ "about": "Premises with a front of their own. \"position\" says how sure the place is, \"front\" how close the look is. Recipes live in Prototype/src/facades.js and are applied when the game loads, so a new world package keeps them.",
+ "premises": [
+  {
+   "id": "MESON-LA-VENTA",
+   "name": "Mesón La Venta",
+   "at": [
+    -153.6,
+    -306.1
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PARTIALLY_RECONSTRUCTED",
+   "recipe": "meson",
+   "known": "Position and name: Overture Maps. Tavern of traditional food",
+   "missing": "Real materials, door, windows and sign",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "MERCADONA-PASEO",
+   "name": "Mercadona, Paseo",
+   "at": [
+    -155.5,
+    -320.2
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PARTIALLY_RECONSTRUCTED",
+   "recipe": "market",
+   "known": "Position and name: OpenStreetMap and Overture Maps",
+   "missing": "Width of the front, number of doors, sign",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "MERCADONA-MAYO",
+   "name": "Mercadona, Avenida Primero de Mayo",
+   "at": [
+    345.9,
+    138.1
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PARTIALLY_RECONSTRUCTED",
+   "recipe": "market",
+   "known": "Position and name: OpenStreetMap and Overture Maps",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "MERCADONA-ASDRUBAL",
+   "name": "Mercadona, Calle Asdrúbal",
+   "at": [
+    -97.2,
+    615.1
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PARTIALLY_RECONSTRUCTED",
+   "recipe": "market",
+   "known": "Position and name: open data and a public directory",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "MERCADONA-NORTE",
+   "name": "Mercadona, north",
+   "at": [
+    564.3,
+    -1724.6
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PARTIALLY_RECONSTRUCTED",
+   "recipe": "market",
+   "known": "Position and name: OpenStreetMap",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130155",
+   "name": "Estanco, Calle Aduana, 7",
+   "at": [
+    -236.6,
+    85.6
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130155; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130156",
+   "name": "Estanco, Paseo San Gregorio, 67",
+   "at": [
+    -158.8,
+    -348.6
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130156; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130157",
+   "name": "Estanco, Avenida Primero de Mayo, 41",
+   "at": [
+    325.0,
+    132.2
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130157; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130159",
+   "name": "Estanco, Calle Calveros, 29",
+   "at": [
+    -396.2,
+    390.0
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130159; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130160",
+   "name": "Estanco, Calle Olivo, 36",
+   "at": [
+    -88.5,
+    425.4
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130160; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130161",
+   "name": "Estanco, Paseo San Gregorio, 13",
+   "at": [
+    -52.7,
+    -7.3
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130161; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130162",
+   "name": "Estanco, Paseo San Gregorio, 91",
+   "at": [
+    -185.7,
+    -546.8
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130162; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130163",
+   "name": "Estanco, Avenida Primero de Mayo, 96",
+   "at": [
+    676.3,
+    217.1
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130163; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130165",
+   "name": "Estanco, Avenida Ciudad Real, 11",
+   "at": [
+    31.8,
+    -1140.9
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130165; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130166",
+   "name": "Estanco, Calle Juan Bravo, 11",
+   "at": [
+    19.3,
+    213.5
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130166; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130167",
+   "name": "Estanco, Carretera de Almodóvar, 17",
+   "at": [
+    -260.0,
+    -1045.7
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130167; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130168",
+   "name": "Estanco, Calle Menéndez Pelayo, 16",
+   "at": [
+    319.9,
+    24.7
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130168; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130169",
+   "name": "Estanco, Calle Cruces, 30",
+   "at": [
+    -353.3,
+    -189.2
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130169; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130170",
+   "name": "Estanco, Calle Gran Capitán, 18",
+   "at": [
+    137.1,
+    376.5
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130170; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130171",
+   "name": "Estanco, Calle Asdrúbal, 40",
+   "at": [
+    -149.5,
+    817.3
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130171; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130172",
+   "name": "Estanco, Paseo San Gregorio, 28",
+   "at": [
+    -14.0,
+    -153.4
+   ],
+   "position": "REFERENCE_BASED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130172; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130173",
+   "name": "Estanco, Calle Vélez, 4",
+   "at": [
+    -138.5,
+    -97.9
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130173; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130065",
+   "name": "Estanco, Calle Enrique Ferrándiz, 16",
+   "at": [
+    2431.8,
+    -4368.3
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130065; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  },
+  {
+   "id": "ESTANCO-130066",
+   "name": "Estanco, Calle José María Roales, 1",
+   "at": [
+    2559.5,
+    -4389.5
+   ],
+   "position": "VERIFIED",
+   "front": "PROCEDURAL_APPROXIMATION",
+   "recipe": "tobacco",
+   "known": "Official list of the Comisionado para el Mercado de Tabacos, code 130066; CartoCiudad position",
+   "missing": "Real front",
+   "seen": "2026-12-22",
+   "lettering": "Plain letters. No logo, trade dress drawing or photograph",
+   "interior": "FICTIONAL_INTERIOR"
+  }
+ ]
+}

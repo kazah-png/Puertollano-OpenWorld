@@ -8,13 +8,20 @@ First public build. It is an alpha: expect errors, missing details and changes t
 
 - Puertollano and the road to Argamasilla de Calatrava at 1:1 scale, from open data.
 - Levelled streets, smooth roundabouts, continuous railway in its cuttings, the red bridge and the viaduct behind the Paseo as single structures.
-- Own models: churches of Gracia and Santa Bárbara, stadium, hospital roof and porch, new hospital, bandstand, floral clock with working hands, obelisk and lion fountains.
+- Own models: churches of Gracia, Santa Bárbara and María Auxiliadora, stadium, hospital with its heliport, new hospital, National Police, Concha de la Música, floral clock with working hands, fountains of the obelisk, the lions and the long basin with its jets, Doctor Fleming, refinery and work memorials, cemetery.
+- Red PUERTOLLANO letters by the market and at the north entrance.
+- Las Pocitas behind its wall, with gates that close at night, a football court and the round fountain.
+- Petrochemical skyline with invented compounds behind a generic fence.
 - Trees where the aerial photograph shows them, varied fences, signs by junction, 134 bus stops with their names, park lamps.
-- 448 shops, bars and services, most with their real public name; interiors are invented.
+- 465 shops, bars and services, most with their real public name; interiors are invented. Nineteen tobacconists stand at the addresses of the official list and sell invented brands.
+- A station hall in scale with the building, with a platform behind it. Trains do not run yet.
 
 **Game**
 
 - New driving: three presets, damage by part, fuel and petrol stations, door animation, jumping out of a moving car.
+- Phone with eleven apps: backpack, map, people, messages, bank, jobs, homes, vehicles, buses, camera and settings. The destination on the map can be removed.
+- Police cars, officers on foot in pairs and roadside incidents, with invented routes; an ambulance base.
+- People walk at the pace they move, bodies fall with joints, terrace furniture can be knocked over, stairs are climbed at full speed, and drivers brake or move over when you come at them.
 - Character editor, a man by default. Keys can be changed.
 - Three bus lines you can ride, fire and ambulance shifts, sports halls, pools and football at the stadium.
 - Walking, traffic, pedestrians, map with GPS, day, night and rain, missions, jobs, police career, homes, seven radio stations with original music.
@@ -23,7 +30,8 @@ First public build. It is an alpha: expect errors, missing details and changes t
 **Known problems**
 
 - 57 short steps remain on steep tracks and road joints.
-- Fire station, police building, petrol canopies and Pilancón are our own design until photographs arrive.
+- Fire station, police front, petrol canopies, Pilancón, the entrance letters, the wall of Las Pocitas and the industrial monument are our own design until photographs arrive.
+- Shop fronts follow the trade, not the real front.
 - The position of the Pasaje del Bosque and of the Calle Los Navarros bazaar is not confirmed. Barrio Moderno could not be located.
 - Bus routes are approximate and their timetable is invented.
 - It has not been timed on a desktop graphics card, and the Windows build has only been tested on Windows Server.

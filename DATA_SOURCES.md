@@ -18,6 +18,14 @@ Working CRS: ETRS89 / UTM zone 30N (EPSG:25830). World origin: Fuente Agria, E 4
 
 `Data/Generated/sites.json` (OpenStreetMap, ODbL 1.0) and `vegetation.json` (derived from PNOA) come from `Tools/GIS/extract_sites.py` and `vegetation.py`. `Data/Overrides/overrides.json` holds the corrections made by hand.
 
+## Added in phase V
+
+| Source | Used for | Licence |
+|---|---|---|
+| Comisionado para el Mercado de Tabacos, list of tobacconists (hacienda.gob.es) | Addresses of 19 shops | Public information; facts only |
+| CartoCiudad geocoder, Instituto Geográfico Nacional | Position of those addresses, official name of Plaza Villarreal | CC BY 4.0 scne.es |
+| PNOA orthophoto | Outlines and sizes of monuments, courts, ramps and roofs, measured by eye | CC BY 4.0 scne.es |
+
 ## Personal data
 
 The cadastral extract carries no owner, address or cadastral reference. Shop entries hold trade names only: no owner, telephone or review. Homes for sale in the game are invented and shown by street name only.

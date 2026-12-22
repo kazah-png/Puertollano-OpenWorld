@@ -1,0 +1,781 @@
+{
+ "about": "What each important place is based on. \"sources\" were looked at on the given day; no picture, texture or model was copied from them. Coordinates are game metres.",
+ "classes": [
+  "VERIFIED",
+  "REFERENCE_BASED",
+  "PARTIALLY_RECONSTRUCTED",
+  "PROCEDURAL_APPROXIMATION",
+  "FICTIONAL_INTERIOR",
+  "REFERENCE_REQUIRED"
+ ],
+ "places": [
+  {
+   "id": "STATION",
+   "name": "Estación de Puertollano",
+   "at": [
+    -384,
+    -422
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Public descriptions of the passenger services",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Tall exposed-brick hall between two lower wings, about 110 m long; white shelters on the platforms",
+   "status": "Outside portal and name added; interior rebuilt as a 58 x 36 m hall with ticket windows, waiting area, cafe, kiosk and platform",
+   "gaps": "The interior is FICTIONAL_INTERIOR: only its size and mix of public spaces follow the building",
+   "photo": "Main front from the square, and the hall if photography is allowed",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "CONCHA",
+   "name": "Concha de la Música",
+   "at": [
+    -27.8,
+    -41.8
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Public photographs of the Paseo",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Round stone drum with a door, round stage with a steel railing, eight floating steps to the north, timber-lined roof on three green columns",
+   "status": "Rebuilt at true size and turned to face north; the stage can be climbed",
+   "gaps": "Heights estimated against people in the photographs",
+   "photo": "Side view with a person beside it",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "LEONES",
+   "name": "Fuente de los Leones",
+   "at": [
+    7.9,
+    72
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Municipal map of sculptures and fountains, mapas.puertollano.es (looked at, not copied)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Four life-size bronze lions lying on a round step, wide overflowing bowl, bell of water",
+   "status": "Lions, bowl and water modelled; new sculptures, not a copy of the bronzes",
+   "gaps": "Pose and mane simplified",
+   "photo": "One lion from the side, at its height",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "ALARGADA",
+   "name": "Fuente Alargada, beside the obelisk",
+   "at": [
+    -162.7,
+    -618.4
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Raised granite trough of about 20 x 4.5 m in the middle of a blue pool, line of tall jets, curved pergola of stone columns",
+   "status": "Eighteen central jets, overflow, night light and pergola added",
+   "gaps": "Jet height is an estimate; number of jets counted on one photograph",
+   "photo": "The fountain running",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "OBELISCO",
+   "name": "Fuente del Obelisco",
+   "at": [
+    -160.8,
+    -576
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Obelisk on a plinth in a round basin",
+   "status": "Kept as it was",
+   "gaps": "",
+   "photo": null,
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "FLEMING",
+   "name": "Monumento al Doctor Fleming",
+   "at": [
+    251.6,
+    93.8
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Public photograph on Komoot (looked at, not copied)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Tapered granite pillar with bronze letters in a round basin, dark bust on top",
+   "status": "Pillar, letters, bust and jets added; the bust is a new portrait",
+   "gaps": "Which face carries each word is assumed",
+   "photo": "The four faces of the pillar",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "MARKET-LETTERS",
+   "name": "Letras de Puertollano, market square",
+   "at": [
+    59.4,
+    1.8
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Municipal map of sculptures and fountains, mapas.puertollano.es (looked at, not copied)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Red tubular letters with a heart for the O, in a slight arc on faceted red benches",
+   "status": "Built where the aerial photograph shows a red arc about 12 m long",
+   "gaps": "Height estimated",
+   "photo": "Front view with a person",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "GATE-LETTERS",
+   "name": "Letras de Puertollano, north entrance",
+   "at": [
+    38.6,
+    -2151.3
+   ],
+   "class": "REFERENCE_REQUIRED",
+   "sources": [
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Red letters described by the owner near Avenida 8 de Marzo",
+   "status": "Built from the description on the open north side of the roundabout, facing the traffic that arrives from Ciudad Real",
+   "gaps": "No public photograph found. Wording, size, support and exact place are not confirmed",
+   "photo": "The letters from the road and from the side",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "VILLARREAL",
+   "name": "Plaza Villarreal",
+   "at": [
+    -180,
+    -114
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "CartoCiudad address geocoder, IGN (CC BY 4.0)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Small paved widening where four streets meet, with a white awning",
+   "status": "Paving, awning, planters and benches; no monument invented",
+   "gaps": "Furniture is generic",
+   "photo": "General view",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "GRACIA-ROUNDABOUT",
+   "name": "Ground around the church roundabout",
+   "at": [
+    -170,
+    -745
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "MDT05 terrain, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Open junction under the railway viaduct",
+   "status": "Slopes between roads, paths and tracks limited and smoothed; a hanging lane lowered",
+   "gaps": "Paved bank between the lower street and the Paseo should be a wall",
+   "photo": "The bank beside the parked cars",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "POCITAS",
+   "name": "Parque de las Pocitas",
+   "at": [
+    -462,
+    -1439
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Walled park with gates on the paths",
+   "status": "Wall with railing, five gates that open from 8:00 to 22:00 (invented hours), court and fountain",
+   "gaps": "Wall material and real opening hours not confirmed",
+   "photo": "Wall and main gate from the avenue",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "POCITAS-COURT",
+   "name": "Las Pocitas football court",
+   "at": [
+    -324,
+    -1373
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Green court of about 26 x 17 m",
+   "status": "Surface, lines, goals with nets, fence, lights and benches",
+   "gaps": "Markings follow the usual pattern, not a survey",
+   "photo": "The court from the gate",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "POCITAS-FOUNTAIN",
+   "name": "Las Pocitas central fountain",
+   "at": [
+    -373.8,
+    -1375.5
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Round basin 10 m across in a paved circle",
+   "status": "Basin at its measured size with a two-bowl centre and jets",
+   "gaps": "Centrepiece is our own: the photograph shows only a small object",
+   "photo": "The fountain close up",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "HOSPITAL-NEW",
+   "name": "New hospital",
+   "at": [
+    -421,
+    -1946
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Regional government press notes",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Round atrium, long white roofs and courtyards",
+   "status": "Fronts broken into 19 bays of different depth, height and finish; atrium and entrance in place",
+   "gaps": "Panels, colours and windows are an assumption",
+   "photo": "The four sides from the street",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "HOSPITAL-HELIPORT",
+   "name": "Santa Bárbara hospital: heliport and emergency canopy",
+   "at": [
+    -270.6,
+    -2080.5
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Wikimedia Commons photographs, CC BY-SA 4.0 (looked at)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Octagonal deck about 35 m across over the emergency wing",
+   "status": "Deck redrawn on the outline of the photograph; canopy now parallel to the wall and resting on it",
+   "gaps": "Column positions assumed",
+   "photo": "Emergency entrance from the public pavement",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "POLICE-NATIONAL",
+   "name": "Policía Nacional",
+   "at": [
+    -505,
+    -2036
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Two parallel bars with a gap and an entrance court towards the avenue",
+   "status": "Outline, heights, portal and flags; windows kept",
+   "gaps": "Colours and front not seen in any photograph. FICTIONAL_INTERIOR",
+   "photo": "Public front from the opposite pavement only",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "AMBULANCE",
+   "name": "Ambulance base near Calle Ana María Matute",
+   "at": [
+    -306,
+    -2287
+   ],
+   "class": "REFERENCE_REQUIRED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "White-roofed building with a yard",
+   "status": "Fictional depot in that building; ambulance shifts can start there",
+   "gaps": "No public source confirms the use of the building",
+   "photo": "Public front of the building",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "BONINO",
+   "name": "Park beside Calle Emma Bonino",
+   "at": [
+    -161,
+    -2206
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Small square with a sand playground",
+   "status": "Swings, slide, seesaw, spring rockers and benches",
+   "gaps": "Equipment is generic",
+   "photo": "General view",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "RIVILLA",
+   "name": "Pabellón Antonio Rivilla",
+   "at": [
+    375,
+    -1892
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Wikimedia Commons, PuertollanoPabellonDeportes.jpg",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Sports hall used for futsal",
+   "status": "40 x 20 m futsal court, goals with nets, stand and scoreboard",
+   "gaps": "FICTIONAL_INTERIOR in its details",
+   "photo": "Interior on a public match day, if allowed",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "BARATARIA",
+   "name": "Centro de Salud Barataria",
+   "at": [
+    238,
+    144
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "L-shaped building with a yard and a narrow walled strip along the inner front",
+   "status": "Ramp of 23 m that climbs 2.7 m to the first floor; it can be walked",
+   "gaps": "Place of the ramp read from that strip, not from a photograph",
+   "photo": "The ramp from the street",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "SALESIANOS",
+   "name": "Parroquia de María Auxiliadora, Salesianos",
+   "at": [
+    701,
+    20
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Long nave with a tiled roof, gable to the square, raised porch and a ramp that doubles back",
+   "status": "Nave, porch, steps, ramp, bell opening and cross",
+   "gaps": "Front composition is our own",
+   "photo": "The church front from the square",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "REFINERY-MONUMENT",
+   "name": "Monumento a la Refinería",
+   "at": [
+    817,
+    220
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "Municipal map of sculptures and fountains, mapas.puertollano.es (looked at, not copied)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Silver column of about 13 m beside a green steel frame with vessels and pipes",
+   "status": "Modelled with hedge, kerb and lights",
+   "gaps": "Pipework simplified",
+   "photo": "The monument from two sides",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "WORK-MEMORIAL",
+   "name": "Monumento a los Caídos en el Trabajo",
+   "at": [
+    1084,
+    269
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Municipal map of sculptures and fountains, mapas.puertollano.es (looked at, not copied)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Two tall stone leaves with a thin cross, a white figure and two mourning figures",
+   "status": "Modelled with new, plain figures",
+   "gaps": "Figures simplified on purpose",
+   "photo": "Front view",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "SANTA-BARBARA",
+   "name": "Parroquia de Santa Bárbara and its square",
+   "at": [
+    1113,
+    163
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Wikimedia Commons photographs",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "White walls, brick piers, curved bell gable",
+   "status": "Church from phase IV; memorial and basin added before it",
+   "gaps": "Paving of the square is generic",
+   "photo": null,
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "INDUSTRIAL",
+   "name": "Monumento Industrial",
+   "at": [
+    1978.6,
+    552.6
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "High white cabin crossed by a long inclined boom, grey machinery at the foot",
+   "status": "Drawn as a retired coal loader with wagons",
+   "gaps": "Only seen from above: the kind of machine is a guess",
+   "photo": "The monument from the pavement",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "CEMETERY",
+   "name": "Cementerio municipal",
+   "at": [
+    2341,
+    744
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Walled rectangle with rows of cypress",
+   "status": "Wall, gate, paths, niches and plain stones. No name or record of any person",
+   "gaps": "Gate is our own",
+   "photo": "The public gate from the car park",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "STADIUM",
+   "name": "Estadio Ciudad de Puertollano",
+   "at": [
+    1592,
+    555
+   ],
+   "class": "PARTIALLY_RECONSTRUCTED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "PNOA aerial photograph, IGN (CC BY 4.0 scne.es)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Pitch, four stands, one covered",
+   "status": "Kept; ground eased at the exits, nets added to the goals",
+   "gaps": "",
+   "photo": "Covered stand and gates",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "SEPES",
+   "name": "Polígono SEPES",
+   "at": [
+    2684,
+    772
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "Overture Maps (CDLA-Permissive 2.0)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Business directories with plot numbers",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Industrial estate with numbered plots",
+   "status": "Name on the one unit with a published position; other companies on a directory board with their plot",
+   "gaps": "No source ties plot numbers to buildings of the map",
+   "photo": "Signs of the units, from the street",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "REFINERY",
+   "name": "Petrochemical complex",
+   "at": [
+    4437,
+    1950
+   ],
+   "class": "PROCEDURAL_APPROXIMATION",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Industrial skyline east of the city",
+   "status": "51 invented compounds with tanks, columns, spheres and stacks, fenced and closed",
+   "gaps": "Nothing inside follows the real plant, on purpose",
+   "photo": null,
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "CALLE-ANCHA",
+   "name": "Calle Ancha underpass",
+   "at": [
+    -440,
+    -215
+   ],
+   "class": "REFERENCE_BASED",
+   "sources": [
+    {
+     "what": "OpenStreetMap (ODbL)",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Street under the railway",
+   "status": "False 74 m deck removed; clearances kept",
+   "gaps": "Finish of walls and ceiling",
+   "photo": "Both mouths of the tunnel",
+   "licence": "Original geometry, MIT"
+  },
+  {
+   "id": "BURGER-KING",
+   "name": "Building of the lower Paseo with a hamburger restaurant",
+   "at": [
+    0,
+    100
+   ],
+   "class": "REFERENCE_REQUIRED",
+   "sources": [
+    {
+     "what": "Owner report, December 2026",
+     "seen": "2026-12-22"
+    },
+    {
+     "what": "Two public listings",
+     "seen": "2026-12-22"
+    }
+   ],
+   "look": "Not identified",
+   "status": "Nothing placed. Public listings only give a restaurant on the Argamasilla road (Calle Cañada Real, 46)",
+   "gaps": "The building on the Paseo has not been found in any source",
+   "photo": "The building, or its street number",
+   "licence": "Original geometry, MIT"
+  }
+ ]
+}

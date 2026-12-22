@@ -27,6 +27,12 @@ Fictional pacing, unrelated to any real force. A witnessed offence raises heat f
 
 Arrests are abstract: reach the suspect and confirm.
 
+## Everyday police and ambulances
+
+A patrol car joins the traffic now and then, two officers may walk past, and a broken-down car may be attended at the roadside. Never more than one of each near the player. Which force appears is a rule of the game: local or national police in the city, Civil Guard mostly in villages and on open roads. Frequencies and routes are drawn by chance and mean nothing about the real forces. Officers in sight count as witnesses. Talking to them and helping at an incident is free and adds standing.
+
+Ambulances drive by, sometimes on a call. Shifts can start at the hospital or at the invented base near Calle Ana María Matute.
+
 ## Jobs
 
 | Job | Where | Loop | Pay |

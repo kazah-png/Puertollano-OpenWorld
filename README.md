@@ -29,15 +29,18 @@ All pictures are captures of the running game.
 | ![Paseo de San Gregorio](Documentation/Screenshots/paseo.jpg) Paseo de San Gregorio at six in the evening | ![Railway bridge over the N-420](Documentation/Screenshots/underpass.jpg) Railway bridges over the N-420, radio on |
 | ![Station platform](Documentation/Screenshots/station.jpg) Station platform | ![Map](Documentation/Screenshots/map.jpg) Map with legend and filters |
 | ![Red bridge over the railway](Documentation/Screenshots/red_bridge.jpg) Red bridge over the railway | ![Church of Santa Bárbara](Documentation/Screenshots/santa_barbara.jpg) Church of Santa Bárbara |
-| ![Inventory](Documentation/Screenshots/inventory.jpg) Backpack | ![Decoration mode](Documentation/Screenshots/decoration.jpg) Decoration mode |
+| ![Concha de la Música](Documentation/Screenshots/concha.jpg) Concha de la Música | ![Lion fountain](Documentation/Screenshots/leones.jpg) Fuente de los Leones |
+| ![Las Pocitas](Documentation/Screenshots/pocitas.jpg) Las Pocitas | ![Phone](Documentation/Screenshots/phone.jpg) Phone |
+| ![Red letters](Documentation/Screenshots/letters.jpg) Red letters at the north entrance | ![Inventory](Documentation/Screenshots/inventory.jpg) Backpack |
 
 ## What is in it
 
 - 15,991 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
-- 447 shops, bars and services under their real public name and at a sourced position, all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
-- Own models of the churches of Gracia and Santa Bárbara, the stadium, the hospital and the fountains of the Paseo. [How sure we are of each place](Documentation/WorldDesign/PLACES_FIDELITY.md).
+- 465 shops, bars and services at a sourced position, nearly all under their real public name, and all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
+- Own models of three churches, the stadium, both hospitals, the Concha de la Música, the fountains of the Paseo, Las Pocitas, the red PUERTOLLANO letters and several monuments. [What each one is based on, and what is still wrong](Documentation/WorldDesign/REFERENCE_REGISTRY.md).
+- A phone with eleven apps, police patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
 - People who sit on terraces, talk, shop, walk the dog or run, more or fewer depending on the place, the hour and the rain.
-- 22 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
+- 24 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
 - Three bus lines to ride, with 134 real stops.
 - 16 homes to rent or buy, with free furniture placement, wall and floor colours.
 - Jobs with levels: courier, food delivery, bus, photography, guided walk, taxi, police, fire service, ambulance. Six missions.
@@ -50,7 +53,8 @@ All pictures are captures of the running game.
 | WASD, mouse | Move or drive, look |
 | Shift, Space, Ctrl | Sprint, jump or handbrake, crouch |
 | E, F | Interact, enter or leave a vehicle |
-| Tab, 1 to 4 | Backpack, quick slots |
+| Tab | Phone |
+| B, 1 to 4 | Backpack, quick slots |
 | I | Work, homes, vehicles, reputation |
 | M | Map |
 | R, comma, full stop | Radio on or off, previous and next station |
@@ -67,6 +71,7 @@ pip install -r Tools/requirements.txt
 python Tools/GIS/build_world.py              # sources -> world package
 python Tools/Validation/validate_world.py    # world against its sources
 python Tools/Validation/geography.py         # landmarks, premises, bridges, dashboard
+python Tools/Validation/registries.py        # references and shop fronts
 cd Prototype && npm install && npm run build # Prototype/dist/Puertollano-OpenWorld.html
 npx playwright install chromium && npm test
 cd ../Desktop && npm install && npm run dist # package for the current system

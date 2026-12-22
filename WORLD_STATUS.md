@@ -4,12 +4,16 @@
 
 | Feature | Status | Notes |
 |---|---|---|
+| Phone, removing the destination, terraces, falls, stairs | Tested | `Tests/phase5.mjs` |
+| Monuments, Las Pocitas, ramps, station hall, tobacconists, patrols | Tested | `Tests/landmarks.mjs`; how close each one is: `Documentation/WorldDesign/REFERENCE_REGISTRY.md` |
+| Corrections survive a rebuild of the world | Tested | `Data/Overrides/overrides.json`, applied on load |
+| Train travel, football matches, concerts | Planned | Nothing can be played |
 | Terrain, streets, footprints, storeys | Tested | `Documentation/WorldDesign/GEOGRAPHIC_FIDELITY.md` |
 | Landmark positions and distances | Tested | 703 pairs, `Documentation/WorldDesign/FIDELITY_DASHBOARD.md` |
 | Bridges, underpasses, ramps | Tested: clearance, continuity, cars pass under and over | Heights solved, not surveyed |
 | Stairs, platforms, petrol stations, lane markings | Implemented | |
 | Closed building shells | Tested with rays | |
-| Real shops and public buildings | Tested against the registry | 447 can be entered, 82 exterior only |
+| Real shops and public buildings | Tested against the registry | 465 can be entered, 82 exterior only |
 | Facade variety | Tested | 0.2 % of buildings share a facade with their nearest neighbour, 2.5 % with any building within 60 m, mostly in the uniform mining colonies |
 | Walking and running animation | Tested for foot slide and leg reach | Phase-based gait with inverse kinematics |
 | Sprint, jump, crouch, stamina, fitness | Implemented | |
@@ -27,7 +31,7 @@
 | Criminal story, 3 missions | Missions 2 and 3 tested; mission 1 implemented | The test places the player at each point |
 | Inventory, quick slots, item gestures | Tested | |
 | Starting places, guide | Tested | |
-| Interiors, 27 kinds | Tested: enter, stand, leave | All fictional layouts |
+| Interiors, 30 kinds | Tested: enter, stand, leave | All fictional layouts |
 | Auditorium shows | Implemented | Fictional programme, original music |
 | Bullring | Tested: walk in through both gates | No events |
 | Shops, clothes, food | Tested | Clothes shop and restaurant; other shops share the same code |
