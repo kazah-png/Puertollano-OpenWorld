@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Convert cached geographic sources into the game-ready world package.
 
-Inputs  (Data/Geographic): osm_extract.json.gz, dem10.npz, dem25.npz
+Inputs  (Data/Geographic): osm_extract.json.gz, cadastre_buildings.json.gz, ortho/, dem10.npz, dem25.npz
 Outputs (Data/Generated) : world.json.gz, dem.bin.gz, world_stats.json
 
 World frame: right-handed, metres. +X east, +Y up, -Z north.
 Projection : ETRS89 / UTM zone 30N (EPSG:25830). Origin: Fuente Agria.
 """
-import argparse, collections, gzip, json, math, random
+import argparse, collections, gzip, json, math, random, sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +17,9 @@ from shapely.geometry import LineString, Point, Polygon, MultiPolygon, box
 from shapely.ops import unary_union, polygonize
 from shapely.strtree import STRtree
 from shapely import contains_xy, prepare
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import architecture as arch
 
 E0, N0 = 403713.0, 4282700.0            # world origin, EPSG:25830
 INNER = (401000, 4279000, 409000, 4289500)   # 10 m terrain
@@ -143,34 +146,11 @@ def main():
                 k = cover_class(t)
                 if k is not None: areas.append((k, p, t))
 
-    # ---- buildings -----------------------------------------------------
-    TYPES = {'house': 0, 'semidetached_house': 0, 'terrace': 0, 'detached': 0, 'residential': 1, 'apartments': 1,
-             'garage': 2, 'garages': 2, 'carport': 2, 'service': 2, 'roof': 6, 'warehouse': 3, 'industrial': 3, 'farm_auxiliary': 3,
-             'school': 4, 'civic': 4, 'public': 4, 'hospital': 4, 'church': 5, 'chapel': 5, 'ruins': 7}
-    buildings = []
-    for p, t, oid in raw_b:
-        typ = TYPES.get(re_first(t['building']), None)
-        lv, h, approx = num(t.get('building:levels')), num(t.get('height')), 0
-        if t.get('amenity') == 'place_of_worship': typ = 5
-        if t.get('amenity') in ('school', 'hospital', 'theatre', 'townhall', 'police') or t.get('tourism') == 'museum': typ = 4
-        if typ is None: typ = 1 if (lv or 1) >= 4 else (0 if p.area < 260 else 1)
-        if lv is None and h is None:
-            approx = 1; lv = {0: 2, 1: 3, 2: 1, 3: 2, 4: 2, 5: 3, 6: 1, 7: 1}[typ]
-        if h is None:
-            h = {2: 2.8, 3: 4.2}.get(typ, 3.1) * max(lv, 1) + (0.5 if typ != 2 else 0)
-            if typ == 5: h = max(h, 8.0)
-        lv = max(1, int(lv or round(h / 3.1)))
-        shop = 1 if (t.get('shop') or t.get('amenity') in ('bar', 'cafe', 'restaurant', 'bank', 'pharmacy')) else 0
-        buildings.append(dict(p=p.simplify(.12), h=round(h, 1), l=lv, t=typ, n=t.get('name', ''), a=approx, s=shop, id=oid))
-
-    # Relations and ways sometimes describe the same footprint twice; keep the better documented one.
-    dt, drop = STRtree([b['p'] for b in buildings]), set()
-    for i, b in enumerate(buildings):
-        for j in dt.query(b['p']):
-            o = buildings[j]
-            if j > i and b['p'].intersection(o['p']).area > .85 * max(b['p'].area, o['p'].area): drop.add(i if b['a'] else int(j))
-    buildings = [b for i, b in enumerate(buildings) if i not in drop]; stats['buildings_duplicates_removed'] = len(drop)
-    stats['buildings_osm'] = len(buildings); stats['buildings_height_from_source'] = sum(1 - b['a'] for b in buildings)
+    # ---- buildings: cadastral massing, OpenStreetMap names -------------
+    zones = []
+    for oid, t, c in osm['ways']:
+        if t.get('place') == 'neighbourhood' and 'Poblado' in t.get('name', ''): zones.append(('poblado', poly(decode(c)[0])))
+    buildings = [dict(p=p, a=0) for i, f, bl, r in json.load(gzip.open(src / 'cadastre_buildings.json.gz'))['P'] if f for p in arch.polygons(r) if p.area > 3.5]
 
     # ---- road graph ----------------------------------------------------
     use = collections.Counter()
@@ -225,33 +205,61 @@ def main():
     road_poly = [e['L'].buffer(e['w'] / 2 + .3, cap_style=1) for e in edges if e['c'] < 10]
     rtree = STRtree(road_poly)
 
-    # ---- approximate infill for Argamasilla (OSM lacks most footprints) ----
-    zone = box(405750 - E0, N0 - 4288150, 407300 - E0, N0 - 4286150)
-    new = []
-    occupied = [b['p'] for b in buildings if zone.intersects(b['p'])]
-    grid = collections.defaultdict(list)
-    def cells(p):
-        x0, y0, x1, y1 = p.bounds
-        return [(i, j) for i in range(int(x0 // 40), int(x1 // 40) + 1) for j in range(int(y0 // 40), int(y1 // 40) + 1)]
-    for p in occupied + [p for k, p, t in areas if k in (GRASS, PITCH, PARKING, PLAZA, WATER) and zone.intersects(p)]:
-        for c in cells(p): grid[c].append(p)
-    for e in edges:
-        if e['c'] not in (4, 6, 7) or not zone.contains(e['L']) or e['f'] & 3: continue
-        L = e['L']
-        for side in (1, -1):
-            s = 5.0
-            while s < L.length - 9:
-                fr = RNG.uniform(7, 11.5); dep = RNG.uniform(11, 16)
-                m, q = L.interpolate(s), L.interpolate(min(s + fr, L.length)); dx, dy = q.x - m.x, q.y - m.y; n = math.hypot(dx, dy)
-                if n < 5: s += fr; continue
-                ux, uy = dx / n, dy / n; nx, ny = -uy * side, ux * side; off = e['w'] / 2 + 1.7
-                quad = Polygon([(m.x + nx*off, m.y + ny*off), (q.x + nx*off, q.y + ny*off), (q.x + nx*(off+dep), q.y + ny*(off+dep)), (m.x + nx*(off+dep), m.y + ny*(off+dep))])
-                shr = quad.buffer(-.25)
-                if any(shr.intersects(o) for c in cells(quad) for o in grid[c]) or any(road_poly[i].intersects(shr) for i in rtree.query(shr)): s += 3; continue
-                for c in cells(quad): grid[c].append(quad)
-                lv = RNG.choice([1, 2, 2, 2, 3]); new.append(dict(p=quad, h=round(lv * 3.1 + .5, 1), l=lv, t=0, n='', a=2, s=0, id=0)); s += fr
-    buildings += new; stats['buildings_approximated_argamasilla'] = len(new)
+    # ---- architecture, commerce and homes ------------------------------
+    groups, parts, ptree, facade, brng = arch.build(root, [(p, t, i) for p, t, i in raw_b], edges, zones, E0, N0, stats)
+    bpts = []
+    for kind, item in [('n', e) for e in osm['nodes']] + [('w', e) for e in osm['ways']]:
+        t = item[1]; v = t.get('shop') or t.get('amenity') or t.get('leisure') or t.get('office') or t.get('craft')
+        if v not in arch.KINDS or arch.KINDS[v] is None: continue
+        if kind == 'n': x, y = TO_UTM.transform(item[3] / 1e7, item[2] / 1e7)
+        else: q = decode(item[2])[0].mean(0); x, y = q[0] + E0, N0 - q[1]
+        x, z = x - E0, N0 - y; pt = Point(x, z); near = sorted(ptree.query(pt.buffer(28)), key=lambda j: parts[j]['p'].distance(pt)); bpts.append((x, z, v, f'osm:{kind}{item[0]}', list(dict.fromkeys(parts[j]['g'] for j in near))[:5]))
+    shops = arch.businesses(groups, facade, bpts, brng, stats); homes = arch.properties(groups, facade, brng); stats['homes_for_sale'] = len(homes)
+    fam_count = collections.Counter(arch.FAMILY_NAMES[g['fam']] for g in groups); stats['families'] = dict(fam_count.most_common())
+    LM_DOORS = {}
+    for (px, pz), k in arch.LANDMARKS + [((0, 0), arch.LM_STATION)]:
+        gi = next((i for i, g in enumerate(groups) if g['fam'] == k), None)
+        if gi is None: continue
+        hint = {arch.LM_AUDITORIUM: (-66, -458), arch.LM_TOWNHALL: (-330, 112), arch.LM_MUSEUM: (-300, 101), arch.LM_CULTURE: (-50, -532), arch.LM_BATHS: (12, 40), arch.LM_STATION: (-398, -398)}[k]; f = facade(gi, hint, 2.5)
+        if f: LM_DOORS[k] = f
+    buildings = parts
     btree = STRtree([b['p'] for b in buildings])
+    # Mapped street centrelines often run closer to one facade than the other. Recentre narrow streets between the cadastral walls,
+    # keep junction nodes fixed, and trim the carriageway to the space that is really there.
+    moved = blocked = 0
+    for e in edges:
+        if not 2 <= e['c'] <= 8 or e['f'] & 5 or e['L'].length < 2: continue
+        L, near = e['L'], [buildings[i]['p'] for i in btree.query(e['L'].buffer(7))]
+        if not near: continue
+        U = unary_union(near); n = max(3, int(L.length / 3)); S = np.linspace(0, L.length, n + 1); off = np.zeros(n + 1); P = []; N = []
+        for i, q in enumerate(S):
+            a, b = L.interpolate(max(q - .4, 0)), L.interpolate(min(q + .4, L.length)); dx, dy = b.x - a.x, b.y - a.y; k = math.hypot(dx, dy) or 1; nx, ny = -dy / k, dx / k; p = L.interpolate(q); P.append((p.x, p.y)); N.append((nx, ny)); D = []
+            for sg in (1, -1):
+                h = LineString([(p.x, p.y), (p.x + nx * sg * 7, p.y + ny * sg * 7)]).intersection(U); D.append(7.0 if h.is_empty else h.distance(p))
+            if min(D) < 2.7 and max(D) < 7: off[i] = np.clip((D[0] - D[1]) / 2, -1.9, 1.9)
+            elif min(D) < 2.2: off[i] = (2.4 - min(D)) * (1 if D[0] > D[1] else -1)
+        if np.abs(off).max() > .25 and L.length >= 8 and not e['f'] & 2:
+            k = np.ones(5) / 5; off = np.convolve(np.pad(off, 2, mode='edge'), k, 'valid') * np.minimum(1, np.minimum(S, L.length - S) / 4.5); q = [(p[0] + a[0] * o, p[1] + a[1] * o) for p, a, o in zip(P, N, off)]; g = LineString(q).simplify(.06); e['p'] = np.array(g.coords); e['L'] = g; moved += 1
+        L = e['L']; inner = LineString([L.interpolate(.12, normalized=True), L.interpolate(.88, normalized=True)]) if 8 <= L.length < 25 else L; dm = min(p.distance(inner) for p in near)
+        if dm < .3: blocked += 1
+        if dm > .8 and 2 * (dm - .5) < e['w']: e['w'] = round(max(2.8, 2 * (dm - .5)), 2); e['pk'] = 0; e['sw'] = min(e['sw'], .6)
+    # A few cadastral parts still straddle a public street (arches, stale footprints): open the passage in the part, not in the street.
+    cut_parts = 0
+    for e in edges:
+        if not 2 <= e['c'] <= 7 or e['f'] & 5: continue
+        lane = e['L'].buffer(1.35, cap_style=2)
+        for i in btree.query(lane):
+            q = buildings[i]['p']
+            if not q.intersects(lane) or q.intersection(lane).area < .4: continue
+            r = q.difference(lane); r = max(getattr(r, 'geoms', [r]), key=lambda g: g.area) if not r.is_empty else r
+            if r.is_empty or r.geom_type != 'Polygon' or r.area < 4: r = Point(9e5 + i * 9, 9e5).buffer(2, 1)      # vanished: parked outside the map and dropped on export
+            buildings[i]['p'] = r; cut_parts += 1
+    parts = buildings = [b for b in buildings if b['p'].centroid.x < 8e5]
+    stats['parts_opened_for_streets'] = cut_parts
+    btree = STRtree([b['p'] for b in buildings])
+    stats['streets_recentred'] = moved; stats['streets_still_blocked'] = blocked
+    road_poly = [e['L'].buffer(e['w'] / 2 + .3, cap_style=1) for e in edges if e['c'] < 10]
+    rtree = STRtree(road_poly)
 
     # ---- land cover raster (10 m inner, 25 m outer) ---------------------
     def raster(x0, y0, x1, y1, cs):
@@ -300,6 +308,12 @@ def main():
             for _ in range(n):
                 a, b = RNG.uniform(x0, x1), RNG.uniform(z0, z1)
                 if contains_xy(p, a, b) and (not park or free(a, b)): trees.append((a, b, RNG.choice([0, 0, 2, 4]) if park else RNG.choice([1, 2, 3, 3, 3])))
+    for k, p, t in areas:                                     # palms documented in photographs of the Paseo
+        if 'Paseo de San Gregor' in t.get('name', ''):
+            x0, z0, x1, z1 = p.bounds; prepare(p)
+            for _ in range(int(p.area / 260)):
+                a, b = RNG.uniform(x0, x1), RNG.uniform(z0, z1)
+                if contains_xy(p, a, b) and free(a, b, 1.4) and math.hypot(a, b) > 8: trees.append((a, b, 5))
     # Holm-oak and shrub scatter over unmapped dry land and slopes.
     for i in range(0, c10.shape[0], 3):
         for j in range(0, c10.shape[1], 3):
@@ -369,13 +383,18 @@ def main():
     # ---- serialise -----------------------------------------------------
     def d(pts):                               # centimetre deltas
         a = np.round(np.asarray(pts) * 100).astype(int); q = np.vstack([a[:1], np.diff(a, axis=0)]); return q.reshape(-1).tolist()
-    r1 = lambda v: round(v, 1)
+    r1 = lambda v: round(float(v), 1)
+    def ring_out(r): return list(r.simplify(.08).coords)[:-1]
     world = dict(
         meta=dict(title='Puertollano', crs='EPSG:25830', origin=[E0, N0], osm_date=osm['date'], inner=INNER, outer=OUTER,
-                  attribution=['© OpenStreetMap contributors, ODbL 1.0', 'MDT05/MDT25 CC BY 4.0 scne.es (Instituto Geográfico Nacional)']),
+                  attribution=['© OpenStreetMap contributors, ODbL 1.0', 'MDT05/MDT25 and PNOA CC BY 4.0 scne.es (Instituto Geográfico Nacional)', 'Dirección General del Catastro']),
         names=names, nodes=[[r1(a), r1(b)] for a, b in nodes],
         edges=[[e['a'], e['b'], e['c'], e['w'], e['sw'], e['o'], e['n'], e['v'], e['ln'], e['f'], e['pk'], d(e['p'])] for e in edges],
-        buildings=[[b['h'], b['l'], b['t'], b['a'], b['s'], nid(b['n']), d(list(b['p'].exterior.coords)[:-1])] + [d(list(h.coords)[:-1]) for h in b['p'].interiors if Polygon(h).area > 3] for b in buildings],
+        groups=[[g['fam'], g['year'], g['dwell'], g['units'], g['com'], nid(g['name']), g['floors'], g['fid']] for g in groups],
+        buildings=[[int(round(q['h'] * 10)), q['f'], q['fam'], q['g'], q['roof'], q['tile'], d(ring_out(q['p'].exterior))] + [d(ring_out(h)) for h in q['p'].interiors if Polygon(h).area > 3] for q in parts],
+        shops=[[b['k'], r1(b['x']), r1(b['z']), round(b['yaw'], 2), b['n'], b['src'], b['g'], b['o'][0], b['o'][1], r1(b['L']), b['sub']] for b in shops],
+        homes=[[h['t'], r1(h['x']), r1(h['z']), round(h['yaw'], 2), h['g'], h['m2'], h['price'], names[h['street']], h['year'], h['fam'], h['garage'], h['fl']] for h in homes],
+        lmdoors=[[k, r1(f[0]), r1(f[1]), round(f[2], 2)] for k, f in LM_DOORS.items()],
         areas=[[k, d(list(p.simplify(.2).exterior.coords)[:-1])] for k, p, t in sorted(areas, key=lambda a: -a[1].area) if k in (GRASS, PLAZA, PITCH, PARKING, SAND, WATER) and p.area < 4e5],
         walls=[[k, d(LineString(xy).simplify(.1).coords)] for xy, k in walls], rails=[d(xy) for xy in rails], streams=[[w, d(xy)] for xy, w in streams],
         trees=[v for t in trees for v in (int(t[0]*10), int(t[1]*10), t[2])], lamps=[v for t in lamps for v in (int(t[0]*10), int(t[1]*10), int(t[2]*100))],
@@ -384,7 +403,7 @@ def main():
     def pack(h):
         a = np.round(h * 20).astype(np.int32); q = np.diff(a, axis=1, prepend=0).astype(np.int16).view(np.uint16).reshape(-1); return (q & 255).astype(np.uint8).tobytes() + (q >> 8).astype(np.uint8).tobytes()
     blob = pack(h10) + pack(h25) + c10.tobytes() + c25.tobytes(); (out / 'dem.bin.gz').write_bytes(gzip.compress(blob, 9, mtime=0))
-    stats['buildings_total'] = len(buildings); stats['areas'] = len(world['areas']); stats['pois'] = len(pois); stats['walls'] = len(walls)
+    stats['building_parts'] = len(parts); stats['buildings_total'] = len(groups); stats['areas'] = len(world['areas']); stats['pois'] = len(pois); stats['walls'] = len(walls)
     stats['terrain_min_m'], stats['terrain_max_m'] = round(float(h25.min()), 1), round(float(h25.max()), 1)
     (out / 'world_stats.json').write_text(json.dumps(dict(sorted(stats.items())), indent=1, ensure_ascii=False))
     print(json.dumps(stats, ensure_ascii=False)); print('world', len(raw), (out / 'world.json.gz').stat().st_size, 'dem', (out / 'dem.bin.gz').stat().st_size)

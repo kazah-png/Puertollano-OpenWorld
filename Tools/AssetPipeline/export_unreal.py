@@ -27,8 +27,8 @@ val.astype('<u2').tofile(out / 'heightmap_1009.r16')
 pts = lambda d: np.asarray(d, float).reshape(-1, 2).cumsum(0) / 100
 with open(out / 'city.bin', 'wb') as f:
     f.write(b'PTOW' + struct.pack('<III', 1, len(W['buildings']), len(W['edges'])))
-    for b in W['buildings']:
-        q = pts(b[6]); z = height(q[:, 0] + E0, N0 - q[:, 1]); f.write(struct.pack('<fffBBBB', (z.min() - BASE - 1) * 100, (z.max() - BASE) * 100, b[0] * 100, b[1], b[2], b[3], b[4])); f.write(struct.pack('<I', len(q)) + (q * 100).astype('<f4').tobytes())
+    for b in W['buildings']:        # height cm, floors, facade family, approximated flag (always 0 now), commercial premises
+        q = pts(b[6]); z = height(q[:, 0] + E0, N0 - q[:, 1]); f.write(struct.pack('<fffBBBB', (z.min() - BASE - 1) * 100, (z.max() - BASE) * 100, b[0] * 10, min(b[1], 255), b[2], 0, int(W['groups'][b[3]][4] > 0))); f.write(struct.pack('<I', len(q)) + (q * 100).astype('<f4').tobytes())
     for e in W['edges']:
         q = pts(e[11]); z = (height(q[:, 0] + E0, N0 - q[:, 1]) - BASE) * 100; n = W['names'][e[6]].encode(); f.write(struct.pack('<IIBBBBff', e[0], e[1], e[2], e[5], e[9], e[8] & 255, e[3] * 100, float(e[7]))); f.write(struct.pack('<I', len(n)) + n + struct.pack('<I', len(q)) + np.c_[q * 100, z].astype('<f4').tobytes())
 loc = dict(x=(X0 - E0) * 100, y=(N0 - Y0) * 100, z=0.0); (out / 'landscape.json').write_text(json.dumps(dict(file='heightmap_1009.r16', size=S, location_cm=loc, scale=dict(x=1000, y=1000, z=scale_z), datum_m=BASE, attribution=W['meta']['attribution']), indent=1))

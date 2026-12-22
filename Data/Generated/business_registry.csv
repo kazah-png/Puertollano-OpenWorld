@@ -1,0 +1,485 @@
+id,name,category,utm_e,utm_n,source,exterior_family,interior_type,hours,products,interactions,fidelity,status
+PTO-B0001,Farmacia Sierra Alta,pharmacy,403142.5,4282642.7,osm:n8018320808,row pau,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0002,Mesón San Gregorio Chico,restaurant,403026.5,4284359.6,osm:n8828053817,house80,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0003,Farmacia El Botijo,pharmacy,403606.6,4282951.3,osm:n1795959098,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0004,Farmacia La Rincona,pharmacy,403543.9,4283130.7,osm:n1795959127,block90,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0005,Supermercado Tercer Turno,super,403668.7,4282644.9,osm:n1795969629,mid block,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0006,Supermercado La Escombrera,super,403557.5,4283020.2,osm:n1795984917,mid block,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0007,Supermercado La Lampistería,super,403508.5,4283085.4,osm:n1795984919,retail,super,09:00-21:30,9,basket and receipt,FICTIONALIZED,enterable
+PTO-B0008,Todo Hogar La Galería,bazaar,403893.3,4283869.8,osm:n1796019178,retail,bazaar,09:30-21:30,16,basket and receipt,FICTIONALIZED,enterable
+PTO-B0009,Taller El Relevo,garage,403991.5,4284031.5,osm:n1796019183,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0010,Boutique La Vagoneta,clothes,403945.1,4283942.7,osm:n1796032280,retail,clothes,10:00-20:30,19,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0011,Cafetería Valle de Alcudia,bar,403704.1,4282444.7,osm:n4252390792,retail,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0012,Restaurante El Carburo,restaurant,403571.5,4282935.9,osm:n4423380689,brick block,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0013,Bazar Gran La Comarca,bazaar,403990.2,4283996.6,osm:n6353024027,retail,bazaar,09:30-21:30,15,basket and receipt,FICTIONALIZED,enterable
+PTO-B0014,Telefonía Calatrava,electronics,403971.2,4283982,osm:n6353024032,retail,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0015,Taller del Terri,garage,403419.8,4283449.2,osm:n6355330267,block90,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0016,Taberna La Bellota,bar,403492.3,4283477.4,osm:n6355330288,mid house,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0017,Casa El Pilancón,restaurant,403670.9,4283693.4,osm:n6355330291,modern,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0018,Taller La Vagoneta,garage,404450.1,4284687.2,osm:n6355330303,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0019,Alimentación El Entibador,super,404432,4284662.2,osm:n6355330304,industrial,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0020,Restaurante La Bellota,restaurant,404393.5,4284609.9,osm:n6355330305,industrial,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0021,Automoción La Rincona,dealer,404386.4,4284600.3,osm:n6355330306,mid house,dealer,09:30-20:00,0,"new and used vehicles, resale",FICTIONALIZED,enterable
+PTO-B0022,Neumáticos La Lampistería,garage,404365.4,4284571.3,osm:n6355330308,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0023,Alimentación Agua Dulce,super,404121,4284124.9,osm:n6355330323,retail,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0024,Neumáticos La Jaula,garage,404023.9,4284060,osm:n6355330324,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0025,Automoción El Barreno,dealer,404010.8,4284058.2,osm:n6355330325,industrial,dealer,09:30-20:00,0,"new and used vehicles, resale",FICTIONALIZED,enterable
+PTO-B0026,Taller El Botijo,garage,403998.4,4284041,osm:n6355330326,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0027,Boutique El Carburo,clothes,404165,4284206.2,osm:n6355330327,retail,clothes,10:00-20:30,20,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0028,Informática La Comarca,electronics,404141.1,4284223.9,osm:n6355330328,retail,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0029,Muebles El Relevo,furniture,404188.5,4284208.2,osm:n6355330330,retail,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0030,Bar La Rincona,bar,403777.9,4282901.6,osm:n7270641857,mid block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0031,Farmacia La Comarca,pharmacy,403936.3,4282594.2,osm:n7276508405,modern,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0032,Farmacia El Pilancón,pharmacy,404131.5,4282560.7,osm:n7276508406,mid block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0033,Farmacia El Relevo,pharmacy,403865.1,4282436,osm:n7276508407,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0034,Farmacia La Lampistería,pharmacy,404144,4282422,osm:n7276508408,mid block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0035,Farmacia San Gregorio Chico,pharmacy,403887.4,4282294.2,osm:n7276508409,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0036,Farmacia Los Raíles,pharmacy,403636.7,4282391,osm:n7276508410,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0037,Farmacia La Jaula,pharmacy,403309.8,4282273.4,osm:n7276508412,mid house,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0038,Farmacia El Carburo,pharmacy,403818.3,4282658.7,osm:n7276508413,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0039,Farmacia El Candil,pharmacy,403724.1,4282809.7,osm:n7276508415,block90,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0040,Farmacia del Terri,pharmacy,403447.3,4282985,osm:n7276508416,modern,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0041,Farmacia Doña Manuela,pharmacy,403333.5,4282906.1,osm:n7276508417,modern,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0042,Farmacia La Vagoneta,pharmacy,403515.9,4282808.4,osm:n7276508418,modern,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0043,Farmacia Valle de Alcudia,pharmacy,404386.2,4282520,osm:n7276508419,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0044,Farmacia La Escombrera,pharmacy,403668.2,4283819.6,osm:n7276517731,mid block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0045,Farmacia Agua Dulce,pharmacy,403492.9,4284449.2,osm:n7276517732,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0046,Alimentación Hermanos Quero,super,404059,4282561.9,osm:n7296748145,brick block,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0047,Panadería La Comarca,bakery,403436.9,4282595.7,osm:n7319696772,historic,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0048,Asador El Candil,restaurant,403432.1,4282601.9,osm:n7319696773,mid block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0049,Restaurante Pozo Hondo,restaurant,404418.8,4282635.4,osm:n7342787962,modern,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0050,Cafetería Las Pocitas,bar,403628.3,4282836.7,osm:n7342798087,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0051,Asador El Barreno,restaurant,403556.3,4283029.1,osm:n7342825550,mid block,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0052,Mesón Santa Ana,restaurant,403702.8,4282849.5,osm:n7342842208,brick block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0053,Frutería Santa Ana,super,404055.1,4282489.9,osm:n7342928273,retail,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0054,Ultramarinos La Escombrera,super,403768.8,4282429.2,osm:n7343043531,brick block,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0055,Telefonía La Escombrera,electronics,403946,4282629.1,osm:n7343450470,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0056,Casa Las Pocitas,restaurant,403982.2,4282604.8,osm:n7343450471,block90,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0057,Bazar Agua Dulce,bazaar,404023.1,4282592.1,osm:n7343450475,mid block,bazaar,09:30-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0058,Caja El Candil,bank,404050.5,4282579.9,osm:n7343450477,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0059,Caja La Bellota,bank,404383.1,4282509.6,osm:n7343450478,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0060,Caja Los Raíles,bank,403715.3,4282581,osm:n7343450479,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0061,Caja La Rincona,bank,403938.4,4282419.9,osm:n7343450480,block90,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0062,Caja Doña Manuela,bank,403644.4,4282794.9,osm:n7343450482,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0063,Caja El Pilancón,bank,403756.4,4282579.1,osm:n7343450484,block90,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0064,Todo Hogar Los Raíles,bazaar,403742.3,4282785.9,osm:n7343475231,modern,bazaar,09:30-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0065,Mesón La Bellota,restaurant,403757.9,4282791.5,osm:n7343475232,mid house,restaurant,12:30-00:00,4,order from a menu,FICTIONALIZED,enterable
+PTO-B0066,Restaurante El Botijo,restaurant,403763.1,4282793.3,osm:n7343475233,mid block,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0067,Horno La Escombrera,bakery,403773.6,4282800,osm:n7343475234,brick block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0068,Electro El Carburo,electronics,403581.9,4282804.1,osm:n7343475235,block90,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0069,Casa Doña Manuela,restaurant,403525.7,4282828.4,osm:n7343475236,brick block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0070,Asador La Bellota,restaurant,403516.4,4282831.4,osm:n7343475237,brick block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0071,Boutique Sierra Alta,clothes,403516.6,4282813.2,osm:n7343475238,modern,clothes,10:00-20:30,22,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0072,Vaqueros El Barreno,clothes,403545,4282806.4,osm:n7343475240,mid block,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0073,Casa La Galería,restaurant,403545.1,4282856.2,osm:n7343475241,brick block,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0074,Casa San Gregorio Chico,restaurant,403557.3,4282866.3,osm:n7343475242,modern,restaurant,12:30-00:00,5,order from a menu,FICTIONALIZED,enterable
+PTO-B0075,Taberna La Lampistería,bar,403567.2,4282881.8,osm:n7343475243,mid block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0076,Horno El Entibador,bakery,403620.3,4282878,osm:n7343475244,brick block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0077,Librería La Lampistería,books,403640.5,4282812.7,osm:n7343475245,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0078,Vaqueros Valle de Alcudia,clothes,403648.3,4282768.7,osm:n7343475246,modern,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0079,Caja Las Pocitas,bank,403653.7,4282723.2,osm:n7343475247,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0080,Papelería del Terri,books,403660.4,4282702.4,osm:n7343475249,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0081,Electro El Pilancón,electronics,403655.1,4282715.7,osm:n7343475250,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0082,Óptica El Carburo,optician,403665.5,4282666.8,osm:n7343475251,brick block,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0083,Óptica El Pilancón,optician,403704.1,4282581.6,osm:n7343475252,brick block,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0084,Boutique Hermanos Quero,clothes,403699.3,4282581.8,osm:n7343475253,brick block,clothes,10:00-20:30,18,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0085,Casa El Botijo,restaurant,403686.5,4282582.5,osm:n7343475254,brick block,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0086,Farmacia Las Pocitas,pharmacy,403735.7,4282549.6,osm:n7343475255,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0087,Casa Los Raíles,restaurant,403731.3,4282462.9,osm:n7343475257,brick block,restaurant,12:30-00:00,6,order from a menu,FICTIONALIZED,enterable
+PTO-B0088,Papelería Los Raíles,books,403790.2,4282440.1,osm:n7343475258,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0089,Caja La Galería,bank,403772.5,4282578.2,osm:n7343488785,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0090,Librería La Vagoneta,books,403790.4,4282577.2,osm:n7343488787,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0091,Seguros La Vagoneta,agency,403781.1,4282604.5,osm:n7343488788,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0092,Cafetería Ojailén,bar,403779.1,4282643.5,osm:n7343488789,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0093,Mesón La Rincona,restaurant,403822.7,4282664.4,osm:n7343488790,brick block,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0094,Librería Las Pocitas,books,403838.2,4282660,osm:n7343488792,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0095,Caja Valle de Alcudia,bank,403695.5,4282876.8,osm:n7343488793,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0096,Librería Calatrava,books,403679.3,4282889.7,osm:n7343488794,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0097,Caja La Lampistería,bank,403675.9,4282902.4,osm:n7343488795,modern,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0098,Panadería La Jaula,bakery,403672.9,4282914,osm:n7343488796,brick block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0099,Vaqueros La Bellota,clothes,403671.2,4282920.5,osm:n7343488797,brick block,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0100,Óptica Doña Manuela,optician,403662.5,4282950.6,osm:n7343488798,block90,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0101,Gestoría La Vagoneta,agency,403663.7,4282963.2,osm:n7343488799,block90,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0102,Casa El Barreno,restaurant,403303.2,4282170.1,osm:n7366582132,house80,restaurant,12:30-00:00,6,order from a menu,FICTIONALIZED,enterable
+PTO-B0103,Barbería El Relevo,hair,404387.5,4282651,osm:n7385532393,brick block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0104,Restaurante Agua Dulce,restaurant,404378,4282619.2,osm:n7385532395,block90,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0105,Asador La Noria,restaurant,404362,4282565.5,osm:n7385532396,block90,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0106,Casa Calatrava,restaurant,404349.1,4282492,osm:n7385532397,mid block,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0107,Casa La Noria,restaurant,404360.5,4282489.2,osm:n7385532398,brick block,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0108,Mesón Tercer Turno,restaurant,403647.7,4282994.8,osm:n8400016308,brick block,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0109,Asador La Comarca,restaurant,403640.3,4283033.1,osm:n8400016309,brick block,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0110,Telefonía Tercer Turno,electronics,403637.5,4283039.6,osm:n8400016310,mid block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0111,Ultramarinos Doña Manuela,super,403827.8,4282678,osm:n9408670264,mid block,super,09:00-21:30,9,basket and receipt,FICTIONALIZED,enterable
+PTO-B0112,Ultramarinos La Comarca,super,404066.5,4282431.6,osm:n13031097758,brick block,super,09:00-21:30,9,basket and receipt,FICTIONALIZED,enterable
+PTO-B0113,Bar La Vagoneta,bar,404120.4,4282563.3,osm:n13031134905,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0114,Ultramarinos Los Raíles,super,404353.4,4284539.3,osm:n13408414291,industrial,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0115,Farmacia Ojailén,pharmacy,404913.3,4282219.4,osm:n7276508420,row pau,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0116,Asador Los Raíles,restaurant,404925.2,4282219.6,osm:n7368858261,modern,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0117,Casa Agua Dulce,restaurant,404923.9,4282207.6,osm:n7368858271,modern,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0118,Asador La Escombrera,restaurant,405852.7,4286626.7,osm:n2883831801,house80,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0119,Cervecería La Galería,bar,406969.3,4287373.3,osm:n5493123524,house80,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0120,Mesón El Candil,restaurant,406847.6,4285979,osm:n6732643781,modern,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0121,Supermercado El Pilancón,super,406081.5,4286863.1,osm:n6732644046,retail,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0122,Mesón Los Raíles,restaurant,406251.4,4286775.4,osm:n6732771305,modern,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0123,Suministros Calatrava,hardware,406234.8,4287156.2,osm:n6732771312,industrial,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0124,Cafetería La Galería,bar,406156.6,4287017.5,osm:n6732771315,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0125,Cafetería La Rincona,bar,406100.6,4287062.2,osm:n6732771316,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0126,Cervecería Valle de Alcudia,bar,406134.9,4287103.6,osm:n6732771317,house80,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0127,Suministros La Galería,hardware,405864.2,4286944.5,osm:n6732771318,industrial,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0128,Frutería La Escombrera,super,405728.6,4281822.1,osm:w545905088,public,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0129,Frutería El Carburo,super,403615.8,4282084.9,osm:w790537924,retail,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0130,Neumáticos Las Pocitas,garage,403536.5,4281777.6,osm:w790537929,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0131,Bazar Gran El Botijo,bazaar,403517,4281852.9,osm:w790537932,industrial,bazaar,09:30-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0132,Alimentación Las Pocitas,super,403613.4,4282025,osm:w790565745,industrial,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0133,Ferretería Las Pocitas,hardware,403519.7,4281897.3,osm:w790596684,industrial,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0134,Alimentación El Carburo,super,404455.8,4282101.7,osm:w827407442,industrial,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0135,Neumáticos Valle de Alcudia,garage,404389.6,4282068.2,osm:w827825188,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0136,Taller Las Pocitas,garage,403051.9,4282365.9,osm:w778081499,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0137,Todo Hogar La Lampistería,bazaar,402931.4,4282276.9,osm:w778081501,industrial,bazaar,09:30-21:30,19,basket and receipt,FICTIONALIZED,enterable
+PTO-B0138,Neumáticos del Terri,garage,403026.6,4284347.4,osm:w804861404,mid house,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0139,Farmacia El Entibador,pharmacy,403070.1,4282973.5,osm:w860067316,block90,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0140,Confitería El Candil,bakery,402918.5,4282969.3,osm:w871865397,industrial,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0141,Supermercado La Rincona,super,404227.8,4284356.2,osm:w492152874,retail,super,09:00-21:30,14,basket and receipt,FICTIONALIZED,enterable
+PTO-B0142,Supermercado San Gregorio Chico,super,404349.7,4284419.6,osm:w678742688,retail,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0143,Alimentación Calatrava,super,404277.4,4284424.6,osm:w678742689,retail,super,09:00-21:30,14,basket and receipt,FICTIONALIZED,enterable
+PTO-B0144,Farmacia Tercer Turno,pharmacy,403498,4282252,osm:w785386249,retail,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0145,Restaurante Ojailén,restaurant,404365.6,4284491.7,osm:w785451916,retail,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0146,Mesón La Comarca,restaurant,404094,4284125.6,osm:w785635189,modern,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0147,Taller El Pilancón,garage,403592.6,4282187.9,osm:w787816596,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0148,Horno Pozo Hondo,bakery,403708.2,4282146.6,osm:w790523090,industrial,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0149,Bar Tercer Turno,bar,403631.7,4282147.3,osm:w790601934,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0150,Taller Agua Dulce,garage,403782.1,4283296.7,osm:w799068701,mid house,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0151,Neumáticos El Barreno,garage,404486.1,4282137,osm:w810449905,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0152,Supermercado El Relevo,super,405138.5,4282190.5,osm:w492190774,retail,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0153,Taller La Lampistería,garage,407381.7,4287254,osm:w1305151161,industrial,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0154,Asador El Botijo,restaurant,407589.3,4287230.5,osm:w1305151174,retail,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0155,Cervecería El Entibador,bar,403474.9,4282714.1,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0156,Todo Hogar La Noria,bazaar,403473.6,4282709.5,generated,block90,bazaar,09:30-21:30,20,basket and receipt,FICTIONALIZED,enterable
+PTO-B0157,Vaqueros La Galería,clothes,405697.8,4286874.7,generated,modern,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0158,Muebles del Terri,furniture,403963.4,4282325.9,generated,modern,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0159,Taller La Galería,garage,403958.7,4282326.1,generated,modern,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0160,Bazar Gran El Carburo,bazaar,403676.9,4282898.6,generated,modern,bazaar,09:30-21:30,16,basket and receipt,FICTIONALIZED,enterable
+PTO-B0161,Cervecería Doña Manuela,bar,404337,4282564.6,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0162,Electro San Gregorio Chico,electronics,404340.9,4282563.6,generated,block90,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0163,Muebles San Gregorio Chico,furniture,404121,4282305.2,generated,modern,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0164,Peluquería La Escombrera,hair,404119.9,4282300.8,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0165,Suministros La Lampistería,hardware,403906.9,4282733.8,generated,brick block,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0166,Seguros Los Raíles,agency,403905.7,4282737.4,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0167,Calzados Calatrava,clothes,403908.1,4282730.1,generated,brick block,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0168,Papelería Doña Manuela,books,403886.9,4282196.1,generated,modern,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0169,Supermercado Los Raíles,super,403966.9,4282663.6,generated,brick block,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0170,Peluquería Las Pocitas,hair,404395.4,4282851.1,generated,retail,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0171,Bar El Entibador,bar,403589.9,4282761.3,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0172,Alimentación El Botijo,super,403407.7,4283511.4,generated,modern,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0173,Óptica La Noria,optician,403403.4,4283511.8,generated,modern,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0174,Caja Sierra Alta,bank,405969.5,4287122.6,generated,modern,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0175,Boutique El Barreno,clothes,405962.7,4287122.8,generated,modern,clothes,10:00-20:30,23,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0176,Papelería Calatrava,books,403819.8,4282804,generated,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0177,Boutique Tercer Turno,clothes,403322.9,4282837.1,generated,modern,clothes,10:00-20:30,20,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0178,Óptica Las Pocitas,optician,403327.2,4282846.7,generated,modern,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0179,Peluquería Calatrava,hair,403325,4282841.7,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0180,Boutique La Rincona,clothes,403719.5,4282966.6,generated,block90,clothes,10:00-20:30,19,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0181,Bazar Gran El Entibador,bazaar,403722.3,4282959.1,generated,block90,bazaar,09:30-21:30,17,basket and receipt,FICTIONALIZED,enterable
+PTO-B0182,Casa El Carburo,restaurant,403791.5,4282756.3,generated,brick block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0183,Informática El Carburo,electronics,403789.4,4282761.1,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0184,Óptica La Bellota,optician,403994.9,4282324.6,generated,block90,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0185,Gimnasio El Candil,gym,403991.1,4282324.8,generated,block90,gym,07:00-22:30,0,train,FICTIONALIZED,enterable
+PTO-B0186,Modas La Galería,clothes,403352.3,4282511.7,generated,block90,clothes,10:00-20:30,20,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0187,Modas San Gregorio Chico,clothes,403734,4282516.2,generated,brick block,clothes,10:00-20:30,22,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0188,Calzados La Rincona,clothes,403730,4282990.5,generated,block90,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0189,Farmacia La Bellota,pharmacy,403434.6,4282779,generated,block90,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0190,Papelería Santa Ana,books,403435,4282774.4,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0191,Vaqueros La Vagoneta,clothes,406172.7,4287028.6,generated,block90,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0192,Modas El Carburo,clothes,403653.3,4283826.9,generated,mid block,clothes,10:00-20:30,22,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0193,Cervecería Hermanos Quero,bar,403660.5,4283821,generated,mid block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0194,Cervecería Tercer Turno,bar,403776.1,4282816.3,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0195,Restaurante La Vagoneta,restaurant,403775.6,4282820.4,generated,modern,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0196,Bazar San Gregorio Chico,bazaar,403772.2,4282826.2,generated,modern,bazaar,09:30-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0197,Taberna Sierra Alta,bar,404265,4282549.2,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0198,Peluquería La Bellota,hair,404269.6,4282550.5,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0199,Cafetería El Entibador,bar,404274.3,4282551.8,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0200,Panadería del Terri,bakery,404080.3,4284103.2,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0201,Vaqueros Los Raíles,clothes,406112.3,4287164.8,generated,block90,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0202,Calzados Doña Manuela,clothes,406198.2,4287070.7,generated,block90,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0203,Barbería Santa Ana,hair,403508.4,4282403.1,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0204,Peluquería San Gregorio Chico,hair,403618.6,4282904.2,generated,brick block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0205,Frutería El Barreno,super,403382.8,4282385.6,generated,modern,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0206,Telefonía El Barreno,electronics,403377.9,4282388.4,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0207,Peluquería Sierra Alta,hair,403783,4282577.6,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0208,Cervecería La Rincona,bar,403610.1,4282324,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0209,Horno El Botijo,bakery,403544.2,4282676.2,generated,brick block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0210,Cafetería Hermanos Quero,bar,403543.6,4282683.7,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0211,Papelería La Galería,books,403760.6,4282248.8,generated,historic,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0212,Calzados La Bellota,clothes,403761.8,4282244.6,generated,historic,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0213,Óptica La Lampistería,optician,403296.9,4282463.9,generated,block90,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0214,Modas Valle de Alcudia,clothes,403926.4,4282472.6,generated,block90,clothes,10:00-20:30,19,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0215,Modas Agua Dulce,clothes,403236.6,4282785.1,generated,block90,clothes,10:00-20:30,21,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0216,Ferretería La Jaula,hardware,403721.5,4282933.4,generated,block90,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0217,Ultramarinos El Candil,super,403720.1,4282937.1,generated,block90,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0218,Modas El Pilancón,clothes,403718.6,4282940.9,generated,block90,clothes,10:00-20:30,16,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0219,Barbería La Jaula,hair,404840.4,4282189.4,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0220,Ultramarinos Tercer Turno,super,404835.6,4282190.7,generated,block90,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0221,Barbería Calatrava,hair,403288.9,4282724.2,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0222,Frutería El Botijo,super,403288.9,4282733.3,generated,modern,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0223,Taller Pozo Hondo,garage,404003.1,4282840.6,generated,modern,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0224,Muebles El Botijo,furniture,404005.1,4282834.4,generated,modern,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0225,Barbería El Carburo,hair,406171.1,4287009.7,generated,brick block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0226,Bazar La Lampistería,bazaar,403645.9,4282232.2,generated,brick block,bazaar,09:30-21:30,14,basket and receipt,FICTIONALIZED,enterable
+PTO-B0227,Neumáticos Hermanos Quero,garage,403645.3,4282226.5,generated,brick block,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0228,Mesón Valle de Alcudia,restaurant,403679,4283092.2,generated,brick block,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0229,Librería La Comarca,books,403679.2,4283097.5,generated,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0230,Gestoría La Rincona,agency,404244.9,4282543.5,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0231,Cervecería La Bellota,bar,404252.6,4282545.7,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0232,Muebles La Lampistería,furniture,403318.2,4282384,generated,modern,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0233,Cervecería La Vagoneta,bar,403528.2,4282976.7,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0234,Gestoría El Pilancón,agency,403536.4,4282974.7,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0235,Alimentación Ojailén,super,404183.2,4282560.3,generated,block90,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0236,Peluquería Santa Ana,hair,404181.7,4282564,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0237,Panadería El Entibador,bakery,404185,4282555.5,generated,block90,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0238,Calzados El Botijo,clothes,403605.5,4282754.9,generated,brick block,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0239,Asador La Vagoneta,restaurant,405333.4,4282441.8,generated,brick block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0240,Cafetería El Candil,bar,403080.4,4282064.6,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0241,Supermercado La Comarca,super,403678.4,4283079.1,generated,block90,super,09:00-21:30,14,basket and receipt,FICTIONALIZED,enterable
+PTO-B0242,Barbería El Barreno,hair,403678.6,4283084.2,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0243,Mesón El Carburo,restaurant,403615.4,4283152.1,generated,block90,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0244,Papelería El Carburo,books,403621.8,4283153.9,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0245,Peluquería La Noria,hair,403006.9,4283113.6,generated,retail,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0246,Barbería El Entibador,hair,403697.4,4282973.4,generated,brick block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0247,Peluquería La Rincona,hair,403693,4282972,generated,brick block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0248,Seguros Pozo Hondo,agency,403622,4282712.8,generated,block90,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0249,Boutique La Bellota,clothes,403490.9,4283708.1,generated,modern,clothes,10:00-20:30,17,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0250,Horno del Terri,bakery,403492.1,4283700.3,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0251,Informática Doña Manuela,electronics,403568.7,4284351.6,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0252,Ferretería La Rincona,hardware,403559.7,4284344.8,generated,brick block,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0253,Cervecería Las Pocitas,bar,403697.8,4282981.3,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0254,Horno La Vagoneta,bakery,403670.5,4282632.4,generated,retail,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0255,Casa Santa Ana,restaurant,404124.3,4282483.4,generated,block90,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0256,Suministros El Relevo,hardware,404125.7,4282479.1,generated,block90,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0257,Taberna La Noria,bar,404295.3,4282751.5,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0258,Peluquería El Entibador,hair,404299.2,4282752.6,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0259,Barbería Ojailén,hair,404063.7,4282248.9,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0260,Taberna San Gregorio Chico,bar,404063.4,4282243.8,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0261,Papelería La Lampistería,books,404056.6,4282257.1,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0262,Papelería La Comarca,books,403615.8,4282541.6,generated,modern,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0263,Farmacia Hermanos Quero,pharmacy,403338.6,4282870.6,generated,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0264,Frutería Sierra Alta,super,403498.8,4282397.5,generated,modern,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0265,Seguros La Comarca,agency,403500,4282402.7,generated,modern,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0266,Informática Santa Ana,electronics,403543.8,4283124.1,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0267,Restaurante Hermanos Quero,restaurant,403651,4282606.2,generated,mid block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0268,Boutique El Botijo,clothes,403491.3,4283485.7,generated,retail,clothes,10:00-20:30,24,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0269,Seguros El Botijo,agency,406380,4287030,generated,block90,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0270,Bar Hermanos Quero,bar,406376.3,4287028.5,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0271,Taberna del Terri,bar,406372.7,4287027.1,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0272,Alimentación La Noria,super,403385.2,4282935.3,generated,brick block,super,09:00-21:30,14,basket and receipt,FICTIONALIZED,enterable
+PTO-B0273,Ferretería El Entibador,hardware,403392.4,4282934.1,generated,brick block,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0274,Modas Pozo Hondo,clothes,403976.2,4282531.5,generated,block90,clothes,10:00-20:30,21,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0275,Cervecería Los Raíles,bar,404556.7,4282624.1,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0276,Calzados La Galería,clothes,404552,4282625.4,generated,block90,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0277,Telefonía El Relevo,electronics,403398.9,4282522.4,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0278,Supermercado del Terri,super,403603.1,4282711.1,generated,modern,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0279,Confitería La Noria,bakery,403596.1,4282710.9,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0280,Restaurante Doña Manuela,restaurant,403625.2,4282275.1,generated,block90,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0281,Frutería El Candil,super,403465.6,4282354.2,generated,modern,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0282,Seguros Doña Manuela,agency,403471.8,4282351.9,generated,modern,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0283,Horno El Carburo,bakery,403629.6,4282612.6,generated,mid block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0284,Vaqueros Doña Manuela,clothes,403639.6,4282329.9,generated,retail,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0285,Informática La Rincona,electronics,403524.7,4282409,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0286,Mesón El Entibador,restaurant,404529.8,4282212.3,generated,retail,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0287,Cafetería La Noria,bar,403734.9,4282532.1,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0288,Calzados Ojailén,clothes,403735.2,4282538.3,generated,brick block,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0289,Muebles La Jaula,furniture,404410,4282602.3,generated,block90,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0290,Bazar Gran Ojailén,bazaar,403624.6,4283696.5,generated,modern,bazaar,09:30-21:30,19,basket and receipt,FICTIONALIZED,enterable
+PTO-B0291,Barbería El Botijo,hair,403630.5,4283697.3,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0292,Óptica Tercer Turno,optician,403884.2,4282778.1,generated,brick block,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0293,Taberna La Galería,bar,403557.3,4282757.9,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0294,Boutique Las Pocitas,clothes,403093.7,4283213,generated,retail,clothes,10:00-20:30,21,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0295,Horno Las Pocitas,bakery,403433.2,4282998,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0296,Ultramarinos Ojailén,super,403428.2,4282999.2,generated,modern,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0297,Suministros La Bellota,hardware,403470.8,4282911.9,generated,block90,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0298,Bazar El Relevo,bazaar,403466.5,4282912.7,generated,block90,bazaar,09:30-21:30,15,basket and receipt,FICTIONALIZED,enterable
+PTO-B0299,Telefonía Los Raíles,electronics,403471.5,4283592.7,generated,block90,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0300,Bazar El Barreno,bazaar,403542.3,4283141.8,generated,block90,bazaar,09:30-21:30,20,basket and receipt,FICTIONALIZED,enterable
+PTO-B0301,Todo Hogar El Pilancón,bazaar,403561.4,4282991.5,generated,brick block,bazaar,09:30-21:30,15,basket and receipt,FICTIONALIZED,enterable
+PTO-B0302,Seguros del Terri,agency,403657.1,4282235.7,generated,block90,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0303,Vaqueros Pozo Hondo,clothes,403314.5,4283848.6,generated,block90,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0304,Ferretería San Gregorio Chico,hardware,402898.1,4282167.5,generated,modern,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0305,Farmacia La Galería,pharmacy,402904.6,4282176.8,generated,modern,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0306,Cafetería Los Raíles,bar,403469,4283271.5,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0307,Farmacia Calatrava,pharmacy,404107.5,4282510.7,generated,block90,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0308,Papelería Sierra Alta,books,404110.2,4282502.3,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0309,Peluquería La Vagoneta,hair,404108.8,4282506.6,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0310,Óptica La Rincona,optician,403891.2,4282905.4,generated,mid block,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0311,Papelería El Candil,books,403866.2,4282928.5,generated,mid block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0312,Panadería La Vagoneta,bakery,404135,4282448.8,generated,mid block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0313,Bar Santa Ana,bar,404707.1,4282225.6,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0314,Peluquería Doña Manuela,hair,403682.9,4283034.8,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0315,Vaqueros La Escombrera,clothes,403715,4282826.7,generated,brick block,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0316,Bazar Gran Doña Manuela,bazaar,403902.3,4282203.6,generated,modern,bazaar,09:30-21:30,19,basket and receipt,FICTIONALIZED,enterable
+PTO-B0317,Vaqueros El Relevo,clothes,404303.3,4282674.3,generated,modern,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0318,Peluquería La Lampistería,hair,404306.5,4282675.2,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0319,Vaqueros El Botijo,clothes,403143.5,4283018.5,generated,retail,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0320,Bar La Jaula,bar,403440.5,4282596.6,generated,retail,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0321,Óptica Pozo Hondo,optician,404028.3,4282414.9,generated,brick block,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0322,Bazar Calatrava,bazaar,403856.8,4282881.9,generated,block90,bazaar,09:30-21:30,15,basket and receipt,FICTIONALIZED,enterable
+PTO-B0323,Cervecería Santa Ana,bar,403862.5,4282891.7,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0324,Cafetería La Vagoneta,bar,405771.5,4286428,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0325,Gestoría Calatrava,agency,403514.9,4282979.8,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0326,Cervecería Ojailén,bar,403507.6,4282981.5,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0327,Seguros El Carburo,agency,403752.8,4282853.4,generated,block90,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0328,Telefonía Agua Dulce,electronics,403751.3,4282857.1,generated,block90,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0329,Barbería Agua Dulce,hair,404043.1,4282334.4,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0330,Muebles Tercer Turno,furniture,404046.8,4282334.3,generated,modern,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0331,Informática La Escombrera,electronics,404399.2,4282691.6,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0332,Vaqueros Calatrava,clothes,404397.5,4282685.6,generated,modern,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0333,Alimentación Tercer Turno,super,404080.7,4282618.7,generated,brick block,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0334,Barbería La Vagoneta,hair,403481,4282271.3,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0335,Confitería La Escombrera,bakery,403450,4282350,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0336,Confitería El Entibador,bakery,403441.5,4282353.6,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0337,Electro La Rincona,electronics,404070.6,4282381.5,generated,historic,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0338,Gestoría San Gregorio Chico,agency,404070.4,4282376.7,generated,historic,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0339,Cervecería El Carburo,bar,403453.9,4282923.2,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0340,Cervecería La Escombrera,bar,406386.8,4287250.2,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0341,Gestoría La Comarca,agency,406390,4287245.4,generated,modern,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0342,Bazar Gran Las Pocitas,bazaar,406259.3,4287019,generated,block90,bazaar,09:30-21:30,17,basket and receipt,FICTIONALIZED,enterable
+PTO-B0343,Suministros El Carburo,hardware,403930.6,4282327.2,generated,modern,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0344,Peluquería La Jaula,hair,403939,4282325.9,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0345,Calzados Las Pocitas,clothes,403514.3,4283097.1,generated,brick block,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0346,Panadería La Lampistería,bakery,404055.4,4282464.9,generated,brick block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0347,Alimentación del Terri,super,404052.6,4282473.3,generated,brick block,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0348,Barbería Doña Manuela,hair,404054,4282469.1,generated,brick block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0349,Peluquería Valle de Alcudia,hair,404481.2,4282516.4,generated,mid block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0350,Boutique La Escombrera,clothes,403659.5,4283163.9,generated,block90,clothes,10:00-20:30,19,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0351,Restaurante El Pilancón,restaurant,406323.8,4287095.4,generated,brick block,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0352,Taller Ojailén,garage,406296.5,4287252.8,generated,block90,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0353,Cervecería del Terri,bar,403630,4282415.9,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0354,Librería San Gregorio Chico,books,403627.8,4282424.2,generated,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0355,Bar Los Raíles,bar,404113.8,4282275.3,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0356,Todo Hogar El Candil,bazaar,403440.6,4282556.1,generated,brick block,bazaar,09:30-21:30,18,basket and receipt,FICTIONALIZED,enterable
+PTO-B0357,Gestoría Santa Ana,agency,403434.3,4282557.6,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0358,Taberna Las Pocitas,bar,403353.1,4282566.8,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0359,Barbería La Comarca,hair,403349,4282567.3,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0360,Boutique Santa Ana,clothes,403274.6,4282590.5,generated,block90,clothes,10:00-20:30,22,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0361,Horno La Galería,bakery,406263.7,4287184.2,generated,block90,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0362,Horno Agua Dulce,bakery,406265.3,4287179.3,generated,block90,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0363,Frutería La Jaula,super,403474.4,4282219.3,generated,modern,super,09:00-21:30,5,basket and receipt,FICTIONALIZED,enterable
+PTO-B0364,Electro El Candil,electronics,403475.4,4282227.1,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0365,Informática La Bellota,electronics,403475.8,4282235.1,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0366,Taberna El Botijo,bar,406426.3,4287117,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0367,Calzados El Candil,clothes,406420.4,4287114.7,generated,modern,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0368,Taller La Noria,garage,405917.7,4286933.2,generated,modern,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0369,Caja El Relevo,bank,405924,4286931.9,generated,modern,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0370,Bar Ojailén,bar,403318.7,4283797.4,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0371,Suministros Ojailén,hardware,403281,4282696.5,generated,block90,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0372,Seguros Las Pocitas,agency,403364.9,4282920.6,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0373,Librería Santa Ana,books,402917.4,4282930.6,generated,retail,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0374,Informática El Pilancón,electronics,403677.9,4283110.6,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0375,Ferretería La Galería,hardware,403860.4,4282169.9,generated,modern,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0376,Caja Pozo Hondo,bank,403437.4,4282800.8,generated,block90,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0377,Ultramarinos San Gregorio Chico,super,403546.5,4282907.3,generated,brick block,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0378,Seguros Sierra Alta,agency,403552.4,4282906.5,generated,brick block,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0379,Calzados La Comarca,clothes,403621.3,4282765.3,generated,modern,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0380,Electro Ojailén,electronics,403625.7,4282765.8,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0381,Alimentación Doña Manuela,super,403941.1,4282611.7,generated,modern,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0382,Panadería El Candil,bakery,403939.7,4282615.9,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0383,Taller Los Raíles,garage,403933.4,4282624.7,generated,modern,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0384,Papelería La Escombrera,books,403670.8,4282965.3,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0385,Cafetería La Escombrera,bar,402998.4,4283116.6,generated,retail,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0386,Vaqueros Hermanos Quero,clothes,403605.8,4283240.6,generated,modern,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0387,Papelería La Rincona,books,403667.7,4282360.2,generated,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0388,Bazar Gran Agua Dulce,bazaar,403663,4282358.9,generated,brick block,bazaar,09:30-21:30,20,basket and receipt,FICTIONALIZED,enterable
+PTO-B0389,Bar El Carburo,bar,403671.3,4282361.2,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0390,Farmacia Pozo Hondo,pharmacy,403958.9,4282652.9,generated,modern,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0391,Cafetería El Relevo,bar,403545.8,4282822.8,generated,retail,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0392,Calzados Sierra Alta,clothes,403442.4,4283117.4,generated,block90,clothes,10:00-20:30,6,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0393,Informática Valle de Alcudia,electronics,404115.1,4282510.4,generated,modern,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0394,Cervecería Pozo Hondo,bar,404114,4282514.4,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0395,Supermercado Valle de Alcudia,super,404111,4282522.8,generated,modern,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0396,Confitería del Terri,bakery,403523,4283269.3,generated,block90,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0397,Taberna Los Raíles,bar,406380.5,4287121,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0398,Taberna Calatrava,bar,406383.5,4287113.7,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0399,Alimentación El Pilancón,super,403965.9,4282490.8,generated,brick block,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0400,Papelería El Barreno,books,403969.8,4282492.2,generated,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0401,Mesón El Botijo,restaurant,403572.1,4282417.5,generated,modern,restaurant,12:30-00:00,7,order from a menu,FICTIONALIZED,enterable
+PTO-B0402,Casa La Rincona,restaurant,403572.8,4282424.5,generated,modern,restaurant,12:30-00:00,5,order from a menu,FICTIONALIZED,enterable
+PTO-B0403,Cafetería La Jaula,bar,403573.2,4282432.9,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0404,Taberna El Barreno,bar,403913.5,4282507.4,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0405,Bazar Gran Pozo Hondo,bazaar,404317.1,4282523.1,generated,block90,bazaar,09:30-21:30,14,basket and receipt,FICTIONALIZED,enterable
+PTO-B0406,Cafetería Pozo Hondo,bar,404308.9,4282525.1,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0407,Supermercado La Vagoneta,super,404263.1,4282610,generated,block90,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0408,Supermercado Ojailén,super,404264.3,4282605.7,generated,block90,super,09:00-21:30,10,basket and receipt,FICTIONALIZED,enterable
+PTO-B0409,Óptica La Galería,optician,403362.3,4282486.3,generated,modern,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0410,Ultramarinos El Relevo,super,403357.4,4282490.2,generated,modern,super,09:00-21:30,9,basket and receipt,FICTIONALIZED,enterable
+PTO-B0411,Papelería El Botijo,books,404047.2,4282514.6,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0412,Todo Hogar Sierra Alta,bazaar,404045.8,4282519,generated,block90,bazaar,09:30-21:30,19,basket and receipt,FICTIONALIZED,enterable
+PTO-B0413,Casa La Escombrera,restaurant,404043.2,4282527.3,generated,block90,restaurant,12:30-00:00,9,order from a menu,FICTIONALIZED,enterable
+PTO-B0414,Vaqueros Ojailén,clothes,403738.9,4282431.1,generated,mid block,clothes,10:00-20:30,14,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0415,Neumáticos El Relevo,garage,403728.5,4282424.2,generated,mid block,garage,08:30-19:30,6,"repair, paint, upgrades, vehicle retrieval, parts",FICTIONALIZED,enterable
+PTO-B0416,Confitería Tercer Turno,bakery,405743.8,4282511.8,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0417,Barbería La Rincona,hair,405750.5,4282510.6,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0418,Gestoría Pozo Hondo,agency,403488,4282917.1,generated,block90,agency,10:00-20:30,0,"job board, homes for sale and rent",FICTIONALIZED,enterable
+PTO-B0419,Boutique El Pilancón,clothes,403482.4,4282918.1,generated,block90,clothes,10:00-20:30,24,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0420,Telefonía El Entibador,electronics,403642,4283014.2,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0421,Óptica La Escombrera,optician,403643.4,4283009.7,generated,brick block,optician,10:00-20:30,2,basket and receipt,FICTIONALIZED,enterable
+PTO-B0422,Informática Tercer Turno,electronics,403644.7,4283005.1,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0423,Farmacia El Barreno,pharmacy,403833.9,4282517.5,generated,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0424,Muebles La Comarca,furniture,403451.9,4282608.3,generated,mid block,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0425,Muebles La Vagoneta,furniture,403692.1,4281984.5,generated,brick block,furniture,10:00-20:30,7,basket and receipt,FICTIONALIZED,enterable
+PTO-B0426,Ultramarinos El Carburo,super,403690.9,4281979.4,generated,brick block,super,09:00-21:30,8,basket and receipt,FICTIONALIZED,enterable
+PTO-B0427,Caja Santa Ana,bank,403918.3,4282494.4,generated,brick block,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0428,Taberna El Candil,bar,403802.9,4282806.1,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0429,Bar La Bellota,bar,404334.2,4284470.7,generated,retail,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0430,Suministros Valle de Alcudia,hardware,403695.8,4282433.2,generated,retail,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0431,Cervecería El Pilancón,bar,403737.9,4282443,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0432,Casa Pozo Hondo,restaurant,403742.1,4282442.7,generated,brick block,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0433,Informática El Barreno,electronics,403685.9,4283026.9,generated,brick block,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0434,Bazar El Entibador,bazaar,403689.2,4283018.5,generated,brick block,bazaar,09:30-21:30,19,basket and receipt,FICTIONALIZED,enterable
+PTO-B0435,Taberna El Carburo,bar,403330.8,4282106.1,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0436,Caja La Vagoneta,bank,403738.8,4283071.8,generated,modern,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0437,Ultramarinos El Pilancón,super,403743.1,4283073.1,generated,modern,super,09:00-21:30,12,basket and receipt,FICTIONALIZED,enterable
+PTO-B0438,Supermercado Pozo Hondo,super,403867.7,4282552.9,generated,brick block,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0439,Bar La Escombrera,bar,404086.4,4282321,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0440,Peluquería El Candil,hair,404093.2,4282320.7,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0441,Boutique Ojailén,clothes,404099.5,4282320.5,generated,modern,clothes,10:00-20:30,21,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0442,Mesón del Terri,restaurant,407597.9,4287225,generated,retail,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0443,Gimnasio Hermanos Quero,gym,404220.6,4282555.1,generated,brick block,gym,07:00-22:30,0,train,FICTIONALIZED,enterable
+PTO-B0444,Papelería Las Pocitas,books,404219.3,4282559.5,generated,brick block,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0445,Horno Sierra Alta,bakery,403474.6,4282836.4,generated,modern,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0446,Boutique La Comarca,clothes,403480.1,4282834.3,generated,modern,clothes,10:00-20:30,25,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0447,Casa El Relevo,restaurant,403763.1,4283038.1,generated,retail,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0448,Taberna Agua Dulce,bar,403537.1,4282772.7,generated,modern,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0449,Horno La Noria,bakery,403435.7,4282917.9,generated,mid block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0450,Suministros Tercer Turno,hardware,404109.2,4282609.8,generated,brick block,hardware,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0451,Boutique Pozo Hondo,clothes,403491.5,4282355.8,generated,modern,clothes,10:00-20:30,23,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0452,Restaurante Tercer Turno,restaurant,403491.9,4282360.4,generated,modern,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0453,Barbería La Bellota,hair,404215.5,4282597.5,generated,mid block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0454,Peluquería Tercer Turno,hair,404216.8,4282593.2,generated,mid block,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0455,Farmacia Santa Ana,pharmacy,404214.1,4282601.6,generated,mid block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0456,Boutique El Candil,clothes,404931.2,4282207.4,generated,modern,clothes,10:00-20:30,18,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0457,Barbería La Noria,hair,404934.9,4282206.4,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0458,Farmacia La Noria,pharmacy,403622,4282395.8,generated,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0459,Peluquería Hermanos Quero,hair,403480.3,4282704.2,generated,block90,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0460,Casa La Lampistería,restaurant,403482.7,4282712.5,generated,block90,restaurant,12:30-00:00,8,order from a menu,FICTIONALIZED,enterable
+PTO-B0461,Horno El Pilancón,bakery,403971.2,4282418.1,generated,mid block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0462,Bar La Lampistería,bar,406238.2,4287015.3,generated,mid block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0463,Supermercado La Noria,super,403502.6,4282914.6,generated,modern,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0464,Barbería del Terri,hair,403510.6,4282913.2,generated,modern,hair,10:00-20:30,0,dye hair,FICTIONALIZED,enterable
+PTO-B0465,Farmacia Santa Ana II,pharmacy,403581.8,4282760.5,generated,block90,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0466,Caja La Escombrera,bank,403331.4,4282450.6,generated,modern,bank,08:30-14:30,0,balance and history,FICTIONALIZED,enterable
+PTO-B0467,Ultramarinos del Terri,super,403325.3,4282442.8,generated,modern,super,09:00-21:30,13,basket and receipt,FICTIONALIZED,enterable
+PTO-B0468,Modas Los Raíles,clothes,403239.5,4282824.4,generated,mid block,clothes,10:00-20:30,19,"basket, receipt, fitting room",FICTIONALIZED,enterable
+PTO-B0469,Cafetería del Terri,bar,403465.8,4282682.7,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0470,Papelería Hermanos Quero,books,403463.4,4282674.4,generated,block90,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0471,Cafetería El Barreno,bar,403650.3,4282052.6,generated,retail,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0472,Farmacia Santa Ana II,pharmacy,403799.8,4282759.7,generated,brick block,pharmacy,09:30-21:00,3,basket and receipt,FICTIONALIZED,enterable
+PTO-B0473,Taberna La Rincona,bar,403845.3,4282425.1,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0474,Confitería Calatrava,bakery,403852.7,4282424.7,generated,brick block,bakery,07:30-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0475,Bar San Gregorio Chico,bar,403819.4,4282468.8,generated,brick block,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0476,Bazar Gran La Bellota,bazaar,403819.2,4282475.6,generated,brick block,bazaar,09:30-21:30,15,basket and receipt,FICTIONALIZED,enterable
+PTO-B0477,Taberna Pozo Hondo,bar,403872.1,4282594.5,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0478,Cafetería La Bellota,bar,403879,4282594.5,generated,block90,bar,07:00-00:00,8,order food and drink,FICTIONALIZED,enterable
+PTO-B0479,Telefonía Santa Ana,electronics,403885.7,4282594.6,generated,block90,electronics,10:00-20:30,6,basket and receipt,FICTIONALIZED,enterable
+PTO-B0480,Supermercado El Botijo,super,403825.1,4282503.4,generated,brick block,super,09:00-21:30,11,basket and receipt,FICTIONALIZED,enterable
+PTO-B0481,Todo Hogar del Terri,bazaar,403897.7,4282195.5,generated,modern,bazaar,09:30-21:30,19,basket and receipt,FICTIONALIZED,enterable
+PTO-B0482,Papelería Ojailén,books,403864.1,4282818.2,generated,historic,books,10:00-20:30,4,basket and receipt,FICTIONALIZED,enterable
+PTO-B0483,Gimnasio Los Raíles,gym,403645.8,4283147.9,generated,block90,gym,07:00-22:30,0,train,FICTIONALIZED,enterable
+PTO-B0484,Ultramarinos Agua Dulce,super,403565.4,4282246.9,generated,modern,super,09:00-21:30,9,basket and receipt,FICTIONALIZED,enterable
