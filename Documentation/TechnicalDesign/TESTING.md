@@ -5,7 +5,7 @@
 | Rules | `node ../Tests/unit.mjs` | Gait, checkout, stock, opening hours, resale, heat, reputation, career |
 | Facades | `node ../Tests/facade_diversity.mjs` | Repetition between neighbouring buildings |
 | Playthrough | `node ../Tests/playthrough.mjs` | Mission 1 played with simulated keys, saves, bar, traffic, missions 2 and 3, taxi |
-| Systems | `node ../Tests/systems.mjs` | Doors, every interior, shop, clothes, home, dealer, workshop, 20 vehicles, jobs, police, pursuit, combat, heist, bullring, save migration |
+| Systems | `node ../Tests/systems.mjs` | Doors, every interior, shop, clothes, home, dealer, workshop, 20 vehicles, jobs, police, pursuit, combat, heist, bullring, street sweep, oncoming traffic, save migration |
 | World | `python ../Tools/Validation/validate_world.py` | Geography against its sources |
 
 `npm test` runs the first four. `CHROME_PATH` may point to a Chromium binary. Add `--shots dir` to the browser suites for screenshots.

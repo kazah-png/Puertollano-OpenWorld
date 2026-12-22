@@ -10,7 +10,8 @@
 | Sprint, jump, crouch, stamina, fitness | Implemented | |
 | Driving 20 vehicles | Tested | Every model accelerates, tops out and brakes differently |
 | First-person cockpit, motorcycle riders | Implemented | Gauges are decorative |
-| Puertollano to Argamasilla by road | Tested | Driven end to end with simulated keys |
+| Puertollano to Argamasilla by road | Tested | Driven end to end with simulated keys; ten of ten random runs arrived |
+| Every street drivable | Tested | A car-sized probe along all drivable streets |
 | GPS, map, minimap | Tested routing; UI implemented | |
 | Traffic, pedestrians | Tested | |
 | Missions 1 to 3 | Tested | |
@@ -45,7 +46,7 @@
 
 ## Known issues
 
-- Underpasses are drawn at surface level, so the railway underpass crosses the tracks.
+- Underpasses are drawn at surface level, so the railway underpass crosses the tracks. Roads under a low bridge cross it at deck level, through a gap in the parapet.
 - Facades are typological. A resident will recognise streets, volumes and landmarks, not each front.
 - Mining-colony houses repeat within 60 m in half of the cases; the real colonies are uniform too.
 - 1 of 484 shop doors opens into another building.

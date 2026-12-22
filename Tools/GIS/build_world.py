@@ -242,6 +242,7 @@ def main():
             k = np.ones(5) / 5; off = np.convolve(np.pad(off, 2, mode='edge'), k, 'valid') * np.minimum(1, np.minimum(S, L.length - S) / 4.5); q = [(p[0] + a[0] * o, p[1] + a[1] * o) for p, a, o in zip(P, N, off)]; g = LineString(q).simplify(.06); e['p'] = np.array(g.coords); e['L'] = g; moved += 1
         L = e['L']; inner = LineString([L.interpolate(.12, normalized=True), L.interpolate(.88, normalized=True)]) if 8 <= L.length < 25 else L; dm = min(p.distance(inner) for p in near)
         if dm < .3: blocked += 1
+        if dm <= .8 and e['c'] >= 6: e['w'], e['pk'], e['sw'] = 2.8, 0, min(e['sw'], .3)
         if dm > .8 and 2 * (dm - .5) < e['w']: e['w'] = round(max(2.8, 2 * (dm - .5)), 2); e['pk'] = 0; e['sw'] = min(e['sw'], .6)
     # A few cadastral parts still straddle a public street (arches, stale footprints): open the passage in the part, not in the street.
     cut_parts = 0

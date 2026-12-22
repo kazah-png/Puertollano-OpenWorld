@@ -4,7 +4,7 @@ export const AXES = ['civil', 'law', 'crime', 'trade', 'community', 'prof'];
 export const freshRep = () => Object.fromEntries(AXES.map(a => [a, 0]));
 // event: [heat, {axis: change}]
 export const EVENTS = {
-  hit: [14, { civil: -5, law: -3, community: -2 }], hitPolice: [30, { law: -8, crime: 4 }], theft: [18, { law: -5, civil: -2, crime: 4 }], shot: [16, { civil: -4, law: -5, crime: 3 }], robbery: [70, { law: -22, civil: -8, crime: 18, trade: -8 }], evade: [10, { law: -3, crime: 2 }], crashPolice: [12, { law: -3 }],
+  hit: [7, { civil: -5, law: -3, community: -2 }], hitPolice: [30, { law: -8, crime: 4 }], theft: [18, { law: -5, civil: -2, crime: 4 }], shot: [16, { civil: -4, law: -5, crime: 3 }], robbery: [70, { law: -22, civil: -8, crime: 18, trade: -8 }], evade: [10, { law: -3, crime: 2 }], crashPolice: [12, { law: -3 }],
   purchase: [0, { trade: .6 }], fare: [0, { prof: 1.2, civil: .4 }], delivery: [0, { prof: 1.2, trade: .5 }], bus: [0, { prof: 1.5, community: .6 }], photo: [0, { prof: 1, community: .8 }], story: [0, { community: 5, civil: 3 }], crimeStory: [0, { crime: 8, law: -4 }], donate: [0, { community: 4, civil: 1 }], culture: [0, { community: 1 }], escaped: [0, { crime: 5, law: -2 }], arrested: [0, { law: 3, crime: -3 }],
   policeCall: [0, { law: 2.5, prof: 1.5, civil: 1, crime: -1 }], policeCalm: [0, { law: 1.5, prof: 2, civil: 2.5, community: 1 }], misconduct: [0, { law: -7, prof: -6, civil: -5 }]
 };
