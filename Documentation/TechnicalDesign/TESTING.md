@@ -23,3 +23,9 @@
 The browser suites render in software and step time by hand. They prove logic, not frame rate, feel or sound. The systems suite moves the player with `PT.teleport`; only mission 1 is driven end to end.
 
 Each browser suite writes its last result next to itself (`Tests/last_run*.json`, not committed).
+
+## Last full run before 0.0.1
+
+22 December 2026, commit 78054d6, on the GitHub build server and locally: unit 25/25, handling 20/20, facades within limits, playthrough 18/18, systems 24/24, world 19/19, services 20/20, placement 12/12, phase5 22/22, landmarks 17/17.
+
+One check of phase5 (the legs of pedestrians stop when the body stops) failed once for a single person in one local run and passed in the others. The cause was not found.
