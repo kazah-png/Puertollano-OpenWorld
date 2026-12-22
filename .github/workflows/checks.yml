@@ -1,7 +1,12 @@
+# World data, rules and the game in a browser. Runs on every push and pull request.
 name: checks
-on: [push, pull_request]
+on:
+  push: { branches: [main] }
+  pull_request:
+concurrency: { group: 'checks-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   world:
+    name: World data
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -10,9 +15,23 @@ jobs:
       - run: pip install -r Tools/requirements.txt
       - run: python Tools/GIS/build_world.py
       - run: python Tools/Validation/validate_world.py
+      - run: python Tools/Validation/geography.py
+      - uses: actions/upload-artifact@v4
+        with: { name: world, path: Data/Generated, retention-days: 3 }
+  game:
+    name: Game (${{ matrix.suite }})
+    needs: world
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { suite: [unit, facade_diversity, playthrough, systems, world] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: world, path: Data/Generated }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - run: npm install && npm run build
+      - run: npm install && npm run build && npx playwright install --with-deps chromium
         working-directory: Prototype
-      - run: npx playwright install --with-deps chromium && npm test
-        working-directory: Prototype
+      - run: node Tests/${{ matrix.suite }}.mjs
