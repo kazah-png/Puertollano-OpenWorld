@@ -1,314 +1,104 @@
 {
-  "about": "Handmade corrections applied after the world package is loaded. Matched by street name and box [x0,z0,x1,z1] in game metres, so a rebuild of the world keeps them.",
-  "streets": [
-    {
-      "id": "PASEO-RAMPS",
-      "box": [
-        -128,
-        -325,
-        -94,
-        -284
-      ],
-      "classes": [
-        8
-      ],
-      "path": 2.4,
-      "why": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"
-    },
-    {
-      "id": "GARCIA-PAREDES",
-      "name": "Calle García de Paredes",
-      "occupancy": 0.42,
-      "why": "Owner report: too many parked cars"
-    },
-    {
-      "id": "FERNANDO-SANTO",
-      "name": "Calle Fernando El Santo",
-      "occupancy": 0.5,
-      "why": "Owner report: crowded kerbs"
-    },
-    {
-      "id": "FERNANDO-SANTO-EXIT",
-      "name": "Calle Fernando El Santo",
-      "box": [
-        -620,
-        -1640,
-        -440,
-        -1195
-      ],
-      "parking": false,
-      "why": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
-    },
-    {
-      "id": "FERNANDO-SANTO-PROLONGACION",
-      "name": "Calle Prolongación Fernando el Santo",
-      "box": [
-        -900,
-        -1640,
-        -540,
-        -1400
-      ],
-      "parking": false,
-      "why": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"
-    }
-  ],
-  "grand": [
-    "Paseo de San Gregorio",
-    "Paseo de San Gregorío",
-    "Plaza del Pilancón de los Burros"
-  ],
-  "open": [],
-  "trees": [],
-  "slabs": [
-    {
-      "id": "RED-BRIDGE",
-      "name": "Puente de Calle Estación, Calle Real y Calle Torrecilla",
-      "c": [
-        -533,
-        11
-      ],
-      "a": [
-        0.2707,
-        0.9627
-      ],
-      "hu": 29.5,
-      "hv": 25,
-      "min": 717,
-      "color": "#a3281e",
-      "status": "PARTIALLY_RECONSTRUCTED",
-      "why": "Three separate decks were drawn over the tracks. OpenStreetMap maps one 64 m cover over three tracks here. Red from the owner's report"
-    }
-  ],
-  "decks": [
-    {
-      "id": "CORDOBA-STEEL",
-      "near": [
-        -1324,
-        689
-      ],
-      "r": 45,
-      "style": "steel",
-      "status": "REFERENCE_REQUIRED",
-      "why": "Railway bridge over the Córdoba road. Steel girders are an assumption until the owner confirms"
-    },
-    {
-      "id": "CORDOBA-STEEL-2",
-      "near": [
-        -1261,
-        625
-      ],
-      "r": 45,
-      "style": "steel",
-      "status": "REFERENCE_REQUIRED",
-      "why": "Same line, second bridge"
-    }
-  ],
-  "viaducts": [
-    {
-      "id": "PASEO-VIADUCT",
-      "near": [
-        -170,
-        -755
-      ],
-      "r": 75,
-      "hu": 43,
-      "hv": 36,
-      "status": "REFERENCE_BASED",
-      "why": "The railway behind the Paseo runs on one open viaduct over the whole roundabout, on red and white pillars. It was drawn as an embankment with two short bridges per track. References: OpenStreetMap ways 43027971, 1079278391, 1079278393; PNOA; Wikimedia Commons 'Puertollano - Viaducto del ferrocarril.jpg' (CC0)"
-    }
-  ],
-  "buildings": [
-    {
-      "id": "STADIUM",
-      "near": [
-        1583,
-        521
-      ],
-      "r": 75,
-      "why": "One solid block with windows. Rebuilt as stands round a pitch"
-    },
-    {
-      "id": "CHURCH-GRACIA",
-      "near": [
-        -150,
-        -668
-      ],
-      "r": 19,
-      "why": "Rebuilt after public photographs: rubble walls, brick bell gable"
-    },
-    {
-      "id": "CHURCH-SANTA-BARBARA",
-      "near": [
-        1114,
-        164
-      ],
-      "r": 21,
-      "why": "Rebuilt after public photographs: white walls, brick piers, bell gable"
-    },
-    {
-      "id": "CONCHA",
-      "near": [
-        -26,
-        -39
-      ],
-      "r": 6,
-      "why": "A bandstand drawn as a house"
-    }
-  ],
-  "paint": [
-    {
-      "id": "HOSPITAL-MAIN",
-      "near": [
-        -303,
-        -2040
-      ],
-      "r": 42,
-      "minLevels": 4,
-      "col": [
-        0.4,
-        0.375,
-        0.33
-      ],
-      "mat": 0,
-      "why": "Exposed concrete tower, Wikimedia Commons 'Hospital Santa Bárbara de Puertollano' series (CC BY-SA 4.0)"
-    },
-    {
-      "id": "HOSPITAL-URGENCIAS",
-      "near": [
-        -273,
-        -2082
-      ],
-      "r": 17,
-      "col": [
-        0.5,
-        0.185,
-        0.085
-      ],
-      "mat": 1,
-      "why": "Salmon brick emergency wing, same photographs"
-    },
-    {
-      "id": "FIRE",
-      "near": [
-        -320,
-        -1306
-      ],
-      "r": 22,
-      "col": [
-        0.62,
-        0.58,
-        0.5
-      ],
-      "mat": 0,
-      "status": "REFERENCE_REQUIRED",
-      "why": "Neutral until a photograph is available"
-    },
-    {
-      "id": "POLICE",
-      "near": [
-        -505,
-        -2036
-      ],
-      "r": 36,
-      "col": [
-        0.62,
-        0.62,
-        0.6
-      ],
-      "mat": 0,
-      "status": "PARTIALLY_RECONSTRUCTED",
-      "why": "White roofs and light walls in the aerial photograph"
-    },
-    {
-      "id": "RIVILLA",
-      "near": [
-        373,
-        -1877
-      ],
-      "r": 60,
-      "col": [
-        0.56,
-        0.54,
-        0.49
-      ],
-      "mat": 0,
-      "why": "Pale block walls, Wikimedia Commons 'PuertollanoPabellonDeportes.jpg'"
-    }
-  ],
-  "clear": [
-    {
-      "id": "CONCHA",
-      "at": [
-        -26,
-        -40
-      ],
-      "r": 8
-    },
-    {
-      "id": "CLOCK",
-      "at": [
-        -44,
-        -108
-      ],
-      "r": 6.5
-    },
-    {
-      "id": "STADIUM",
-      "at": [
-        1590,
-        550
-      ],
-      "r": 88
-    },
-    {
-      "id": "NEW-HOSPITAL",
-      "at": [
-        -421,
-        -1946
-      ],
-      "r": 62
-    },
-    {
-      "id": "CHURCH-GRACIA",
-      "at": [
-        -149,
-        -668
-      ],
-      "r": 13
-    },
-    {
-      "id": "CHURCH-SB",
-      "at": [
-        1113,
-        163
-      ],
-      "r": 14
-    }
-  ],
-  "level": [
-    {
-      "id": "STADIUM",
-      "at": [
-        1590,
-        550
-      ],
-      "r": 84,
-      "why": "Flat ground under the pitch and stands"
-    }
-  ],
-  "shops": [
-    {
-      "id": "NAVARROS-BAZAAR",
-      "name": "Bazar",
-      "kind": "bazaar",
-      "street": "Calle Los Navarros",
-      "near": [
-        -706,
-        -128
-      ],
-      "r": 18,
-      "status": "UNVERIFIED",
-      "why": "The owner reports a corner bazaar in Calle Los Navarros. No open source names it or says which corner, so it has a neutral sign until a photo confirms it"
-    }
-  ]
+ "about": "Handmade corrections applied after the world package is loaded. Matched by street name and box [x0,z0,x1,z1] in game metres, so a rebuild of the world keeps them.",
+ "streets": [
+  {"id": "PASEO-RAMPS", "box": [-128, -325, -94, -284], "classes": [8], "path": 2.4, "why": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"},
+  {"id": "GARCIA-PAREDES", "name": "Calle García de Paredes", "occupancy": 0.42, "why": "Owner report: too many parked cars"},
+  {"id": "FERNANDO-SANTO", "name": "Calle Fernando El Santo", "occupancy": 0.5, "why": "Owner report: crowded kerbs"},
+  {"id": "FERNANDO-SANTO-EXIT", "name": "Calle Fernando El Santo", "box": [-620, -1640, -440, -1195], "parking": false, "why": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"},
+  {"id": "FERNANDO-SANTO-PROLONGACION", "name": "Calle Prolongación Fernando el Santo", "box": [-900, -1640, -540, -1400], "parking": false, "why": "Owner report repeated in Phase V. PNOA aerial photograph shows continuous lanes with one footway and no bays on the exits of the junction by Las Pocitas. The Phase III and IV corrections only halved how many cars stood there on 'Calle Fernando El Santo', and most of the bays were on 'Calle Prolongación Fernando el Santo', a different street name"}
+ ],
+ "grand": [
+  "Paseo de San Gregorio",
+  "Paseo de San Gregorío",
+  "Plaza del Pilancón de los Burros"
+ ],
+ "open": [],
+ "trees": [],
+ "slabs": [
+  {"id": "RED-BRIDGE", "name": "Puente de Calle Estación, Calle Real y Calle Torrecilla", "c": [-533, 11], "a": [0.2707, 0.9627], "hu": 29.5, "hv": 25, "min": 717, "color": "#a3281e", "status": "PARTIALLY_RECONSTRUCTED", "why": "Three separate decks were drawn over the tracks. OpenStreetMap maps one 64 m cover over three tracks here. Red from the owner's report"}
+ ],
+ "decks": [
+  {"id": "CORDOBA-STEEL", "near": [-1324, 689], "r": 45, "style": "steel", "status": "REFERENCE_REQUIRED", "why": "Railway bridge over the Córdoba road. Steel girders are an assumption until the owner confirms"},
+  {"id": "CORDOBA-STEEL-2", "near": [-1261, 625], "r": 45, "style": "steel", "status": "REFERENCE_REQUIRED", "why": "Same line, second bridge"}
+ ],
+ "viaducts": [
+  {"id": "PASEO-VIADUCT", "near": [-170, -755], "r": 75, "hu": 43, "hv": 36, "status": "REFERENCE_BASED", "why": "The railway behind the Paseo runs on one open viaduct over the whole roundabout, on red and white pillars. It was drawn as an embankment with two short bridges per track. References: OpenStreetMap ways 43027971, 1079278391, 1079278393; PNOA; Wikimedia Commons 'Puertollano - Viaducto del ferrocarril.jpg' (CC0)"}
+ ],
+ "buildings": [
+  {"id": "STADIUM", "near": [1583, 521], "r": 75, "why": "One solid block with windows. Rebuilt as stands round a pitch"},
+  {"id": "CHURCH-GRACIA", "near": [-150, -668], "r": 19, "why": "Rebuilt after public photographs: rubble walls, brick bell gable"},
+  {"id": "CHURCH-SANTA-BARBARA", "near": [1114, 164], "r": 21, "why": "Rebuilt after public photographs: white walls, brick piers, bell gable"},
+  {"id": "CONCHA", "near": [-26, -39], "r": 6, "why": "A bandstand drawn as a house"},
+  {"id": "CHURCH-SALESIANOS", "near": [701, 19], "r": 9, "why": "The parish church of Maria Auxiliadora was a flat box. It is a long nave with a tiled roof whose gable faces the square"},
+  {"id": "POLICE-NATIONAL", "near": [-505, -2036], "r": 45, "why": "One low block. The aerial photograph shows two parallel bars with a gap between them and an entrance court towards the avenue", "with": [{"p": [-517.2, -2066.9, -505.4, -2065, -508.7, -2008.8, -520.9, -2011.6], "l": 3, "h": 11.4}, {"p": [-501.6, -2060.7, -489, -2059.4, -492.8, -2024.7, -504.6, -2026], "l": 2, "h": 8.2}]}
+ ],
+ "paint": [
+  {"id": "HOSPITAL-MAIN", "near": [-303, -2040], "r": 42, "minLevels": 4, "col": [0.4, 0.375, 0.33], "mat": 0, "why": "Exposed concrete tower, Wikimedia Commons 'Hospital Santa Bárbara de Puertollano' series (CC BY-SA 4.0)"},
+  {"id": "HOSPITAL-URGENCIAS", "near": [-273, -2082], "r": 17, "col": [0.5, 0.185, 0.085], "mat": 1, "why": "Salmon brick emergency wing, same photographs"},
+  {"id": "FIRE", "near": [-320, -1306], "r": 22, "col": [0.62, 0.58, 0.5], "mat": 0, "status": "REFERENCE_REQUIRED", "why": "Neutral until a photograph is available"},
+  {"id": "POLICE", "near": [-505, -2036], "r": 36, "col": [0.62, 0.62, 0.6], "mat": 0, "status": "PARTIALLY_RECONSTRUCTED", "why": "White roofs and light walls in the aerial photograph"},
+  {"id": "RIVILLA", "near": [373, -1877], "r": 60, "col": [0.56, 0.54, 0.49], "mat": 0, "why": "Pale block walls, Wikimedia Commons 'PuertollanoPabellonDeportes.jpg'"}
+ ],
+ "clear": [
+  {"id": "CONCHA", "at": [-26, -40], "r": 8},
+  {"id": "CLOCK", "at": [-44, -108], "r": 6.5},
+  {"id": "STADIUM", "at": [1590, 550], "r": 88},
+  {"id": "NEW-HOSPITAL", "at": [-421, -1946], "r": 62},
+  {"id": "CHURCH-GRACIA", "at": [-149, -668], "r": 13},
+  {"id": "CHURCH-SB", "at": [1113, 163], "r": 14},
+  {"id": "CONCHA-2", "at": [-27.8, -42], "r": 10},
+  {"id": "FLEMING", "at": [251.6, 93.8], "r": 5},
+  {"id": "INDUSTRIAL", "at": [1978, 555], "r": 15.5},
+  {"id": "REFINERY-MONUMENT", "at": [817, 220], "r": 9},
+  {"id": "MARKET-LETTERS", "at": [59.4, 1.8], "r": 7.5},
+  {"id": "GATE-LETTERS", "at": [38.6, -2151.3], "r": 8.5},
+  {"id": "WORK-MEMORIAL", "at": [1084, 269], "r": 6},
+  {"id": "POCITAS-COURT", "at": [-324, -1373], "r": 15.5},
+  {"id": "POCITAS-FOUNTAIN", "at": [-373.8, -1375.5], "r": 8},
+  {"id": "SALESIANOS", "at": [697, 27], "r": 9},
+  {"id": "BARATARIA", "at": [242, 153], "r": 5},
+  {"id": "FUENTE-ALARGADA", "at": [-162.5, -590], "r": 9}
+ ],
+ "level": [
+  {"id": "STADIUM", "at": [1590, 550], "r": 84, "why": "Flat ground under the pitch and stands"}
+ ],
+ "shops": [
+  {"id": "NAVARROS-BAZAAR", "name": "Bazar", "kind": "bazaar", "street": "Calle Los Navarros", "near": [-706, -128], "r": 18, "status": "UNVERIFIED", "why": "The owner reports a corner bazaar in Calle Los Navarros. No open source names it or says which corner, so it has a neutral sign until a photo confirms it"},
+  {"id": "ESTANCO-130155", "name": "Estanco · Aduana 7", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Aduana, 7", "near": [-236.6, 85.6], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130155; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130156", "name": "Estanco · Paseo San Gregorio 67", "sign": "ESTANCO", "kind": "tobacco", "street": "Paseo San Gregorio, 67", "near": [-158.8, -348.6], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130156; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130157", "name": "Estanco · Av. Primero de Mayo 41", "sign": "ESTANCO", "kind": "tobacco", "street": "Avenida Primero de Mayo, 41", "near": [325.0, 132.2], "r": 22, "open": 9, "close": 20.5, "source": "hacienda", "status": "REFERENCE_BASED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130157; position from the CartoCiudad geocoder (nearest door number published)"},
+  {"id": "ESTANCO-130159", "name": "Estanco · Calveros 29", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Calveros, 29", "near": [-396.2, 390.0], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130159; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130160", "name": "Estanco · Olivo 36", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Olivo, 36", "near": [-88.5, 425.4], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130160; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130161", "name": "Estanco · Paseo San Gregorio 13", "sign": "ESTANCO", "kind": "tobacco", "street": "Paseo San Gregorio, 13", "near": [-52.7, -7.3], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130161; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130162", "name": "Estanco · Paseo San Gregorio 91", "sign": "ESTANCO", "kind": "tobacco", "street": "Paseo San Gregorio, 91", "near": [-185.7, -546.8], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130162; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130163", "name": "Estanco · Av. Primero de Mayo 96", "sign": "ESTANCO", "kind": "tobacco", "street": "Avenida Primero de Mayo, 96", "near": [676.3, 217.1], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130163; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130165", "name": "Estanco · Av. Ciudad Real 11", "sign": "ESTANCO", "kind": "tobacco", "street": "Avenida Ciudad Real, 11", "near": [31.8, -1140.9], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130165; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130166", "name": "Estanco · Juan Bravo 11", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Juan Bravo, 11", "near": [19.3, 213.5], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130166; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130167", "name": "Estanco · Ctra. Almodóvar 17", "sign": "ESTANCO", "kind": "tobacco", "street": "Carretera de Almodóvar, 17", "near": [-260.0, -1045.7], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130167; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130168", "name": "Estanco · Menéndez Pelayo 16", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Menéndez Pelayo, 16", "near": [319.9, 24.7], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130168; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130169", "name": "Estanco · Cruces 30", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Cruces, 30", "near": [-353.3, -189.2], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130169; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130170", "name": "Estanco · Gran Capitán 18", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Gran Capitán, 18", "near": [137.1, 376.5], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130170; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130171", "name": "Estanco · Asdrúbal 40", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Asdrúbal, 40", "near": [-149.5, 817.3], "r": 22, "open": 9, "close": 20.5, "source": "hacienda", "status": "REFERENCE_BASED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130171; position from the CartoCiudad geocoder (nearest door number published)"},
+  {"id": "ESTANCO-130172", "name": "Estanco · Paseo San Gregorio 28", "sign": "ESTANCO", "kind": "tobacco", "street": "Paseo San Gregorio, 28", "near": [-14.0, -153.4], "r": 22, "open": 9, "close": 20.5, "source": "hacienda", "status": "REFERENCE_BASED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130172; position from the CartoCiudad geocoder (nearest door number published)"},
+  {"id": "ESTANCO-130173", "name": "Estanco · Vélez 4", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Vélez, 4", "near": [-138.5, -97.9], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130173; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130065", "name": "Estanco · Enrique Ferrándiz 16", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle Enrique Ferrándiz, 16", "near": [2431.8, -4368.3], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130065; position from the CartoCiudad geocoder"},
+  {"id": "ESTANCO-130066", "name": "Estanco · José María Roales 1", "sign": "ESTANCO", "kind": "tobacco", "street": "Calle José María Roales, 1", "near": [2559.5, -4389.5], "r": 16, "open": 9, "close": 20.5, "source": "hacienda", "status": "VERIFIED", "why": "Official list of the Comisionado para el Mercado de Tabacos, code 130066; position from the CartoCiudad geocoder"}
+ ],
+ "fountains": [
+  {"id": "FUENTE-LEONES", "near": [7.9, 72], "r": 10, "set": {"bare": 1}, "why": "Four bronze lions, wide bowl and water bell are modelled in landmarks5.js"},
+  {"id": "FUENTE-ALARGADA", "near": [-162, -616.6], "r": 10, "set": {"bare": 1, "pond": null}, "why": "The owner reported that the central jets were missing. The aerial photograph shows a raised trough of about 20 x 4.5 m down the middle of the pool"},
+  {"id": "FLEMING", "near": [251.6, 93.8], "r": 6, "set": {"bare": 1, "name": "Fuente del Doctor Fleming"}, "why": "Granite pillar with the bust of Doctor Fleming instead of a generic centrepiece"},
+  {"id": "OBELISCO", "near": [-160.8, -576.1], "r": 8, "set": {"bare": 1}, "why": "The obelisk stands in the middle"},
+  {"id": "POCITAS-CENTRAL", "near": [-373.8, -1375.5], "r": 4, "radius": 5, "name": "Fuente central de las Pocitas", "set": {"bare": 1}, "why": "Round basin of 10 m seen in the aerial photograph and missing from OpenStreetMap"}
+ ],
+ "props": [
+  {"id": "INDUSTRIAL-MONUMENT", "near": [1978, 555], "r": 9, "k": 15, "why": "Generic memorial block replaced by the model in landmarks5.js"}
+ ],
+ "areas": [
+  {"id": "PLAZA-VILLAREAL", "k": 10, "p": [-190, -125, -176, -125, -171, -108, -172, -101, -186, -101, -196, -109], "why": "OpenStreetMap places Plaza Villarreal (spelt Villareal there) here as a point. The paved shape is read from the aerial photograph"}
+ ],
+ "dropShops": [
+  {"id": "ESTANCO-MACRINO", "name": "Estanco Macrino", "near": [2431, -4369], "r": 20, "why": "Same shop as code 130065 of the official list"},
+  {"id": "EXPENDEDURIA-14", "name": "Expendeduria 14", "near": [22, 154], "r": 20, "why": "Not at this address in the official list"}
+ ]
 }

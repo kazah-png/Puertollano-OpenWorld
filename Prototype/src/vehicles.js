@@ -31,7 +31,9 @@ export const TYPES = [
   { id: 'police', cls: 'police', name: 'Patrulla comarcal', L: 4.55, W: 1.82, belt: .95, roof: 1.46, hood: .85, cab: [-1.92, 1.1], top: [-1.5, .22], wb: 2.7, m: 1520, P: 140, wr: .34, drv: 'f', gr: 1.06, soft: .85, n: 6, pol: 1, price: 0, year: 2022 },
   { id: 'bus', cls: 'bus', name: 'Autobús urbano', L: 9.6, W: 2.42, belt: 1.15, roof: 2.95, hood: 1.14, cab: [-4.72, 4.72], top: [-4.72, 4.6], wb: 5.0, m: 8800, P: 185, wr: .46, van: 1, win: 6, drv: 'r', gr: .85, soft: 1.5, st: .6, cd: 2.6, n: 6, price: 0, year: 2020 },
   { id: 'ambulance', cls: 'van', name: 'Ambulancia comarcal', L: 5.7, W: 2.04, belt: 1.32, roof: 2.55, hood: 1.18, cab: [-2.8, 1.95], top: [-2.78, 1.15], wb: 3.6, m: 2700, P: 125, wr: .36, van: 1, drv: 'f', gr: .98, soft: 1.3, st: .95, cd: .85, n: 6, svc: 1, price: 0, year: 2021 },
-  { id: 'firetruck', cls: 'bus', name: 'Bomba urbana', L: 7.6, W: 2.4, belt: 1.45, roof: 2.95, hood: 1.42, cab: [-3.72, 3.72], top: [-3.7, 3.45], wb: 4.2, m: 11500, P: 230, wr: .48, van: 1, drv: 'r', gr: .92, soft: 1.3, st: .75, cd: 2.4, n: 6, svc: 1, price: 0, year: 2019 }
+  { id: 'firetruck', cls: 'bus', name: 'Bomba urbana', L: 7.6, W: 2.4, belt: 1.45, roof: 2.95, hood: 1.42, cab: [-3.72, 3.72], top: [-3.7, 3.45], wb: 4.2, m: 11500, P: 230, wr: .48, van: 1, drv: 'r', gr: .92, soft: 1.3, st: .75, cd: 2.4, n: 6, svc: 1, price: 0, year: 2019 },
+  { id: 'police_local', cls: 'police', name: 'Patrulla municipal', L: 4.35, W: 1.8, belt: 1.0, roof: 1.58, hood: .95, cab: [-1.9, 1.05], top: [-1.72, .3], wb: 2.62, m: 1480, P: 110, wr: .33, drv: 'f', gr: 1.04, soft: .95, n: 6, pol: 2, price: 0, year: 2021 },
+  { id: 'police_civil', cls: 'police', name: 'Patrulla rural', L: 4.6, W: 1.86, belt: 1.12, roof: 1.74, hood: 1.08, cab: [-2.05, 1.0], top: [-1.95, .3], wb: 2.7, m: 1720, P: 125, wr: .37, drv: 'a', off: .7, gr: 1.02, soft: 1.2, n: 6, pol: 3, price: 0, year: 2020 }
 ];
 export const typeIndex = id => TYPES.findIndex(T => T.id === id);
 const GEARS = { 1: [1], 4: [3.6, 2.05, 1.34, 1], 5: [3.6, 2.1, 1.42, 1.05, .82], 6: [3.7, 2.25, 1.58, 1.2, .97, .8], 7: [4.2, 2.6, 1.75, 1.3, 1, .82, .68] };
@@ -157,7 +159,10 @@ export class Traffic {
   parkedNear(x, z, r) {
     if (this.pc && Math.hypot(this.pc.x - x, this.pc.z - z) < 40) return this.pc.l; const l = []; for (const e of edgesAround(x, z, r, e => e.slots)) {
       let a = this.parked.get(e.i); if (!a) { a = []; for (const b of e.slots) { const n = e.i * 41 + b.s * 7; if (hash(n) > b.occ) continue; let type = mixType(hash(n + 2)); for (let k = 3; TYPES[type].L > b.L - .55 || TYPES[type].W > b.W - .12; k++) type = mixType(hash(n + k * 11)); const c = { x: b.x, z: b.z, yaw: b.yaw + (hash(n + 1) - .5) * .05 + (e.one || hash(n + 9) > .15 ? 0 : Math.PI), y: groundHeight(b.x, b.z), pitch: 0, type, color: paintFor(n + 3), v: 0, parked: 1, id: e.i + ':' + Math.round(b.s) + (b.side < 0 ? 'L' : 'R') }, sx = Math.sin(c.yaw), cz = Math.cos(c.yaw), f = 1.2; c.pitch = -Math.atan((groundHeight(c.x + sx * f, c.z + cz * f) - groundHeight(c.x - sx * f, c.z - cz * f)) / 2 / f); c.roll = Math.atan((groundHeight(c.x + cz * .7, c.z - sx * .7) - groundHeight(c.x - cz * .7, c.z + sx * .7)) / 1.4); a.push(c); } this.parked.set(e.i, a); }
-      for (const c of a) if (!c.gone) l.push(c); } this.pc = { x, z, l }; return l;
+      for (const c of a) if (!c.gone) l.push(c); }
+    // Vehicles that always stand in the same place, such as the ambulances at their base.
+    this.fixed ||= (this.W.standing || []).map((s, i) => ({ x: s.x, z: s.z, yaw: s.yaw, y: groundHeight(s.x, s.z), pitch: 0, roll: 0, type: TYPES.findIndex(T => T.id === s.t), color: new THREE.Color(.86, .87, .86), v: 0, parked: 1, id: 'fixed:' + i })); for (const c of this.fixed) if (!c.gone && Math.abs(c.x - x) < r && Math.abs(c.z - z) < r) l.push(c);
+    this.pc = { x, z, l }; return l;
   }
 }
 const massOf = (T, c) => T.m + (T.bike ? 0 : 90);

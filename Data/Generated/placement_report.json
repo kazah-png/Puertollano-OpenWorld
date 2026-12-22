@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T15:28:45.903Z",
+ "generated": "2026-12-22T16:52:00.616Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
@@ -1137,10 +1137,14 @@
  "places": [
   {
    "name": "Concha de la Música",
-   "x": -26,
-   "z": -40,
+   "x": -28,
+   "z": -42,
    "fidelity": "REFERENCE_BASED",
-   "note": ""
+   "note": {
+    "h": 7.7,
+    "stage": 2.56,
+    "yaw": -2.9161879402685935
+   }
   },
   {
    "name": "Reloj Floral",
@@ -1161,7 +1165,44 @@
    "x": 8,
    "z": 72,
    "fidelity": "REFERENCE_BASED",
+   "note": {
+    "lions": 4
+   }
+  },
+  {
+   "name": "Fuente Alargada",
+   "x": -163,
+   "z": -618,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "jets": 18,
+    "length": 20
+   }
+  },
+  {
+   "name": "Monumento al Doctor Fleming",
+   "x": 252,
+   "z": 94,
+   "fidelity": "REFERENCE_BASED",
    "note": ""
+  },
+  {
+   "name": "Letras de Puertollano (mercado)",
+   "x": 59,
+   "z": 2,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "width": 12.394800000000002
+   }
+  },
+  {
+   "name": "Letras de Puertollano (entrada)",
+   "x": 39,
+   "z": -2151,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": {
+    "width": 15.895
+   }
   },
   {
    "name": "Parroquia de Nuestra Señora de Gracia",
@@ -1178,11 +1219,88 @@
    "note": ""
   },
   {
+   "name": "Monumento a los Caídos en el Trabajo",
+   "x": 1084,
+   "z": 269,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Monumento a la Refinería",
+   "x": 817,
+   "z": 220,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "h": 13.6
+   }
+  },
+  {
+   "name": "Monumento Industrial",
+   "x": 1979,
+   "z": 553,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": ""
+  },
+  {
+   "name": "Cementerio municipal",
+   "x": 2341,
+   "z": 744,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": ""
+  },
+  {
    "name": "Pilancón de los Burros",
    "x": -63,
    "z": 430,
    "fidelity": "REFERENCE_REQUIRED",
    "note": 0
+  },
+  {
+   "name": "Pista de fútbol de las Pocitas",
+   "x": -324,
+   "z": -1373,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "A": 26,
+    "B": 16.8
+   }
+  },
+  {
+   "name": "Fuente central de las Pocitas",
+   "x": -374,
+   "z": -1375,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "r": 5
+   }
+  },
+  {
+   "name": "Parque de las Pocitas",
+   "x": -462,
+   "z": -1439,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": {
+    "gates": 5
+   }
+  },
+  {
+   "name": "Parroquia de María Auxiliadora (Salesianos)",
+   "x": 701,
+   "z": 20,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": {
+    "ridge": 12.95
+   }
+  },
+  {
+   "name": "Rampa del Centro de Salud Barataria",
+   "x": 238,
+   "z": 144,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": {
+    "rise": 2.7,
+    "slope": 0.12053571428571429
+   }
   },
   {
    "name": "Hospital Santa Bárbara",
@@ -1192,11 +1310,23 @@
    "note": ""
   },
   {
+   "name": "Helipuerto y urgencias del Hospital Santa Bárbara",
+   "x": -271,
+   "z": -2080,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "across": 35.4,
+    "top": 15.9
+   }
+  },
+  {
    "name": "Nuevo hospital",
    "x": -421,
    "z": -1946,
    "fidelity": "PARTIALLY_RECONSTRUCTED",
-   "note": ""
+   "note": {
+    "bays": 19
+   }
   },
   {
    "name": "Parque de Bomberos",
@@ -1207,8 +1337,17 @@
   },
   {
    "name": "Policía Nacional",
-   "x": -520,
-   "z": -2042,
+   "x": -491,
+   "z": -2044,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": {
+    "bars": 2
+   }
+  },
+  {
+   "name": "Plaza Villareal",
+   "x": -180,
+   "z": -114,
    "fidelity": "PARTIALLY_RECONSTRUCTED",
    "note": ""
   },
@@ -1290,6 +1429,50 @@
    "note": ""
   },
   {
+   "name": "Estación de Puertollano (acceso)",
+   "x": -380,
+   "z": -412,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": ""
+  },
+  {
+   "name": "Base de ambulancias (ficticia)",
+   "x": -306,
+   "z": -2300,
+   "fidelity": "REFERENCE_REQUIRED",
+   "note": ""
+  },
+  {
+   "name": "Parque junto a la calle Emma Bonino",
+   "x": -161,
+   "z": -2206,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Proquiman Químicos",
+   "x": 2735,
+   "z": 797,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Directorio del polígono SEPES",
+   "x": 2684,
+   "z": 772,
+   "fidelity": "REFERENCE_BASED",
+   "note": ""
+  },
+  {
+   "name": "Complejo petroquímico (paisaje ficticio)",
+   "x": 4437,
+   "z": 1950,
+   "fidelity": "PROCEDURAL_APPROXIMATION",
+   "note": {
+    "compounds": 51
+   }
+  },
+  {
    "name": "Pasaje del Bosque",
    "x": -215,
    "z": -274,
@@ -1305,10 +1488,183 @@
   },
   {
    "name": "Bazar (Calle Los Navarros)",
-   "x": -700,
+   "x": -702,
    "z": -125,
    "fidelity": "UNVERIFIED",
-   "note": ""
+   "note": {
+    "d": 4.7
+   }
+  },
+  {
+   "name": "Estanco · Aduana 7 (Calle Aduana, 7)",
+   "x": -237,
+   "z": 83,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 2.2
+   }
+  },
+  {
+   "name": "Estanco · Paseo San Gregorio 67 (Paseo San Gregorio, 67)",
+   "x": -159,
+   "z": -349,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.6
+   }
+  },
+  {
+   "name": "Estanco · Av. Primero de Mayo 41 (Avenida Primero de Mayo, 41)",
+   "x": 325,
+   "z": 133,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "d": 0.9
+   }
+  },
+  {
+   "name": "Estanco · Calveros 29 (Calle Calveros, 29)",
+   "x": -396,
+   "z": 391,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.6
+   }
+  },
+  {
+   "name": "Estanco · Olivo 36 (Calle Olivo, 36)",
+   "x": -88,
+   "z": 425,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.8
+   }
+  },
+  {
+   "name": "Estanco · Paseo San Gregorio 13 (Paseo San Gregorio, 13)",
+   "x": -53,
+   "z": -6,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 1.1
+   }
+  },
+  {
+   "name": "Estanco · Paseo San Gregorio 91 (Paseo San Gregorio, 91)",
+   "x": -186,
+   "z": -543,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 3.4
+   }
+  },
+  {
+   "name": "Estanco · Av. Primero de Mayo 96 (Avenida Primero de Mayo, 96)",
+   "x": 677,
+   "z": 218,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 1.1
+   }
+  },
+  {
+   "name": "Estanco · Av. Ciudad Real 11 (Avenida Ciudad Real, 11)",
+   "x": 32,
+   "z": -1141,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.4
+   }
+  },
+  {
+   "name": "Estanco · Juan Bravo 11 (Calle Juan Bravo, 11)",
+   "x": 19,
+   "z": 217,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 3.5
+   }
+  },
+  {
+   "name": "Estanco · Ctra. Almodóvar 17 (Carretera de Almodóvar, 17)",
+   "x": -261,
+   "z": -1049,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 4
+   }
+  },
+  {
+   "name": "Estanco · Menéndez Pelayo 16 (Calle Menéndez Pelayo, 16)",
+   "x": 320,
+   "z": 25,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.7
+   }
+  },
+  {
+   "name": "Estanco · Cruces 30 (Calle Cruces, 30)",
+   "x": -353,
+   "z": -189,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.5
+   }
+  },
+  {
+   "name": "Estanco · Gran Capitán 18 (Calle Gran Capitán, 18)",
+   "x": 137,
+   "z": 377,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.4
+   }
+  },
+  {
+   "name": "Estanco · Asdrúbal 40 (Calle Asdrúbal, 40)",
+   "x": -152,
+   "z": 817,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "d": 2.6
+   }
+  },
+  {
+   "name": "Estanco · Paseo San Gregorio 28 (Paseo San Gregorio, 28)",
+   "x": -17,
+   "z": -166,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "d": 12.6
+   }
+  },
+  {
+   "name": "Estanco · Vélez 4 (Calle Vélez, 4)",
+   "x": -138,
+   "z": -96,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 1.5
+   }
+  },
+  {
+   "name": "Estanco · Enrique Ferrándiz 16 (Calle Enrique Ferrándiz, 16)",
+   "x": 2432,
+   "z": -4369,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.8
+   }
+  },
+  {
+   "name": "Estanco · José María Roales 1 (Calle José María Roales, 1)",
+   "x": 2560,
+   "z": -4385,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 4.1
+   }
   }
  ],
  "routes": [
@@ -1398,25 +1754,25 @@
   ]
  ],
  "widths": {
-  "streets": 1283,
+  "streets": 1282,
   "tooWide": 0,
   "ex": []
  },
  "totals": {
-  "buildings": 43943,
-  "trees": 60990,
+  "buildings": 43942,
+  "trees": 60985,
   "stops": 134,
   "roundabouts": 49
  },
  "counts": {
-  "override": 92,
+  "override": 100,
   "false_bridge": 15,
   "stop_duplicate": 111,
   "stop_moved": 47,
   "crossing_removed": 57,
   "sign_no_room": 283,
   "sign_duplicate": 100,
-  "tree_removed": 1307,
+  "tree_removed": 1309,
   "gate_opened": 12,
   "furniture_moved": 5
  },
@@ -2806,6 +3162,27 @@
   },
   {
    "kind": "override",
+   "id": "CHURCH-SALESIANOS",
+   "x": 706.8,
+   "z": 0.1,
+   "what": "The parish church of Maria Auxiliadora was a flat box. It is a long nave with a tiled roof whose gable faces the square"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-SALESIANOS",
+   "x": 743.4,
+   "z": 30.9,
+   "what": "The parish church of Maria Auxiliadora was a flat box. It is a long nave with a tiled roof whose gable faces the square"
+  },
+  {
+   "kind": "override",
+   "id": "POLICE-NATIONAL",
+   "x": -505.6,
+   "z": -2034.9,
+   "what": "One low block. The aerial photograph shows two parallel bars with a gap between them and an entrance court towards the avenue"
+  },
+  {
+   "kind": "override",
    "id": "PASEO-RAMPS",
    "x": -119.2,
    "z": -317.4,
@@ -3398,6 +3775,41 @@
    "x": -1261.2,
    "z": 625.5,
    "what": "Same line, second bridge"
+  },
+  {
+   "kind": "override",
+   "id": "FUENTE-LEONES",
+   "x": 7.9,
+   "z": 72,
+   "what": "Four bronze lions, wide bowl and water bell are modelled in landmarks5.js"
+  },
+  {
+   "kind": "override",
+   "id": "FUENTE-ALARGADA",
+   "x": -162,
+   "z": -616.6,
+   "what": "The owner reported that the central jets were missing. The aerial photograph shows a raised trough of about 20 x 4.5 m down the middle of the pool"
+  },
+  {
+   "kind": "override",
+   "id": "FLEMING",
+   "x": 251.6,
+   "z": 93.8,
+   "what": "Granite pillar with the bust of Doctor Fleming instead of a generic centrepiece"
+  },
+  {
+   "kind": "override",
+   "id": "OBELISCO",
+   "x": -160.8,
+   "z": -576.1,
+   "what": "The obelisk stands in the middle"
+  },
+  {
+   "kind": "override",
+   "id": "POCITAS-CENTRAL",
+   "x": -373.8,
+   "z": -1375.5,
+   "what": "Round basin of 10 m seen in the aerial photograph and missing from OpenStreetMap"
   }
  ],
  "checks": [
@@ -3405,7 +3817,7 @@
    "name": "Carriageways are free of trees, lamps and signs",
    "ok": true,
    "info": {
-    "nt": 60990,
+    "nt": 60985,
     "nl": 9760,
     "ns": 2643,
     "trees": 0,
@@ -3418,7 +3830,7 @@
    "name": "Fountain basins hold water and nothing else",
    "ok": true,
    "info": {
-    "fountains": 22,
+    "fountains": 23,
     "trees": 0
    }
   },
@@ -3706,10 +4118,14 @@
    "info": [
     {
      "name": "Concha de la Música",
-     "x": -26,
-     "z": -40,
+     "x": -28,
+     "z": -42,
      "fidelity": "REFERENCE_BASED",
-     "note": ""
+     "note": {
+      "h": 7.7,
+      "stage": 2.56,
+      "yaw": -2.9161879402685935
+     }
     },
     {
      "name": "Reloj Floral",
@@ -3730,7 +4146,44 @@
      "x": 8,
      "z": 72,
      "fidelity": "REFERENCE_BASED",
+     "note": {
+      "lions": 4
+     }
+    },
+    {
+     "name": "Fuente Alargada",
+     "x": -163,
+     "z": -618,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "jets": 18,
+      "length": 20
+     }
+    },
+    {
+     "name": "Monumento al Doctor Fleming",
+     "x": 252,
+     "z": 94,
+     "fidelity": "REFERENCE_BASED",
      "note": ""
+    },
+    {
+     "name": "Letras de Puertollano (mercado)",
+     "x": 59,
+     "z": 2,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "width": 12.394800000000002
+     }
+    },
+    {
+     "name": "Letras de Puertollano (entrada)",
+     "x": 39,
+     "z": -2151,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": {
+      "width": 15.895
+     }
     },
     {
      "name": "Parroquia de Nuestra Señora de Gracia",
@@ -3747,11 +4200,88 @@
      "note": ""
     },
     {
+     "name": "Monumento a los Caídos en el Trabajo",
+     "x": 1084,
+     "z": 269,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Monumento a la Refinería",
+     "x": 817,
+     "z": 220,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "h": 13.6
+     }
+    },
+    {
+     "name": "Monumento Industrial",
+     "x": 1979,
+     "z": 553,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": ""
+    },
+    {
+     "name": "Cementerio municipal",
+     "x": 2341,
+     "z": 744,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": ""
+    },
+    {
      "name": "Pilancón de los Burros",
      "x": -63,
      "z": 430,
      "fidelity": "REFERENCE_REQUIRED",
      "note": 0
+    },
+    {
+     "name": "Pista de fútbol de las Pocitas",
+     "x": -324,
+     "z": -1373,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "A": 26,
+      "B": 16.8
+     }
+    },
+    {
+     "name": "Fuente central de las Pocitas",
+     "x": -374,
+     "z": -1375,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "r": 5
+     }
+    },
+    {
+     "name": "Parque de las Pocitas",
+     "x": -462,
+     "z": -1439,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": {
+      "gates": 5
+     }
+    },
+    {
+     "name": "Parroquia de María Auxiliadora (Salesianos)",
+     "x": 701,
+     "z": 20,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": {
+      "ridge": 12.95
+     }
+    },
+    {
+     "name": "Rampa del Centro de Salud Barataria",
+     "x": 238,
+     "z": 144,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": {
+      "rise": 2.7,
+      "slope": 0.12053571428571429
+     }
     },
     {
      "name": "Hospital Santa Bárbara",
@@ -3761,11 +4291,23 @@
      "note": ""
     },
     {
+     "name": "Helipuerto y urgencias del Hospital Santa Bárbara",
+     "x": -271,
+     "z": -2080,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "across": 35.4,
+      "top": 15.9
+     }
+    },
+    {
      "name": "Nuevo hospital",
      "x": -421,
      "z": -1946,
      "fidelity": "PARTIALLY_RECONSTRUCTED",
-     "note": ""
+     "note": {
+      "bays": 19
+     }
     },
     {
      "name": "Parque de Bomberos",
@@ -3776,8 +4318,17 @@
     },
     {
      "name": "Policía Nacional",
-     "x": -520,
-     "z": -2042,
+     "x": -491,
+     "z": -2044,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": {
+      "bars": 2
+     }
+    },
+    {
+     "name": "Plaza Villareal",
+     "x": -180,
+     "z": -114,
      "fidelity": "PARTIALLY_RECONSTRUCTED",
      "note": ""
     },
@@ -3859,6 +4410,50 @@
      "note": ""
     },
     {
+     "name": "Estación de Puertollano (acceso)",
+     "x": -380,
+     "z": -412,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": ""
+    },
+    {
+     "name": "Base de ambulancias (ficticia)",
+     "x": -306,
+     "z": -2300,
+     "fidelity": "REFERENCE_REQUIRED",
+     "note": ""
+    },
+    {
+     "name": "Parque junto a la calle Emma Bonino",
+     "x": -161,
+     "z": -2206,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Proquiman Químicos",
+     "x": 2735,
+     "z": 797,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Directorio del polígono SEPES",
+     "x": 2684,
+     "z": 772,
+     "fidelity": "REFERENCE_BASED",
+     "note": ""
+    },
+    {
+     "name": "Complejo petroquímico (paisaje ficticio)",
+     "x": 4437,
+     "z": 1950,
+     "fidelity": "PROCEDURAL_APPROXIMATION",
+     "note": {
+      "compounds": 51
+     }
+    },
+    {
      "name": "Pasaje del Bosque",
      "x": -215,
      "z": -274,
@@ -3874,10 +4469,183 @@
     },
     {
      "name": "Bazar (Calle Los Navarros)",
-     "x": -700,
+     "x": -702,
      "z": -125,
      "fidelity": "UNVERIFIED",
-     "note": ""
+     "note": {
+      "d": 4.7
+     }
+    },
+    {
+     "name": "Estanco · Aduana 7 (Calle Aduana, 7)",
+     "x": -237,
+     "z": 83,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 2.2
+     }
+    },
+    {
+     "name": "Estanco · Paseo San Gregorio 67 (Paseo San Gregorio, 67)",
+     "x": -159,
+     "z": -349,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.6
+     }
+    },
+    {
+     "name": "Estanco · Av. Primero de Mayo 41 (Avenida Primero de Mayo, 41)",
+     "x": 325,
+     "z": 133,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "d": 0.9
+     }
+    },
+    {
+     "name": "Estanco · Calveros 29 (Calle Calveros, 29)",
+     "x": -396,
+     "z": 391,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.6
+     }
+    },
+    {
+     "name": "Estanco · Olivo 36 (Calle Olivo, 36)",
+     "x": -88,
+     "z": 425,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.8
+     }
+    },
+    {
+     "name": "Estanco · Paseo San Gregorio 13 (Paseo San Gregorio, 13)",
+     "x": -53,
+     "z": -6,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 1.1
+     }
+    },
+    {
+     "name": "Estanco · Paseo San Gregorio 91 (Paseo San Gregorio, 91)",
+     "x": -186,
+     "z": -543,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 3.4
+     }
+    },
+    {
+     "name": "Estanco · Av. Primero de Mayo 96 (Avenida Primero de Mayo, 96)",
+     "x": 677,
+     "z": 218,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 1.1
+     }
+    },
+    {
+     "name": "Estanco · Av. Ciudad Real 11 (Avenida Ciudad Real, 11)",
+     "x": 32,
+     "z": -1141,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.4
+     }
+    },
+    {
+     "name": "Estanco · Juan Bravo 11 (Calle Juan Bravo, 11)",
+     "x": 19,
+     "z": 217,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 3.5
+     }
+    },
+    {
+     "name": "Estanco · Ctra. Almodóvar 17 (Carretera de Almodóvar, 17)",
+     "x": -261,
+     "z": -1049,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 4
+     }
+    },
+    {
+     "name": "Estanco · Menéndez Pelayo 16 (Calle Menéndez Pelayo, 16)",
+     "x": 320,
+     "z": 25,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.7
+     }
+    },
+    {
+     "name": "Estanco · Cruces 30 (Calle Cruces, 30)",
+     "x": -353,
+     "z": -189,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.5
+     }
+    },
+    {
+     "name": "Estanco · Gran Capitán 18 (Calle Gran Capitán, 18)",
+     "x": 137,
+     "z": 377,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.4
+     }
+    },
+    {
+     "name": "Estanco · Asdrúbal 40 (Calle Asdrúbal, 40)",
+     "x": -152,
+     "z": 817,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "d": 2.6
+     }
+    },
+    {
+     "name": "Estanco · Paseo San Gregorio 28 (Paseo San Gregorio, 28)",
+     "x": -17,
+     "z": -166,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "d": 12.6
+     }
+    },
+    {
+     "name": "Estanco · Vélez 4 (Calle Vélez, 4)",
+     "x": -138,
+     "z": -96,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 1.5
+     }
+    },
+    {
+     "name": "Estanco · Enrique Ferrándiz 16 (Calle Enrique Ferrándiz, 16)",
+     "x": 2432,
+     "z": -4369,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.8
+     }
+    },
+    {
+     "name": "Estanco · José María Roales 1 (Calle José María Roales, 1)",
+     "x": 2560,
+     "z": -4385,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 4.1
+     }
     }
    ]
   },
@@ -3975,7 +4743,7 @@
    "name": "Street width against the space between facades",
    "ok": true,
    "info": {
-    "streets": 1283,
+    "streets": 1282,
     "tooWide": 0,
     "ex": []
    }
