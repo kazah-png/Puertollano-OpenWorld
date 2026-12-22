@@ -1,5 +1,5 @@
 // Architectural genome: persistent facade parameters derived from cadastral data. No rendering imports, so tests can use it.
-export const FAM = { WORKER: 0, HISTORIC: 1, MID_HOUSE: 2, MID_BLOCK: 3, BRICK_BLOCK: 4, HOUSE80: 5, BLOCK90: 6, MODERN: 7, ROW_PAU: 8, COLONY: 9, INDUSTRIAL: 10, RETAIL: 11, PUBLIC: 12, AGRI: 13, CHURCH: 14, AUDITORIUM: 20, TOWNHALL: 21, MUSEUM: 22, ANNEX: 23, CULTURE: 24, STATION: 25, BATHS: 26 };
+export const FAM = { WORKER: 0, HISTORIC: 1, MID_HOUSE: 2, MID_BLOCK: 3, BRICK_BLOCK: 4, HOUSE80: 5, BLOCK90: 6, MODERN: 7, ROW_PAU: 8, COLONY: 9, INDUSTRIAL: 10, RETAIL: 11, PUBLIC: 12, AGRI: 13, CHURCH: 14, STORE: 15, AUDITORIUM: 20, TOWNHALL: 21, MUSEUM: 22, ANNEX: 23, CULTURE: 24, STATION: 25, BATHS: 26 };
 const h = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const lin = x => { const f = i => { const c = parseInt(x.slice(i, i + 2), 16) / 255; return c < .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }; return [f(1), f(3), f(5)]; };
 const L = (a, mute = 0) => a.map(x => { const c = lin(x), y = c[0] * .3 + c[1] * .59 + c[2] * .11; return c.map(v => v + (y - v) * mute); });
@@ -9,6 +9,8 @@ const C = {
   steel: L(['#b7bab6', '#a7aeb1', '#c8c4b8', '#8d9ea6', '#c6b596']), plinth: L(['#8b8880', '#77706a', '#a39a8b', '#6b5a4c', '#5f7487', '#9c6a4a', '#b0a591'])
 };
 const pick = (a, r) => a[Math.min(a.length - 1, Math.floor(r * a.length))], ri = (r, a) => a[Math.min(a.length - 1, Math.floor(r * a.length))];
+// Accent colour of the fascia of large stores. A colour alone, never a logotype.
+export const ACCENT = { mercadona: '#2a7a4f', carrefour: '#24528f', lidl: '#2b5c9e', 'family cash': '#c2452f', dia: '#b8322d', fripisa: '#2f7ba6', aldi: '#27446e', 'la despensa': '#a8442f' };
 /** Column role inside a facade: 0 window, 1 balcony door, 2 wide terrace, 3 small service window. Mirrored in GLSL. */
 export function column(i, n, pat) { switch (pat) { case 1: return i % 2; case 2: return i % 3 === 1 ? 1 : 0; case 3: return i === 0 || i === n - 1 ? 1 : 0; case 4: return i === Math.floor(n / 2) ? 1 : 0; case 5: return i % 3 === 0 ? 2 : i % 3 === 1 ? 0 : 3; case 6: return 1; case 7: return i % 2 ? 2 : 0; default: return 0; } }
 
@@ -27,6 +29,7 @@ export function genome(g, id) {
   else if (F === FAM.COLONY) { G.col = pick(C.white, r(5)); G.col2 = C.ochre[2]; G.plinth = 1; G.ph = .8; G.bay = 3.2; G.w = .9; G.hgt = 1.15; G.frame = ri(r(9), [0, 1]); G.shut = ri(r(10), [0, 3]); G.balc = 1; G.pat = 2; G.ground = r(23) < .4 ? 4 : 0; G.rejas = 1; G.cornice = 1; }
   else if (F === FAM.INDUSTRIAL || F === FAM.AGRI) { G.col = pick(C.steel, r(5)); G.mat = r(4) < .3 ? 1 : 6; if (G.mat === 1) G.col = pick(C.pale, r(5)); G.para = 0; }
   else if (F === FAM.RETAIL) { G.col = pick(C.modern, r(5)); G.mat = 3; G.ground = 1; G.frame = 2; G.w = 1.8; G.bay = 3.4; }
+  else if (F === FAM.STORE) { G.col = pick(L(['#d9dbd8', '#c7cbc9', '#e4e2da', '#b9bfbf']), r(5)); G.col2 = lin(ACCENT[g.accent] || ['#3a5a64', '#7a4a2e', '#4d5a3a', '#5a3f52', '#8a6a2a'][Math.floor(r(6) * 5)]); G.mat = 0; G.weather = .15; G.para = 0; }
   else if (F === FAM.PUBLIC) { G.mat = r(4) < .55 ? 1 : 3; G.col = G.mat === 1 ? pick(C.orange, r(5)) : pick(C.cream, r(5)); G.bay = 3.1; G.w = 1.7 + r(7) * .5; G.hgt = 1.5; G.sill = .95; G.frame = ri(r(9), [0, 2]); G.shut = ri(r(10), [0, 4]); G.band = 1; G.col2 = pick(C.white, r(3)); G.plinth = 2; G.ground = 3; }
   else if (F === FAM.CHURCH) { G.mat = r(4) < .5 ? 1 : 0; G.col = G.mat ? pick(C.orange, r(5)) : pick(C.cream, r(5)); G.cornice = 2; G.plinth = 2; }
   else if (F >= 20) { G.para = 1; G.col = ({ 20: lin('#d9d1c0'), 21: lin('#d3d5d6'), 22: lin('#b52c49'), 23: lin('#5c6064'), 24: lin('#d3b8a0'), 25: lin('#b8622f'), 26: lin('#d8b777') })[F]; G.col2 = lin(F === 22 ? '#efe9df' : '#8c9196'); G.weather = .15; G.cornice = F === 22 || F === 26 ? 2 : 0; }
