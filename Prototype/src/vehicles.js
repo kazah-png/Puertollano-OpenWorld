@@ -1,6 +1,6 @@
 // Vehicle bodies, player driving model, traffic and parked cars.
 import * as THREE from 'three';
-import { clamp, lerp, hash, wrapPi, groundHeight, surfaceHeight, surfaceType, edgePoint, edgesAround, FLAG } from './data.js';
+import { clamp, lerp, hash, wrapPi, groundHeight, edgeY, surfaceHeight, surfaceType, edgePoint, edgesAround, FLAG } from './data.js';
 import { Mesher, rgb } from './build3d.js';
 import { resolve } from './collide.js';
 
@@ -122,7 +122,7 @@ export class Traffic {
   lane(e, lane, d = 1) { const w = e.w - (e.pk ? 2.1 : 0), c = e.pk ? -1.05 * d : 0; if (e.one) { const n = Math.max(1, Math.min(e.ln, Math.floor(w / 2.7))); return c - w / 2 + w * (Math.min(lane, n - 1) + .5) / n; } return e.w < 4.6 ? .3 : c + w / 4 * (e.ln >= 4 ? (lane ? 1.5 : .5) : 1); }
   spawn(px, pz, r0, r1) {
     const E = this.edgeCache; if (!E?.length) return; const e = E[Math.random() * E.length | 0], s = Math.random() * e.len, dir = e.one ? 1 : Math.random() < .5 ? 1 : -1, q = edgePoint(e, s, dir, 0, {}); const d = Math.hypot(q.x - px, q.z - pz); if (d < r0 || d > r1) return; for (const c of this.cars) if (Math.hypot(c.x - q.x, c.z - q.z) < 14) return;
-    const n = this.seed++, lane = Math.random() * 2 | 0, o = this.lane(e, lane, dir), t = hash(n * 3); this.cars.push({ e, s: dir > 0 ? s : e.len - s, dir, lane, x: q.x - q.dz * o, z: q.z + q.dx * o, y: groundHeight(q.x, q.z), yaw: Math.atan2(q.dx, q.dz), v: e.v / 3.6 * .6, type: mixType(t), color: paintFor(n), n, wait: 0, k: .85 + hash(n * 7) * .25, spin: 0, next: null });
+    const n = this.seed++, lane = Math.random() * 2 | 0, o = this.lane(e, lane, dir), t = hash(n * 3); this.cars.push({ e, s: dir > 0 ? s : e.len - s, dir, lane, x: q.x - q.dz * o, z: q.z + q.dx * o, y: edgeY(e, s, q.x, q.z), yaw: Math.atan2(q.dx, q.dz), v: e.v / 3.6 * .6, type: mixType(t), color: paintFor(n), n, wait: 0, k: .85 + hash(n * 7) * .25, spin: 0, next: null });
   }
   choose(c) { const n = c.dir > 0 ? c.e.b : c.e.a, l = (this.out.get(n) || []).filter(([e, d]) => e !== c.e); if (!l.length) return this.out.get(n)?.find(([e]) => e === c.e) || null; const w = l.map(([e, d]) => { const q = edgePoint(e, d > 0 ? 0 : e.len, d, 0, {}), a = Math.abs(wrapPi(Math.atan2(q.dx, q.dz) - c.yaw)); return (e.c === 8 ? .15 : 1.4 - e.c * .1) * (a < .6 ? 2.2 : a < 2 ? 1 : .05); }); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((r -= w[i]) <= 0) return l[i]; return l[0]; }
   update(dt, P, density, time, hazards) {
