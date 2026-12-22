@@ -17,3 +17,10 @@ Tests/last_run.json
 # The compressed copy is committed
 Data/Geographic/osm_extract.json
 Tests/last_run_systems.json
+
+Desktop/game/
+Desktop/release/
+Desktop/smoke/
+Tests/last_run_world.json
+# Built game: download it from Releases or run npm run build
+Prototype/dist/
