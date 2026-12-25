@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T22:31:19.977Z",
+ "date": "2026-12-25T23:33:49.560Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -78,7 +78,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 92.79999999999995
+     "cond": 94.59999999999997
     },
     "again": 1
    }
@@ -256,7 +256,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 71,
+    "pay": 60,
     "jobs": 1,
     "left": 0
    }
@@ -279,13 +279,13 @@
    "info": [
     {
      "done": true,
-     "pay": 50,
+     "pay": 49,
      "own": false,
      "roof": false
     },
     {
      "done": true,
-     "pay": 26,
+     "pay": 25,
      "own": false,
      "roof": false
     }
@@ -355,7 +355,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 53.978625613043846,
+    "d0": 44.23522398382031,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -382,19 +382,19 @@
    "ok": true,
    "info": [
     {
+     "D": 29,
+     "wall": false
+    },
+    {
+     "D": 20,
+     "wall": false
+    },
+    {
      "D": 39,
      "wall": false
     },
     {
-     "D": 12,
-     "wall": false
-    },
-    {
-     "D": 38,
-     "wall": false
-    },
-    {
-     "D": 28,
+     "D": 30,
      "wall": false
     }
    ]
@@ -416,12 +416,12 @@
    "ok": true,
    "info": {
     "n": 42,
-    "known": 12,
-    "q": 14,
+    "known": 9,
+    "q": 15,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 18
+    "res": 17
    }
   },
   {
