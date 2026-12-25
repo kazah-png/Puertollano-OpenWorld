@@ -120,6 +120,15 @@ def build(edges, nodes, rail_ways, height, stats):
         if 'z' in e or i not in smp: continue
         S, g, v = smp[i]; da, db = z[v[0]] - g[0], z[v[-1]] - g[-1]
         if max(abs(da), abs(db)) > .03 : e['z'] = z[v]; e['gz'] = g; done += 1
+    for i, e in enumerate(edges):                                    # long streets that leave the graded area ease into it instead of ending in a step
+        if i in smp: continue
+        S = np.linspace(0, e['L'].length, max(2, int(e['L'].length / 4) + 1)); g = None; z2 = 0
+        for n, d in ((e['a'], S), (e['b'], S[-1] - S)):
+            if ('n', n) not in var: continue
+            if g is None: g = np.array([height(*e['L'].interpolate(s).coords[0]) for s in S])
+            off = z[var[('n', n)]] - (g[0] if d is S else g[-1])
+            if abs(off) > .12: D2 = min(max(60, abs(off) / .045), S[-1]); m = d <= D2; far = g[m][np.argmax(d[m])]; line = z[var[('n', n)]] + (far - z[var[('n', n)]]) * d[m] / d[m].max(); t = np.clip(d[m] / D2, 0, 1); z2 = z2 + 0 * g; z2[m] += (line - g[m]) * (1 - t * t * (3 - 2 * t))
+        if g is not None and np.abs(z2).max() > .1: e['z'] = g + z2; e['gz'] = g; done += 1; stats['long_streets_eased'] = stats.get('long_streets_eased', 0) + 1
     ev = lambda i, s: float(np.interp(s, smp[i][0], edges[i]['z'] if 'z' in edges[i] else smp[i][1])); short = 0
     for x in X:
         x['y'] = ev(x['e'], x['s'])
@@ -187,7 +196,7 @@ def carve(edges, prof, rail_ways, X, h5, x0, z0, stats, urban=8):
                     if not (tx - 60 < p[0] < tx + T + 60 and tz - 60 < p[1] < tz + T + 60): continue
                     L = items[low]; d2, _, a2 = _seg(XX, ZZ, L['P'], L['hc'] + 3.3); ok &= ~((d2 < L['hc'] + 3.1) & (np.abs(A - s0) < 45))
                 for a, b in it['span']: ok &= ~((A > a) & (A < b))                      # median between two lower ways: one opening, not two
-                m = ok & (D < it['hc']); own[m] = np.minimum(own, D / it['hc'])[m]; ww = (1.0001 - np.minimum(D / it['hc'], 1)) ** 4 * (.15 if it['kind'] == 'rail' else 1); ws[m] += ww[m]; zs[m] += (ww * (Y if it['g'] else base))[m]
+                m = ok & (D < it['hc']); own[m] = np.minimum(own, D / it['hc'])[m]; ww = (1.0001 - np.minimum(D / it['hc'], 1)) ** 4 * (.15 if it['kind'] == 'rail' else .02 if edges[it['id']]['c'] >= 10 else 1); ws[m] += ww[m]; zs[m] += (ww * (Y if it['g'] else base))[m]
                 if it['g']: m = ok & (D >= it['hc']); w = np.maximum(D - it['hc'] - (1.9 if it['k'] > 1 else 0), 0) * it['k']; cut[m] = np.minimum(cut, Y + w)[m]; fill[m] = np.maximum(fill, Y - w)[m]
             oz = np.where(ws > 0, zs / np.maximum(ws, 1e-30), base).astype(np.float32); H = np.minimum(np.maximum(base, fill), cut); near = maximum_filter(cut < 1e8, 5); H = np.where(near, np.minimum(H, grey_opening(np.where(own < 1, oz, H), 5)), H); H = np.where(own < 1, oz, H); q = np.round((H - base) * 50).astype(np.int32); full[(tj, ti)] = (base, q, own)
     blocks = {}

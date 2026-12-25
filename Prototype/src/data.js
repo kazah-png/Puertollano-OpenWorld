@@ -41,6 +41,8 @@ export async function loadWorld(worldB64, demB64) {
     p += 2 * n; g.h = h;
   };
   grid(INNER); grid(OUTER);
+  // The 5 m model fades into the 25 m one over its last 110 m, so that the ground has no ledge where they meet.
+  { const M = 22, { nc, nr, h, x0, z0, cell } = INNER; for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) { const m = Math.min(c, r, nc - 1 - c, nr - 1 - r); if (m >= M) { c = Math.max(c, nc - 1 - M); continue; } const i = r * nc + c, x = x0 + (c + .5) * cell, z = z0 + (r + .5) * cell; h[i] = lerp(coarse(OUTER, clamp((x - OUTER.x0) / OUTER.cell - .5, 0, OUTER.nc - 1.001), clamp((z - OUTER.z0) / OUTER.cell - .5, 0, OUTER.nr - 1.001)), h[i], smooth(0, M, m)); } }
   INNER.cover = dem.subarray(p, p += INNER.cc * INNER.cr); OUTER.cover = dem.subarray(p, p += OUTER.nc * OUTER.nr);
   const dv = new DataView(dem.buffer, dem.byteOffset), nb = dv.getInt32(p, true); p += 4; const bk = p; p += nb * 4;
   for (let n = 0; n < nb; n++) {
@@ -162,7 +164,8 @@ export function profileY(w, s) {
 }
 export const deckAt = (w, s) => { if (w.decks) for (const d of w.decks) if (s >= d.s0 && s <= d.s1) return d; return null; };
 /** Height an agent travelling along edge e should have at arc length s: deck surface on bridges, ground elsewhere. */
-export function edgeY(e, s, x, z) { if (e.passage) return e.passage.floor(e.passage.project(x, z).s); return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
+const covers = []; export const addCover = o => { covers.push(o); };
+export function edgeY(e, s, x, z) { if (!(e.f & 4)) for (const o of covers) { const dx = x - o.c[0], dz = z - o.c[1]; if (Math.abs(dx * o.a[0] + dz * o.a[1]) < o.hu && Math.abs(dx * o.b[0] + dz * o.b[1]) < o.hv) { const g = groundHeight(x, z), y = o.Y(x, z); if (y - g < 9) return Math.max(g, y); } } if (e.passage) return e.passage.floor(e.passage.project(x, z).s); return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
 const DC = 24, deckHash = new Map();
 export function buildDeckHash(W) {
   deckHash.clear();

@@ -60,8 +60,8 @@ Straight line, geodesic on GRS80 against the game world.
 | Premises: entrance buried in another building | PASS | 0 of 447 [] |
 | Premises: every shop has a source | PASS | 447 shops, all from the registry; 296 verified by two sources or by address |
 | Clearance at bridges and underpasses | PASS | 111 crossings ({'rail_over': 52, 'over_rail': 28, 'over_road': 31}), smallest margin -0.58 m |
-| Ramp gradients | PASS | 528 regraded streets, median 4.5 %, steepest 18.5 % |
-| Terrain patches | PASS | 4667 blocks of 25 m refined to 1.25 m; largest change 8.5 m, 99th percentile 1.9 m |
+| Ramp gradients | FAIL | 535 regraded streets, median 4.6 %, steepest 43.9 % |
+| Terrain patches | PASS | 4814 blocks of 25 m refined to 1.25 m; largest change 8.5 m, 99th percentile 2.0 m |
 
 ## Landmarks
 
