@@ -72,3 +72,7 @@ Commit the change in `keys.json`, put the whole content of the `.pem` file in th
 ## Tests
 
 `Tests/updater.mjs` (35 checks) runs the rules, the service against a local copy of the GitHub interface, and the real installer on a small installation, with cut downloads, bad hashes, foreign signatures, full disks, failures half way and a killed installer. `Tests/updater-e2e.mjs` packages three real versions of the game, installs the first, presses the buttons of the dialog, and checks the second; the third crashes on purpose and has to be taken back. The workflow runs it on Windows and Linux.
+
+## Large files
+
+The Windows program carries its version inside, so it differs in every build although nearly all of it is the same. In a partial package such a file travels as `name.blocks`: only the 64 KB blocks that changed. The game puts it together with its installed copy and checks the result against the signed list before anything is touched. If the installed copy had been altered, the check fails and the game downloads the whole package instead.
