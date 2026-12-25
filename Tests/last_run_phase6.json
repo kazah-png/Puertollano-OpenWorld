@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T20:41:39.348Z",
+ "date": "2026-12-25T20:51:43.858Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -71,14 +71,14 @@
   },
   {
    "name": "Gear: a blow knocks somebody down without killing, brings the police, and saves keep one copy of everything",
-   "ok": false,
+   "ok": true,
    "info": {
-    "down": false,
+    "down": true,
     "heat": 29,
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 96.39999999999998
+     "cond": 93.69999999999996
     },
     "again": 1
    }
@@ -252,6 +252,70 @@
    }
   },
   {
+   "name": "Street maintenance: four faults read and mended, paid at the end",
+   "ok": true,
+   "info": {
+    "n": 4,
+    "pay": 60,
+    "jobs": 1,
+    "left": 0
+   }
+  },
+  {
+   "name": "Walking with the elderly: they keep to the pavements, talk, and arrive",
+   "ok": true,
+   "info": {
+    "secs": 346,
+    "far": 317,
+    "wall": 0,
+    "talk": 0,
+    "pay": 29,
+    "jobs": 1
+   }
+  },
+  {
+   "name": "Vehicle transfer: collect, deliver, less pay for a damaged car, and the car goes back",
+   "ok": true,
+   "info": [
+    {
+     "done": true,
+     "pay": 52,
+     "own": false,
+     "roof": false
+    },
+    {
+     "done": true,
+     "pay": 22,
+     "own": false,
+     "roof": false
+    }
+   ]
+  },
+  {
+   "name": "Pasaje del Bosque: its three shops can be entered and are closed at night",
+   "ok": true,
+   "info": [
+    {
+     "room": true,
+     "inside": 1,
+     "out": true,
+     "night": true
+    },
+    {
+     "room": true,
+     "inside": 1,
+     "out": true,
+     "night": true
+    },
+    {
+     "room": true,
+     "inside": 1,
+     "out": true,
+     "night": true
+    }
+   ]
+  },
+  {
    "name": "A failed mission can be taken up again from its checkpoint, cancelled, and survives a save",
    "ok": true,
    "info": {
@@ -270,11 +334,22 @@
    }
   },
   {
+   "name": "Guidance on foot uses paths and ignores one-way streets, and changes to roads in a car",
+   "ok": true,
+   "info": {
+    "foot": 276,
+    "isFoot": true,
+    "straight": 244,
+    "car": 812,
+    "carFoot": false
+   }
+  },
+  {
    "name": "Lika: comes running from out of sight, talks, sends the job by phone; there is only one of her",
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 30.456095638648762,
+    "d0": 36.33412934498101,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -301,19 +376,19 @@
    "ok": true,
    "info": [
     {
-     "D": 28,
-     "wall": false
-    },
-    {
      "D": 39,
      "wall": false
     },
     {
-     "D": 35,
+     "D": 26,
      "wall": false
     },
     {
-     "D": 16,
+     "D": 20,
+     "wall": false
+    },
+    {
+     "D": 24,
      "wall": false
     }
    ]
@@ -334,13 +409,13 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 49,
-    "known": 14,
+    "n": 34,
+    "known": 11,
     "q": 0,
     "closed": 0,
     "talk": true,
-    "chats": 1,
-    "res": 21
+    "chats": 0,
+    "res": 18
    }
   },
   {
