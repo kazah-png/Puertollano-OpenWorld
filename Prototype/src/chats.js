@@ -1,0 +1,43 @@
+// Overheard conversations, written for the game. Lines alternate between two speakers. `if` limits them to a moment: am, mid, pm, rain, dry, we, wk.
+export const CHATS = [
+  { l: [['¿Has pedido cita para el médico?', 'Did you book the doctor?'], ['Me la han dado para cuando ya esté curado.', 'They gave me one for when I am already cured.'], ['Pues eso que te ahorras.', 'Well, that saves you the trip.']] },
+  { l: [['¿Y el partido?', 'And the match?'], ['Empate. Como siempre que voy.', 'A draw. As always when I go.'], ['Pues no vayas.', 'Then do not go.'], ['Si no voy, pierden.', 'If I do not go, they lose.']] },
+  { l: [['Mi hija dice que se viene a vivir otra vez a casa.', 'My daughter says she is moving back home.'], ['Qué alegría, ¿no?', 'How lovely, no?'], ['Depende de si trae al perro.', 'It depends on whether she brings the dog.']] },
+  { if: ['rain'], l: [['Hacía falta que lloviera.', 'We needed the rain.'], ['Sí, pero no con la ropa tendida.', 'Yes, but not with the washing out.']] },
+  { if: ['rain'], l: [['¿Tienes paraguas?', 'Have you got an umbrella?'], ['Tengo tres. En casa.', 'I have three. At home.']] },
+  { if: ['am'], l: [['Buenos días. ¿Lo de siempre?', 'Good morning. The usual?'], ['Lo de siempre, pero con más pan.', 'The usual, but with more bread.']] },
+  { if: ['am'], l: [['He dormido fatal.', 'I slept terribly.'], ['¿El calor?', 'The heat?'], ['El vecino. Ha descubierto la trompeta.', 'The neighbour. He has discovered the trumpet.']] },
+  { if: ['am', 'wk'], l: [['¿Entras a las ocho?', 'Do you start at eight?'], ['Entro a las ocho. Despierto, a las diez.', 'I start at eight. I wake up at ten.']] },
+  { if: ['pm'], l: [['¿Tomamos algo?', 'Shall we have something?'], ['Una y nos vamos.', 'One and we go.'], ['Eso dijiste el jueves.', 'That is what you said on Thursday.'], ['Y nos fuimos. El viernes.', 'And we did go. On Friday.']] },
+  { if: ['pm'], l: [['Refresca, ¿eh?', 'Getting chilly, eh?'], ['Ya te dije que cogieras la chaqueta.', 'I told you to take your jacket.'], ['Y yo te dije que no tenía frío. Antes.', 'And I told you I was not cold. Before.']] },
+  { l: [['¿Has visto cómo está el aparcamiento?', 'Have you seen the parking?'], ['He dado tantas vueltas que el coche ya se sabe el camino.', 'I went round so many times that the car knows the way.']] },
+  { l: [['En la frutería tienen los tomates a precio de joya.', 'The greengrocer sells tomatoes like jewels.'], ['Pues llévalos puestos.', 'Then wear them.']] },
+  { l: [['Me he apuntado al gimnasio.', 'I joined the gym.'], ['¿Y vas?', 'And do you go?'], ['Me he apuntado.', 'I joined.']] },
+  { l: [['El pequeño quiere una batería.', 'The little one wants a drum kit.'], ['¿Y qué le has dicho?', 'And what did you say?'], ['Que en casa de la abuela cabe muy bien.', 'That it fits very well at Grandma’s.']] },
+  { l: [['¿Tú sabes hacer gachas?', 'Do you know how to make gachas?'], ['Sé comerlas. Es la mitad del trabajo.', 'I know how to eat them. That is half the work.']] },
+  { l: [['Me han dicho que arreglan la calle.', 'They say they are fixing the street.'], ['¿Otra vez?', 'Again?'], ['La misma. Se ve que le cogieron cariño.', 'The same one. They seem to have grown fond of it.']] },
+  { l: [['¿Cómo va tu madre?', 'How is your mother?'], ['Mandando. O sea, bien.', 'Giving orders. So, well.']] },
+  { l: [['Se me ha roto el móvil.', 'My phone broke.'], ['Por eso estás tan hablador.', 'That is why you are so chatty.']] },
+  { if: ['we'], l: [['¿Qué hacéis mañana?', 'What are you doing tomorrow?'], ['Nada. Y si acabamos pronto, otro poco de nada.', 'Nothing. And if we finish early, a bit more nothing.']] },
+  { if: ['we'], l: [['Hemos quedado en el campo a comer.', 'We are having lunch in the country.'], ['¿Quién hace el arroz?', 'Who is making the rice?'], ['Ahí empieza la discusión.', 'That is where the argument starts.']] },
+  { if: ['wk', 'pm'], l: [['Vaya día en la oficina.', 'What a day at the office.'], ['¿Mucho trabajo?', 'A lot of work?'], ['No. Mucha reunión.', 'No. A lot of meetings.']] },
+  { l: [['¿Tú crees que va a cambiar el tiempo?', 'Do you think the weather will change?'], ['A mí la rodilla no me ha dicho nada.', 'My knee has not said a word.']] },
+  { l: [['Mi cuñado se ha comprado un barco.', 'My brother-in-law bought a boat.'], ['¿Aquí?', 'Here?'], ['Dice que ya llegará el mar.', 'He says the sea will come.']] },
+  { l: [['He empezado un libro.', 'I started a book.'], ['¿Y qué tal?', 'How is it?'], ['El prólogo, muy largo.', 'The foreword is very long.']] },
+  { l: [['¿Te acuerdas de cuando esto era todo tierra?', 'Remember when all this was dirt?'], ['Me acuerdo de los zapatos.', 'I remember the shoes.']] },
+  { l: [['¿Has regado las plantas?', 'Did you water the plants?'], ['Las de plástico, dos veces.', 'The plastic ones, twice.']] },
+  { l: [['Dicen que ponen música el sábado en la Concha.', 'They say there is music at the Concha on Saturday.'], ['Yo llevo la silla.', 'I will bring the chair.'], ['Hay sillas.', 'There are chairs.'], ['La mía me conoce.', 'Mine knows me.']] },
+  { l: [['¿Cuánto te debo del café?', 'How much do I owe you for the coffee?'], ['Nada. Ya me invitaste tú.', 'Nothing. You already treated me.'], ['¿Cuándo?', 'When?'], ['En dos mil catorce.', 'In two thousand and fourteen.']] },
+  { l: [['Voy a dejar el azúcar.', 'I am giving up sugar.'], ['¿Dónde?', 'Where?'], ['En la mesa. Lejos.', 'On the table. Far away.']] },
+  { l: [['El autobús pasa cada veinte minutos.', 'The bus comes every twenty minutes.'], ['Será por su reloj.', 'By its own clock, maybe.']] },
+  { l: [['Han abierto otra tienda de móviles.', 'Another phone shop has opened.'], ['Pronto venderemos móviles unos a otros.', 'Soon we will be selling phones to each other.']] },
+  { l: [['Te veo muy moreno.', 'You look tanned.'], ['Es que se fue la luz y me puse en el balcón.', 'The power went out, so I sat on the balcony.']] },
+  { l: [['¿Tú has entendido algo de lo que decía esa chica?', 'Did you understand anything that girl was saying?'], ['¿La de las zapatillas amarillas? «Hola». Lo demás, viento.', 'The one in yellow slippers? “Hello”. The rest was wind.']] },
+  { l: [['Las fiestas cada año llegan antes.', 'The fair comes earlier every year.'], ['Somos nosotros, que vamos más despacio.', 'It is us, going slower.']] },
+  { l: [['Me duele aquí.', 'It hurts here.'], ['Pues no aprietes ahí.', 'Then do not press there.'], ['Gracias, doctora.', 'Thank you, doctor.']] }
+];
+export const SMALL = [
+  ['Se está perdiendo lo de sentarse en la puerta a tomar el fresco.', 'Sitting by the door in the cool of the evening is a dying habit.'], ['Yo todos los días bajo al Paseo. Si no bajo, preguntan.', 'I go down to the Paseo every day. If I do not, they ask.'], ['Si quieres pan bueno, madruga. Luego quedan los picos.', 'If you want good bread, get up early. Later only the ends are left.'], ['Mi abuelo bajó a la mina con catorce años. Yo bajo a por el pan y vengo cansado.', 'My grandfather went down the mine at fourteen. I go down for bread and come back tired.'],
+  ['En el agua agria hay quien nota el hierro y quien nota la gracia.', 'In the bitter water some people taste the iron and some the charm.'], ['¿Turista? Pues te falta subir al Minero. Las vistas compensan las piernas.', 'A tourist? Then go up to the Miner. The view makes up for the legs.'], ['Estoy esperando a alguien. Bueno, estoy esperando, a secas.', 'I am waiting for someone. Well, I am waiting, full stop.'], ['Hoy el tráfico está imposible. Tres coches seguidos he contado.', 'Traffic is impossible today. I counted three cars in a row.'],
+  ['Dicen que han pintado los pilares del puente. Falta hacía un poco de color.', 'They say the bridge pillars have been painted. We could do with some colour.'], ['Si vas por el paso de colores, cuenta los escalones. A mí nunca me salen igual.', 'If you take the coloured underpass, count the steps. I never get the same number.']
+];

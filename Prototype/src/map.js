@@ -1,4 +1,5 @@
 // Minimap and full-screen map drawn from the same vector world data.
+import { Boxes } from './mapdata.js';
 import { FLAG, groundHeight, INNER } from './data.js';
 const ROAD = [['#c96a3a', 9], ['#d98a4a', 8], ['#e2b25c', 7], ['#ecd27f', 6], ['#f7f1de', 5.4], ['#f7f3e8', 4.4], ['#f7f3e8', 4.2], ['#efe9da', 3.6], ['#ebe5d6', 2.6], ['#b79d74', 1.7]];
 const AREA = { 4: '#a9bd86', 8: '#7fa9b5', 10: '#e3dccb', 11: '#8fb07a', 12: '#c9c3b5', 13: '#dcc79a' };
@@ -34,11 +35,11 @@ export class MapView {
   full(cv, P, r, marks, ui) {
     const d = Math.min(devicePixelRatio || 1, 2), w = cv.width = cv.clientWidth * d, h = cv.height = cv.clientHeight * d, g = cv.getContext('2d'), v = this.view, s = v.s * d; g.fillStyle = '#d8d0bd'; g.fillRect(0, 0, w, h); this.draw(g, v.x, v.z, s, w, h, true); const X = x => (x - v.x) * s + w / 2, Z = z => (z - v.z) * s + h / 2;
     g.save(); g.translate(w / 2, h / 2); g.scale(s, s); g.translate(-v.x, -v.z); this.route(g, r); if (r) { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#7a2a12'; g.lineWidth = 8 * d / s; g.stroke(); g.strokeStyle = '#e4602f'; g.lineWidth = 5 * d / s; g.stroke(); } g.restore();
-    g.textAlign = 'center'; g.textBaseline = 'middle'; const used = [], label = (t, x, y, f, c, bg) => { g.font = f; const m = g.measureText(t).width / 2 + 5, H = parseInt(f.match(/(\d+)px/)[1]) * .65; for (const u of used) if (Math.abs(u[0] - x) < u[2] + m && Math.abs(u[1] - y) < u[3] + H) return; if (x < -50 || y < -50 || x > w + 50 || y > h + 50) return; used.push([x, y, m, H]); g.lineWidth = 4 * d; g.strokeStyle = bg || 'rgba(240,234,220,.92)'; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); };
+    g.textAlign = 'center'; g.textBaseline = 'middle'; const used = new Boxes(), label = (t, x, y, f, c, bg) => { g.font = f; const m = g.measureText(t).width / 2 + 5, H = parseInt(f.match(/(\d+)px/)[1]) * .65; if (x < -50 || y < -50 || x > w + 50 || y > h + 50 || !used.place(x, y, m, H)) return; g.lineWidth = 4 * d; g.strokeStyle = bg || 'rgba(240,234,220,.92)'; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); };
     for (const [n, x, z] of [['Puertollano', -80, 330], ['Argamasilla de Calatrava', 2471, -4318]]) if (v.s < .5) label(n, X(x), Z(z), `800 ${30 * d}px "Saira Condensed"`, '#1c2022');
     for (const p of this.W.pois) if (/neighbourhood/.test(p.kind) && v.s > .12 && v.s < 1.2) label(p.name.replace('Barriada ', ''), X(p.x), Z(p.z), `700 ${16 * d}px "Saira Condensed"`, '#7a4a35');
+    ui?.draw(g, w, h, d, used);
     if (v.s > .75) for (const e of this.W.edges) { if (!e.name || e.c > 7 || e.len * s < g.measureText(e.name).width * .6) continue; const m = (e.pts.length >> 2) * 2; const x = X(e.pts[m]), y = Z(e.pts[m + 1]); if (x < 0 || y < 0 || x > w || y > h) continue; label(e.name, x, y, `600 ${12 * d}px Saira`, '#1f3f7a'); }
-    ui?.draw(g, w, h, d);
     for (const m of marks) { g.fillStyle = '#14171a'; g.beginPath(); g.arc(X(m.x), Z(m.z), 10 * d, 0, 7); g.fill(); g.fillStyle = m.c; g.beginPath(); g.arc(X(m.x), Z(m.z), 7 * d, 0, 7); g.fill(); } g.save(); g.translate(X(P.x), Z(P.z)); g.rotate(Math.PI - P.yaw); g.scale(d, d); g.fillStyle = '#14171a'; g.beginPath(); g.moveTo(0, -17); g.lineTo(12, 13); g.lineTo(0, 7); g.lineTo(-12, 13); g.fill(); g.fillStyle = '#f3b43f'; g.beginPath(); g.moveTo(0, -11); g.lineTo(8, 9); g.lineTo(0, 5); g.lineTo(-8, 9); g.fill(); g.restore();
   }
 }

@@ -1,0 +1,338 @@
+{
+ "date": "2026-12-25T20:09:47.827Z",
+ "results": [
+  {
+   "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
+   "ok": true,
+   "info": {
+    "go": {
+     "jump": 0.08,
+     "lo": 705.5,
+     "hi": 715.7
+    },
+    "back": {
+     "jump": 0.07,
+     "lo": 705.5,
+     "hi": 715.7
+    }
+   }
+  },
+  {
+   "name": "Its garden can still be crossed above the tunnel, and its shutter closes at night",
+   "ok": true,
+   "info": {
+    "over": {
+     "jump": 0.03,
+     "lo": 710.9,
+     "hi": 712.7
+    },
+    "c": true,
+    "open": true
+   }
+  },
+  {
+   "name": "Pasaje del Bosque: open from Calle Ancha to the Paseo through the buildings",
+   "ok": true,
+   "info": {
+    "go": {
+     "jump": 0.04,
+     "lo": 701,
+     "hi": 704.1
+    },
+    "back": {
+     "jump": 0.04,
+     "lo": 701,
+     "hi": 704.1
+    },
+    "path": true
+   }
+  },
+  {
+   "name": "Every place from the owner photographs is in the world",
+   "ok": true,
+   "info": []
+  },
+  {
+   "name": "Gear: bought from the invented dealer only, drawn, used, reloaded, worn out and mended",
+   "ok": false,
+   "info": {
+    "real": [
+     "fictional"
+    ],
+    "other": [],
+    "out": "pistola",
+    "mag": 12,
+    "bag": 12,
+    "after": 10,
+    "cond": 99.30000000000001,
+    "mend": 99.30000000000001,
+    "put": null
+   }
+  },
+  {
+   "name": "Gear: a blow knocks somebody down without killing, brings the police, and saves keep one copy of everything",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: PT.snapshot is not a function\n    at eval (eval at evaluate (:377:30), <anonymous>:1:444)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Mission lika_1 can be finished",
+   "ok": true,
+   "info": {
+    "id": "lika_1",
+    "steps": [
+     "choice",
+     "meet",
+     "interact",
+     "meet"
+    ],
+    "done": true,
+    "guard": 695,
+    "pay": 60,
+    "left": 0
+   }
+  },
+  {
+   "name": "Mission lika_2 can be finished",
+   "ok": true,
+   "info": {
+    "id": "lika_2",
+    "steps": [
+     "all",
+     "race",
+     "interact",
+     "meet"
+    ],
+    "done": true,
+    "guard": 381,
+    "pay": 80,
+    "left": 0
+   }
+  },
+  {
+   "name": "Mission lika_3 can be finished",
+   "ok": true,
+   "info": {
+    "id": "lika_3",
+    "steps": [
+     "meet",
+     "lead",
+     "choice"
+    ],
+    "done": true,
+    "guard": 479,
+    "pay": 75,
+    "left": 0
+   }
+  },
+  {
+   "name": "Mission lika_4 can be finished",
+   "ok": false,
+   "info": {
+    "id": "lika_4",
+    "steps": [
+     "interact",
+     "choice",
+     "have",
+     "interact",
+     "wait",
+     "meet",
+     "interact",
+     "meet"
+    ],
+    "done": false,
+    "i": 7,
+    "guard": 701,
+    "pay": 0,
+    "left": 1
+   }
+  },
+  {
+   "name": "Mission lika_5 can be finished",
+   "ok": false,
+   "info": {
+    "id": "lika_5",
+    "steps": [
+     "all",
+     "meet",
+     "choice",
+     "choice",
+     "meet"
+    ],
+    "done": false,
+    "i": 4,
+    "guard": 701,
+    "pay": 20,
+    "left": 5
+   }
+  },
+  {
+   "name": "Mission sombra can be finished",
+   "ok": true,
+   "info": {
+    "id": "sombra",
+    "steps": [
+     "talk",
+     "all",
+     "meet"
+    ],
+    "done": true,
+    "guard": 158,
+    "pay": 95,
+    "left": 0
+   }
+  },
+  {
+   "name": "Mission tolva_1 can be finished",
+   "ok": true,
+   "info": {
+    "id": "tolva_1",
+    "steps": [
+     "goto",
+     "all",
+     "choice",
+     "wait"
+    ],
+    "done": true,
+    "guard": 25,
+    "pay": 130,
+    "left": 0
+   }
+  },
+  {
+   "name": "Mission tolva_2 can be finished",
+   "ok": true,
+   "info": {
+    "id": "tolva_2",
+    "steps": [
+     "steal",
+     "race",
+     "goto"
+    ],
+    "done": true,
+    "guard": 7,
+    "pay": 290,
+    "left": 0
+   }
+  },
+  {
+   "name": "Mission tolva_3 can be finished",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: PT.own is not a function\n    at window.play (eval at evaluate (:377:30), <anonymous>:6:667)\n    at anonymous (eval at evaluate (:377:30), <anonymous>:3:181)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Mission candil_4 can be finished",
+   "ok": true,
+   "info": {
+    "id": "candil_4",
+    "steps": [
+     "goto",
+     "choice"
+    ],
+    "done": true,
+    "guard": 4,
+    "pay": 160,
+    "left": 0
+   }
+  },
+  {
+   "name": "A failed mission can be taken up again from its checkpoint, cancelled, and survives a save",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: PT.snapshot is not a function\n    at eval (eval at evaluate (:377:30), <anonymous>:1:188)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Lika: comes running from out of sight, talks, sends the job by phone; there is only one of her",
+   "ok": true,
+   "info": {
+    "ok": true,
+    "d0": 59.84223701710556,
+    "twice": true,
+    "v": 5.4,
+    "met": 1,
+    "offer": [],
+    "who": "Lika",
+    "mission": "lika_1",
+    "acc": true,
+    "cur": "lika_1",
+    "slip": 2
+   }
+  },
+  {
+   "name": "Lika: does not appear indoors, in a car, with the police around or twice in a row",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: PT.own is not a function\n    at eval (eval at evaluate (:377:30), <anonymous>:1:160)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Lika: ambient appearance moves along the pavements and never gets stuck",
+   "ok": true,
+   "info": [
+    {
+     "D": 21,
+     "wall": false
+    },
+    {
+     "D": 39,
+     "wall": false
+    },
+    {
+     "D": 32,
+     "wall": false
+    },
+    {
+     "D": 39,
+     "wall": false
+    }
+   ]
+  },
+  {
+   "name": "Residents: the same people at the same hour, doing different things through the day",
+   "ok": false,
+   "info": {
+    "same": true,
+    "changed": 210,
+    "kinds": 8,
+    "eve": 4,
+    "sleep": 240,
+    "names": 212
+   }
+  },
+  {
+   "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
+   "ok": true,
+   "info": {
+    "n": 38,
+    "known": 11,
+    "q": 13,
+    "closed": 0,
+    "talk": true,
+    "chats": 0,
+    "res": 19
+   }
+  },
+  {
+   "name": "Street events: each kind starts in a free place, can be joined and ends cleanly",
+   "ok": true,
+   "info": {
+    "musico": "ok",
+    "corro": "ok",
+    "futbol": "ok",
+    "perro": "ok",
+    "reparto": "ok",
+    "obras": "ok",
+    "bolso": "ok"
+   }
+  },
+  {
+   "name": "No runtime errors",
+   "ok": true,
+   "info": 0
+  }
+ ]
+}
