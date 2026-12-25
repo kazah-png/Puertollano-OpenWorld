@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T21:20:57.153Z",
+ "date": "2026-12-25T22:31:19.977Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -57,7 +57,7 @@
    "ok": true,
    "info": {
     "real": [
-     "fictional"
+     "fictional:cobertizo"
     ],
     "other": [],
     "out": "pistola",
@@ -78,7 +78,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 93.69999999999996
+     "cond": 92.79999999999995
     },
     "again": 1
    }
@@ -256,7 +256,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 54,
+    "pay": 71,
     "jobs": 1,
     "left": 0
    }
@@ -265,11 +265,11 @@
    "name": "Walking with the elderly: they keep to the pavements, talk, and arrive",
    "ok": true,
    "info": {
-    "secs": 252,
-    "far": 242,
+    "secs": 346,
+    "far": 317,
     "wall": 0,
     "talk": 0,
-    "pay": 24,
+    "pay": 29,
     "jobs": 1
    }
   },
@@ -279,13 +279,13 @@
    "info": [
     {
      "done": true,
-     "pay": 52,
+     "pay": 50,
      "own": false,
      "roof": false
     },
     {
      "done": true,
-     "pay": 21,
+     "pay": 26,
      "own": false,
      "roof": false
     }
@@ -355,7 +355,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 46.73833169121585,
+    "d0": 53.978625613043846,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -386,15 +386,15 @@
      "wall": false
     },
     {
-     "D": 26,
+     "D": 12,
+     "wall": false
+    },
+    {
+     "D": 38,
      "wall": false
     },
     {
      "D": 28,
-     "wall": false
-    },
-    {
-     "D": 22,
      "wall": false
     }
    ]
@@ -415,13 +415,13 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 49,
-    "known": 9,
-    "q": 0,
+    "n": 42,
+    "known": 12,
+    "q": 14,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 17
+    "res": 18
    }
   },
   {

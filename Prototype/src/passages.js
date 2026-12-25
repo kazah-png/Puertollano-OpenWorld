@@ -23,8 +23,8 @@ export function digPassages(W, list, carve) {
   W.passages = list.map(o => new Passage(o)); for (const p of W.passages) {
     if (p.level) p.prof = p.level.map(q => [...q]); else { const n = Math.max(2, Math.round(p.len / 4)), K = []; for (let i = 0; i <= n; i++) { const s = p.len * i / n; let y = -1e9; for (const v of [-p.hw * .8, 0, p.hw * .8]) y = Math.max(y, groundHeight(...p.point(s, v))); K.push([s, y + .03]); } for (let k = 0; k < 3; k++) for (let i = 1; i < K.length - 1; i++) K[i][1] = Math.max(K[i][1], (K[i - 1][1] + K[i + 1][1]) / 2); K[0][1] = groundHeight(...p.point(0)) + .02; K[n][1] = groundHeight(...p.point(p.len)) + .02; p.prof = K; }
     // Ground beside and above the cut, kept from before it was dug.
-    if (p.lid !== 'none') { const S = 1.2, R = p.hw + 3; p.top = []; for (let s = 0; s <= p.len; s += S) { const row = []; for (let k = 0; k <= 8; k++) row.push(groundHeight(...p.point(s, -R + 2 * R * k / 8))); p.top.push(row); } p.topS = S; p.topR = R; }
-    const c = p.point(p.len / 2); carve(c[0], c[1], p.len / 2 + p.hw + 6, (x, z, h) => { const q = p.project(x, z); if (q.d > p.hw + 1.25 || q.s <= .4 || q.s >= p.len - .4) return h; return Math.min(h, p.floor(q.s) - .14); });
+    if (p.lid !== 'none') { const S = 1.2, R = p.hw + (p.lid === 'ground' ? 3.7 : 3); p.top = []; for (let s = 0; s <= p.len; s += S) { const row = []; for (let k = 0; k <= 8; k++) row.push(groundHeight(...p.point(s, -R + 2 * R * k / 8))); p.top.push(row); } p.topS = S; p.topR = R; }
+    const c = p.point(p.len / 2); carve(c[0], c[1], p.len / 2 + p.hw + 7, (x, z, h) => { const q = p.project(x, z); if (q.d > p.hw + (p.lid === 'ground' ? 1.8 : 1.25) || q.s <= .4 || q.s >= p.len - .4) return h; return Math.min(h, p.floor(q.s) - .14); });
     for (const i of p.edges || []) { const e = W.edges[i]; e.passage = p; const n = Math.max(2, Math.ceil(e.len / 3)); e.prof = Float32Array.from({ length: n + 1 }, (_, k) => { const q = edgePoint(e, e.len * k / n, 1, 0, {}); return p.floor(p.project(q.x, q.z).s); }); }
     if (p.path) addPath(W, p);
   }
