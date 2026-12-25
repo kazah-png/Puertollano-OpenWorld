@@ -77,3 +77,20 @@ Not measured: any of this on the reference computer (RTX 4060).
 ## Memory
 
 About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, read once during the systems test with software rendering at the low preset. Reducing it is pending: the city keeps every built tile in memory.
+
+## Phase VI: before and after
+
+Measured with `Tools/Validation/benchmark.mjs` on the same server without a graphics card, one build after the other: 2,400 steps per route at 18:00, High preset. "Before" is the last phase V build, "now" is 0.6.0 with residents, conversations, new lighting and the picture pipeline. Times are the game's own work in milliseconds per frame (median / 95th / 99th percentile), without drawing. The last columns are draw calls and million triangles of the heaviest frame.
+
+| Route | Logic before | Logic now | Scene before | Scene now |
+|---|---|---|---|---|
+| Walking down the Paseo | 3.6 / 10 / 15.9 | 4.3 / 11.2 / 17.5 | 1308 / 7.02 | 1329 / 7.05 |
+| Driving through the centre | 2.9 / 8.1 / 14.2 | 4.1 / 9.2 / 17.2 | 2139 / 7.45 | 2135 / 7.56 |
+| Driving north | 2.3 / 7.3 / 12.7 | 2.5 / 7.7 / 13.9 | 1584 / 6.97 | 1585 / 6.97 |
+| Open road | 1.3 / 4.3 / 6.2 | 1 / 3.8 / 5.7 | 1386 / 5.04 | 1387 / 4.93 |
+
+Loading took 33.7 s before and 30.1 s now. The current build was measured twice: medians of 2.5, 3.0, 2.5 and 1.1 ms the first time and the ones above the second, so single runs on this shared server differ by up to 40 % and no change smaller than that can be claimed. The scene itself costs the same as before. Residents that are far away cost only a look at their timetable, and people beyond 62 m are updated every third frame.
+
+The picture pipeline adds full-screen passes (contact shadows, bloom, antialiasing). Their cost depends on the graphics card and **has not been measured on one**. Each can be switched off separately in the settings, and the Low preset runs without contact shadows and bloom.
+
+Shaders are now built for the pipeline while loading. Before that fix, ten programs were compiled during the first minutes of play; now it is five.
