@@ -1,5 +1,5 @@
 // Writes the update manifest of a release, signs it and builds the packages of changed files.
-//   node Tools/Release/manifest.mjs --dist <folder with the packages> --version 0.6.0 [--prev <folder with older packages>] [--channel alpha] [--notes notes.md]
+//   node Tools/Release/manifest.mjs --dist <folder with the packages> --version 0.0.2 [--prev <folder with older packages>] [--channel alpha] [--notes notes.md]
 // The private key comes from the environment variable UPDATE_SIGNING_KEY (PEM). Without it nothing is written and the exit code is 0 with a warning,
 // because a release without a manifest is still a good release: it just cannot be installed from inside the game.
 import { createRequire } from 'node:module'; import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs'; import { join } from 'node:path'; import { createPrivateKey, createPublicKey, sign, createHash } from 'node:crypto';

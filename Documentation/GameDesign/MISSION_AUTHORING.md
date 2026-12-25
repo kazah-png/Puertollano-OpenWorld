@@ -24,7 +24,7 @@ Any step may carry `give` with an item id. `crime: 1` on a mission hides it from
 
 From UTM coordinates: `x = E - 403713`, `z = 4282700 - N`.
 
-## Since 0.6.0
+## Since 0.0.2
 
 | Field of a mission | Meaning |
 |---|---|

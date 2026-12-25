@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 alpha (unreleased)
+## 0.0.2 alpha
 
 <!-- es -->
 Ciudad más viva, luz nueva y sitios rehechos con fotos del autor.
@@ -12,7 +12,7 @@ Ciudad más viva, luz nueva y sitios rehechos con fotos del autor.
 - Policía coherente: avisa, multa o detiene, y la detención no quita dinero.
 - Paso subterráneo de colores, Pasaje del Bosque, plaza de la Constitución, Correos y más, a partir de fotografías.
 - Mapa nuevo: filtros, agrupación, ficha con horario y favoritos.
-- El juego se actualiza solo, si tú quieres. Tus partidas se conservan.
+- El juego sabe actualizarse solo, si tú quieres, a partir de esta versión. Tus partidas se conservan. Quien tenga la 0.0.1 debe descargar esta una vez a mano.
 <!-- end -->
 
 **Light and picture**
@@ -53,7 +53,8 @@ Ciudad más viva, luz nueva y sitios rehechos con fotos del autor.
 **Known problems**
 
 - Neither frame rate nor updates have been tried on a desktop Windows computer yet: only on GitHub's Windows Server.
-- macOS tells about updates but cannot install them.
+- macOS tells about updates but cannot install them. The AppImage has not been tried updating itself.
+- This is the first version with the updater, so it has nothing to update from yet. It was tested with packaged test versions on Linux and on Windows Server.
 - Two entrances of the Pasaje del Bosque look alike because it is not known which one the photograph shows. La Manresana has a neutral front, and no branch of Globalcaja could be placed.
 - The rest is in the [defect register](Documentation/TechnicalDesign/DEFECT_REGISTER.md).
 

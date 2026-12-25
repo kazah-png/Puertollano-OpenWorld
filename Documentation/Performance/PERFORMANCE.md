@@ -80,7 +80,7 @@ About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, r
 
 ## Phase VI: before and after
 
-Measured with `Tools/Validation/benchmark.mjs` on the same server without a graphics card, one build after the other: 2,400 steps per route at 18:00, High preset. "Before" is the last phase V build, "now" is 0.6.0 with residents, conversations, new lighting and the picture pipeline. Times are the game's own work in milliseconds per frame (median / 95th / 99th percentile), without drawing. The last columns are draw calls and million triangles of the heaviest frame.
+Measured with `Tools/Validation/benchmark.mjs` on the same server without a graphics card, one build after the other: 2,400 steps per route at 18:00, High preset. "Before" is the last phase V build, "now" is 0.0.2 with residents, conversations, new lighting and the picture pipeline. Times are the game's own work in milliseconds per frame (median / 95th / 99th percentile), without drawing. The last columns are draw calls and million triangles of the heaviest frame.
 
 | Route | Logic before | Logic now | Scene before | Scene now |
 |---|---|---|---|---|

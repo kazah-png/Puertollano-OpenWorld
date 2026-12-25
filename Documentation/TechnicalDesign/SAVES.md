@@ -8,6 +8,6 @@ Every save has a format version, `v`. The present one is **3**. `Prototype/src/s
 |---|---|---|
 | 1 | first prototype | Position, hour, money, missions done, one car |
 | 2 | 0.0.1 | `sys`: backpack, clothes, homes, garage, career, reputation, messages |
-| 3 | 0.6.0 | `sys.gear` (condition, rounds, chosen object), `sys.lika`, `sys.life` (people met), `sys.mlog`, `sys.mlast`, `sys.sent`, `sys.factions`, and `mission`: the job in progress with its last checkpoint |
+| 3 | 0.0.2 | `sys.gear` (condition, rounds, chosen object), `sys.lika`, `sys.life` (people met), `sys.mlog`, `sys.mlast`, `sys.sent`, `sys.factions`, and `mission`: the job in progress with its last checkpoint |
 
 A save made by a newer version is left alone, with a message. Unknown objects or missions are dropped without touching the rest. Adding a version: raise `SAVE_V`, add the step, add a case to `Tests/unit.mjs`.
