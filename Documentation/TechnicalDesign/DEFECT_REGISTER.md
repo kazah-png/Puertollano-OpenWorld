@@ -23,6 +23,12 @@ Severity: A blocks or spoils play, B noticeable, C minor.
 | P6-17 | Curved garden walls and stepped seating beside the canopy | Not modelled | Places | C | None yet | Open | |
 | P6-18 | Corner entrance of the post office | Generic wall | Places | C | None yet | Open | |
 | P6-19 | Steep streets and short steps | Terrain model of 5 m | Roads | B | Listed with position in `Data/Validation/road_audit.json`; the test stops them from growing | Open | `roads.mjs` |
+| P6-22 | Cars drove inside the red cover over the tracks | Street height ignored the cover | Roads | A | `edgeY` knows covers | Fixed | `roads.mjs` |
+| P6-23 | Ledge of up to 1.4 m on roads 5.3 km east and at the west edge | Two terrain models met without a transition | Terrain | A | The fine one fades into the coarse one over 110 m | Fixed | `roads.mjs` |
+| P6-24 | A path beside a street lowered it by 0.8 m | Paths weighed as much as roads when the ground is cut | Roads | B | Roads win | Fixed | `roads.mjs` |
+| P6-25 | Calle Ancha rose 1.9 m and fell again at its end | The filled approach of the next bridge covered it | Roads | A | Fills keep off neighbouring streets | Fixed | `roads.mjs` |
+| P6-26 | Directions on foot followed one-way streets | One route finder for everybody | GPS | B | Walking routes | Fixed | `phase6.mjs` |
+| P6-27 | Small talk covered the prompt of a mission | Order of prompts | Missions | B | Mission givers first | Fixed | `playthrough.mjs` |
 | P6-20 | Junction of Calle Ancha with the road under the railway: uneven ground beside the ramp | Three streets at different heights within 15 m | Roads | B | Walls along the covered stretch; the junction itself is not solved | Open | |
 | P6-21 | Not timed on a desktop graphics card | No such machine here | Performance | A | Fixed scenes to compare versions; numbers only with software drawing | Open | PERFORMANCE.md |
 

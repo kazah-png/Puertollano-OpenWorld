@@ -44,6 +44,19 @@ Coordinates are EPSG:25830. Interior fidelity is listed in `Documentation/WorldD
 | Monumento al Minero | 403898, 4283420 | Position marker | FICTIONALIZED shape |
 | Former cooling towers | 402105, 4282114 | Generic hyperboloids | Position accurate, shape approximated |
 
+## Phase VI assets
+
+All made for this project, MIT. Nothing was imported. The owner's photographs are private references: none of them, and no texture taken from them, is in the repository or the game.
+
+| Asset | Where | Note |
+|---|---|---|
+| Lika and her bird slippers | `Prototype/src/lika.js` | Own design. She stands for nobody |
+| Defence objects | `Prototype/src/items3d.js` | Generic shapes for a game, no make or model |
+| Tunnel pictures | `Prototype/src/landmarks6.js` | New landscapes; the real murals were not copied |
+| Canopy, arcade, playground, donkey group, post office front | `Prototype/src/landmarks6.js`, `facades.js` | New geometry. The sculpture is a new group on the same subject |
+| Street props: ball, dog, cone, wallet, box, guitar | `Prototype/src/bits.js` | |
+| Bank fronts | `Prototype/src/facades.js` | Colour and plain name; no logo, exterior only |
+
 ## Phase V assets
 
 All made for this project, MIT. Nothing was imported.

@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-12-25, phase VI
+
+- People stayed black under street lamps because lamps only painted the ground. All lamps now sit in two textures that every standard material reads.
+- The coloured bridge the owner had described is a canopy over stairs. The photographs settled it; the earlier search for a bridge had failed.
+- The mapped corridor of the Pasaje del Bosque is `highway=corridor`, which the pipeline leaves out. The old entrances were in another block.
+- The road audit found four faults in the rules, not in single streets: paths could lower a road that they touched, the two terrain models met in a ledge, streets longer than the graded area ended in a step at a bridge, and filled bridge approaches buried the street beside them. Steps over 42 cm went from 92 to 76 and the large ones are gone except at two ends of one bridge.
+- Traffic took its height from the ground under the red cover instead of from the cover.
+- The updater passed 35 checks in Node and then failed with real packages three times: the pattern for partial downloads swallowed the system's name, Electron treats `.asar` as a folder, and the installer could not be copied out of it. Only the packaged test found them.
+- Directions on foot use paths and ignore one-way streets.
+
+### Decisions
+
+- Shops inside the passage are invented and say so on the map, because the photograph does not show the real ones.
+- La Manresana is in Calle Calzada with a neutral front and stays `UNVERIFIED`. The invented dealer is somewhere else, on empty ground, and says that it is fictional.
+- Real bank branches have a cash machine and no door. Nothing criminal ever points at them.
+- The signing key of the updates is never in the repository. Without it the game does not offer a release as an update.
+
 ## 2026-12-22, phase V
 
 - Defects the owner had reported more than once came first, each with a check that fails if it returns.

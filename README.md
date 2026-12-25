@@ -6,7 +6,7 @@ An open-world game set in Puertollano (Ciudad Real, Spain) and the road to Argam
 
 ![Terraces in a pedestrian street of the centre](Documentation/Screenshots/terrace.jpg)
 
-**Status: alpha, version 0.0.1. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
+**Status: alpha. The source is at 0.6.0; the published download may be older. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
 
 ## Download
 

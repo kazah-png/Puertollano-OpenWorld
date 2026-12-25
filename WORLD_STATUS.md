@@ -7,6 +7,17 @@
 | Phone, removing the destination, terraces, falls, stairs | Tested | `Tests/phase5.mjs` |
 | Monuments, Las Pocitas, ramps, station hall, tobacconists, patrols | Tested | `Tests/landmarks.mjs`; how close each one is: `Documentation/WorldDesign/REFERENCE_REGISTRY.md` |
 | Corrections survive a rebuild of the world | Tested | `Data/Overrides/overrides.json`, applied on load |
+| Police: warning, fine, arrest, cell | Tested | `Tests/systems.mjs`. Invented rules, not the real service |
+| Residents with timetable, overheard talk, queues, street events | Tested | `Tests/phase6.mjs`. They do not ride buses or drive |
+| Lika and her five missions | Tested | |
+| Optional objectives, checkpoints, retry, cancelling | Tested | |
+| Defence gear | Tested | Entertainment objects; nobody dies |
+| Coloured underpass and Pasaje del Bosque on foot | Tested both ways | Shops inside the passage are invented until they are documented |
+| Walking directions | Tested | |
+| Roads: width, steps, slopes, junctions | Tested against limits | 380 km; 76 short steps and 32 steep stretches remain, listed in `Data/Validation/road_audit.json` |
+| Updates from inside the game | Tested between packaged versions | Not yet on a desktop Windows computer. macOS only tells |
+| Light at night, interior light, graphics options | Implemented | Checked by eye with software drawing |
+| Factions | Planned | Only the data structure exists |
 | Train travel, football matches, concerts | Planned | Nothing can be played |
 | Terrain, streets, footprints, storeys | Tested | `Documentation/WorldDesign/GEOGRAPHIC_FIDELITY.md` |
 | Landmark positions and distances | Tested | 703 pairs, `Documentation/WorldDesign/FIDELITY_DASHBOARD.md` |
@@ -26,8 +37,8 @@
 | Driving, damage, fuel, boarding, bailing out | Tested | Feel to be judged by players |
 | Bus lines, fire and ambulance shifts, football | Tested | Routes approximate, timetable invented |
 | Character editor, key remapping, inspector | Tested | |
-| Pedestrians: density, variety, activities, hidden births | Tested | No children, no routines through the day |
-| Missions 1 to 3 | Tested | |
+| Pedestrians: density, variety, activities, hidden births | Tested | No children |
+| Sixteen missions | Tested | The test places the player at each point, except in the first |
 | Criminal story, 3 missions | Missions 2 and 3 tested; mission 1 implemented | The test places the player at each point |
 | Inventory, quick slots, item gestures | Tested | |
 | Starting places, guide | Tested | |
@@ -44,7 +55,7 @@
 | Wanted system | Tested: arrest and escape | |
 | Combat | Tested in one mission | Non-lethal invented stunner |
 | Reputation | Tested rules | Affects prices, job pay, recruitment |
-| Save and load | Tested, version 1 saves migrate | Jobs and missions in progress restart |
+| Save and load | Tested, version 1 saves migrate | Missions go on from their last checkpoint; jobs restart |
 | Day and night, weather | Implemented | No seasons |
 | Radio, seven stations | Tested: each one measured | Synthesised, original; not yet judged by ear |
 | Other sound | Implemented, not checked by ear | |
