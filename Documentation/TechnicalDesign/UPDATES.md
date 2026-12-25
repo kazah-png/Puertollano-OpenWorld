@@ -71,7 +71,7 @@ Commit the change in `keys.json`, put the whole content of the `.pem` file in th
 
 ## Tests
 
-`Tests/updater.mjs` (35 checks) runs the rules, the service against a local copy of the GitHub interface, and the real installer on a small installation, with cut downloads, bad hashes, foreign signatures, full disks, failures half way and a killed installer. `Tests/updater-e2e.mjs` packages three real versions of the game, installs the first, presses the buttons of the dialog, and checks the second; the third crashes on purpose and has to be taken back. The workflow runs it on Windows and Linux.
+`Tests/updater.mjs` (37 checks) runs the rules, the service against a local copy of the GitHub interface, and the real installer on a small installation, with cut downloads, bad hashes, foreign signatures, full disks, failures half way and a killed installer. `Tests/updater-e2e.mjs` packages three real versions of the game, installs the first, presses the buttons of the dialog, and checks the second; the third crashes on purpose and has to be taken back. The workflow runs it on Windows and Linux.
 
 ## Large files
 
