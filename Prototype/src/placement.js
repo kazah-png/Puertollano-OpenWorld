@@ -1,3 +1,4 @@
+import { digPassages } from './passages.js';
 // Where street objects may stand. One set of rules for the whole map: bus stops, signs, crossings, trees, lamps, bays and boundaries.
 // No rendering here: the game runs it once after loading, and Tests/placement.mjs and Tools/Validation/placement_report.mjs run it in Node.
 import { nearestEdge, edgePoint, groundHeight, profileY, patchAt, setPatch, INNER, coverAt, segDist, COVER, FLAG, hash, clamp, buildDeckHash, edgesAround } from './data.js';
@@ -28,7 +29,7 @@ export class Placement {
     this.rail = new Index(30); for (const r of W.rails) if (!(r.f & 2)) for (let i = 0; i < r.pts.length - 2; i += 2) { const a = [r.pts[i], r.pts[i + 1], r.pts[i + 2], r.pts[i + 3]]; this.rail.put([Math.min(a[0], a[2]), Math.min(a[1], a[3]), Math.max(a[0], a[2]), Math.max(a[1], a[3])], a); }
     this.deg = new Uint8Array(W.nodes.length); for (const e of W.edges) if (ROAD(e)) { this.deg[e.a]++; this.deg[e.b]++; }
     if (V) { const i = W.areas.findLastIndex(a => a.k === COVER.GRASS), own = V.ground.map(g => ({ k: g.k, ring: Float32Array.from(g.p) })); W.areas.splice(i + 1, 0, ...own); }
-    this.overrides(O); this.bridges(O); this.cuttings(); for (const o of O.ease || []) this.ease(o); this.water(); this.stops(); this.crossings(); this.signs(); this.trees(O); this.lamps(O); this.bays(O); this.gates(); this.walls(); this.sweep();
+    this.overrides(O); this.bridges(O); this.cuttings(); W.cutWalls = O.cutWalls; digPassages(W, O.passages || [], (...a) => this.carve(...a)); for (const o of O.ease || []) this.ease(o); this.water(); this.stops(); this.crossings(); this.signs(); this.trees(O); this.lamps(O); this.bays(O); this.gates(); this.walls(); this.sweep();
   }
   /** Last pass over what other rules let through: trees and street furniture whose nearest street is not the one that covers them. */
   sweep() { const W = this.W, T = []; for (let i = 0; i < W.trees.length; i += 3) { const x = W.trees[i] / 10, z = W.trees[i + 1] / 10; if (this.kerb(x, z) < -.05) { this.note('tree_removed', i / 3, x, z, 'inside a wider carriageway'); continue; } T.push(W.trees[i], W.trees[i + 1], W.trees[i + 2]); } W.trees = T; W.props = W.props.filter(p => { if ([3, 4, 11, 12, 13].includes(p.k) || this.kerb(p.x, p.z) >= 0) return true; for (const r of [.6, 1.1, 1.7, 2.4]) for (let a = 0; a < 6.28; a += .52) { const x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r; if (this.kerb(x, z) > .25 && this.clear(x, z, .35)) { this.note('furniture_moved', p.k, x, z, 'was on the carriageway'); p.x = x; p.z = z; return true; } } this.note('furniture_removed', p.k, p.x, p.z, 'no room beside the street'); return false; }); }

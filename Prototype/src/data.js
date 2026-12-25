@@ -120,8 +120,10 @@ export function segDist(px, pz, ax, az, bx, bz) {
 }
 const EC = 40, edgeHash = new Map();
 const key = (i, j) => i * 73856 + j;
-function buildEdgeHash(W) {
-  for (const e of W.edges) for (let k = 0; k < e.pts.length - 2; k += 2) {
+function buildEdgeHash(W) { for (const e of W.edges) hashEdge(e); }
+/** Adds one street or path to the spatial index. */
+export function hashEdge(e) {
+  for (let k = 0; k < e.pts.length - 2; k += 2) {
     const x0 = Math.min(e.pts[k], e.pts[k + 2]) - 8, x1 = Math.max(e.pts[k], e.pts[k + 2]) + 8, z0 = Math.min(e.pts[k + 1], e.pts[k + 3]) - 8, z1 = Math.max(e.pts[k + 1], e.pts[k + 3]) + 8;
     for (let i = Math.floor(x0 / EC); i <= Math.floor(x1 / EC); i++) for (let j = Math.floor(z0 / EC); j <= Math.floor(z1 / EC); j++) {
       const q = key(i, j); let l = edgeHash.get(q); if (!l) edgeHash.set(q, l = []); l.push(e, k);
@@ -160,7 +162,7 @@ export function profileY(w, s) {
 }
 export const deckAt = (w, s) => { if (w.decks) for (const d of w.decks) if (s >= d.s0 && s <= d.s1) return d; return null; };
 /** Height an agent travelling along edge e should have at arc length s: deck surface on bridges, ground elsewhere. */
-export function edgeY(e, s, x, z) { return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
+export function edgeY(e, s, x, z) { if (e.passage) return e.passage.floor(e.passage.project(x, z).s); return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
 const DC = 24, deckHash = new Map();
 export function buildDeckHash(W) {
   deckHash.clear();

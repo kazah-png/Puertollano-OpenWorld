@@ -10,6 +10,8 @@ export const RECIPES = [
   { style: 'market', col: '#24528f', test: s => /^carrefour/i.test(s.name) && s.kind === 'super' },
   { style: 'market', col: '#c2452f', test: s => /family cash/i.test(s.name) },
   { style: 'tobacco', test: s => s.kind === 'tobacco' },
+  { style: 'nakama', sign: 1, test: s => /^nakama/i.test(s.name) },
+  { style: 'drapery', test: s => /manresana/i.test(s.name) },
   { style: 'pharmacy', test: s => s.kind === 'pharmacy' }
 ];
 export const recipeFor = s => RECIPES.find(r => r.test(s));
@@ -38,5 +40,13 @@ export const FACADES = {
     if (w > 1.7) { f.box(0, '#e0b030', .12, 1.25, -w + .52, .2, .46, .34); f.box(0, '#23282a', .23, 1.36, -w + .52, .02, .04, .24); }
   },
   /** Pharmacy: projecting green cross lit at night. */
-  pharmacy(f, L) { const v = Math.min(L / 2 - .3, 2.2); f.bar(0, '#5c6468', [.05, 3.5, v], [.95, 3.5, v], .025, 6); f.box(0, '#e9ece8', .62, 3.5, v, .74, .74, .1); for (const s of [-1, 1]) { f.lamp([.2, 1.7, .6], .62, 3.5, v + s * .06, .2, .62, .02); f.lamp([.2, 1.7, .6], .62, 3.5, v + s * .06, .62, .2, .02); } }
+  pharmacy(f, L) { const v = Math.min(L / 2 - .3, 2.2); f.bar(0, '#5c6468', [.05, 3.5, v], [.95, 3.5, v], .025, 6); f.box(0, '#e9ece8', .62, 3.5, v, .74, .74, .1); for (const s of [-1, 1]) { f.lamp([.2, 1.7, .6], .62, 3.5, v + s * .06, .2, .62, .02); f.lamp([.2, 1.7, .6], .62, 3.5, v + s * .06, .62, .2, .02); } },
+  /** Asian restaurant of Calle Vía Crucis: pale stone, dark red panel with a paned window lit from its edges, plain red letters on black boards, wooden door, high tables. */
+  nakama(f, L) {
+    const w = Math.max(3.4, L / 2), r = '#4a1a1c', st = '#cbbfa8'; f.box(3, st, .06, 1.75, -w * .52, .12, 3.5, w * .96); f.box(0, r, .1, 1.75, w * .48, .2, 3.5, w * 1.04); for (const h of [.06, 3.5]) f.lamp([2.6, 2.3, 1.9], .22, h, w * .48, .03, .04, w); f.box(0, '#1a1c1d', .22, 1.75, w * .68, .06, 1.9, w * .56); f.lamp([.75, .55, .35], .245, 1.75, w * .68, .01, 1.75, w * .52); for (let i = 0; i <= 5; i++) f.bar(0, '#15100e', [.27, .85, w * .42 + i * w * .104], [.27, 2.65, w * .42 + i * w * .104], .02, 4); for (const h of [.85, 1.45, 2.05, 2.65]) f.bar(0, '#15100e', [.27, h, w * .41], [.27, h, w * .95], .02, 4);
+    f.sign(['NAKAMA'], .24, 2.62, w * .2, 1.7, .46, '#141112', '#ff2a2a', 0, '800 120px "Saira", sans-serif'); f.sign(['NAKAMA'], .3, 3.1, -w * .3, 1.8, .42, '#141112', '#ff2a2a', 0, '800 110px "Saira", sans-serif'); f.sign(['RESTAURANTE ASIÁTICO'], .16, 3.1, -w * .8, 1.9, .36, '#141112', '#ff2a2a', 0, '700 44px "Saira", sans-serif'); f.lamp([3, 2.9, 2.7], .27, 2.62, w * .2 - 1.05, .04, .36, .36); f.box(0, '#8a5a30', .16, 1.15, -w * .3 - .95, .5, 2.2, .07); for (const v of [-w * .06, w * .05]) { f.bar(0, '#1b1e20', [.8, f.g(.8, v), v], [.8, 1.05, v], .03, 6); f.box(0, '#23282a', .8, 1.07, v, .55, .05, .55); const [x, z] = f.P(.8, v); addCircle(x, z, .3, f.y - .5, f.y + 1.1); }
+    (this.W.glows ||= []).push({ x: f.P(1.2, 0)[0], z: f.P(1.2, 0)[1], y: f.y + 2.4, r: 9, i: 14, c: [1, .5, .42] });
+  },
+  /** Traditional clothes and work-wear shop: dark timber shop front with an awning. Neutral, because its real front has not been photographed yet. */
+  drapery(f, L) { const w = L / 2, c = '#3a2a20'; f.box(0, c, .1, 3.15, 0, .2, .8, L); f.box(0, '#c8a24a', .21, 2.78, 0, .02, .04, L); f.box(0, '#c8a24a', .21, 3.52, 0, .02, .04, L); for (const v of [-w + .1, w - .1]) f.box(0, c, .1, 1.4, v, .2, 2.8, .2); if (w > 1.7) for (const s of [-1, 1]) { f.box(0, c, .08, .3, s * (w + .9) / 2, .16, .6, w - 1.1); f.lamp([.8, .72, .55], .07, 1.6, s * (w + .9) / 2, .02, 1.9, w - 1.2); for (let i = 0; i < 2; i++) { const v = s * (w + .9) / 2 + (i - .5) * .8; if (w - 1.1 < 1.7 && i) break; f.box(0, ['#6d7f91', '#8a6b4a', '#a2493a', '#4d6650'][i + (s > 0 ? 2 : 0)], .12, 1.55, v, .05, .7, .46); f.cyl(0, '#2a2f31', .12, .6, v, .02, .02, .6, 6); } } }
 };
