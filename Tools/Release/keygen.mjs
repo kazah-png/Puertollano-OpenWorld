@@ -1,0 +1,7 @@
+// Creates the key pair that signs update manifests. Run it once, on the computer of whoever publishes the game:
+//   node Tools/Release/keygen.mjs <folder outside the repository>
+// The public half goes into Desktop/src/updater/keys.json. The private half stays in that folder and in the GitHub secret UPDATE_SIGNING_KEY, never in the repository.
+import { generateKeyPairSync, createHash } from 'node:crypto'; import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'; import { join, dirname, resolve, relative } from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), out = process.argv[2] && resolve(process.argv[2]); if (!out || !relative(root, out).startsWith('..')) { console.error('Give a folder outside the repository.'); process.exit(1); }
+const { publicKey, privateKey } = generateKeyPairSync('ed25519'), raw = publicKey.export({ type: 'spki', format: 'der' }).subarray(12), id = createHash('sha256').update(raw).digest('hex').slice(0, 12), f = join(root, 'Desktop/src/updater/keys.json'); mkdirSync(out, { recursive: true, mode: 0o700 }); writeFileSync(join(out, `update-signing-${id}.pem`), privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 });
+const K = JSON.parse(readFileSync(f, 'utf8')); K[id] = raw.toString('base64'); writeFileSync(f, JSON.stringify(K, null, 1) + '\n'); console.log(`Key ${id}. Private half: ${join(out, `update-signing-${id}.pem`)}`);

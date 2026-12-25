@@ -5,6 +5,10 @@ contextBridge.exposeInMainWorld('desktop', {
   load: k => ipcRenderer.sendSync('load', String(k)),
   save: (k, v) => ipcRenderer.sendSync('save', String(k), v),
   window: o => ipcRenderer.send('window', { mode: String(o.mode), size: String(o.size || '') }),
+  prefer: o => ipcRenderer.send('prefer', { ...o }),
+  ready: () => ipcRenderer.send('ready'),
+  update: c => ipcRenderer.invoke('update', String(c)),
+  onUpdate: f => ipcRenderer.on('update', (e, s) => f(s)),
   openSaves: () => ipcRenderer.send('openSaves'),
   quit: () => ipcRenderer.send('quit'),
   smoke: r => ipcRenderer.send('smoke', r)

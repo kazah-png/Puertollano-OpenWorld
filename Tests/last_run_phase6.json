@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T20:09:47.827Z",
+ "date": "2026-12-25T20:16:40.409Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -54,7 +54,7 @@
   },
   {
    "name": "Gear: bought from the invented dealer only, drawn, used, reloaded, worn out and mended",
-   "ok": false,
+   "ok": true,
    "info": {
     "real": [
      "fictional"
@@ -65,15 +65,22 @@
     "bag": 12,
     "after": 10,
     "cond": 99.30000000000001,
-    "mend": 99.30000000000001,
+    "mend": 100,
     "put": null
    }
   },
   {
    "name": "Gear: a blow knocks somebody down without killing, brings the police, and saves keep one copy of everything",
-   "ok": false,
+   "ok": true,
    "info": {
-    "error": "page.evaluate: TypeError: PT.snapshot is not a function\n    at eval (eval at evaluate (:377:30), <anonymous>:1:444)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+    "down": true,
+    "heat": 29,
+    "a": {
+     "palo": 1,
+     "equip": "palo",
+     "cond": 96.39999999999998
+    },
+    "again": 1
    }
   },
   {
@@ -128,7 +135,7 @@
   },
   {
    "name": "Mission lika_4 can be finished",
-   "ok": false,
+   "ok": true,
    "info": {
     "id": "lika_4",
     "steps": [
@@ -141,16 +148,15 @@
      "interact",
      "meet"
     ],
-    "done": false,
-    "i": 7,
-    "guard": 701,
-    "pay": 0,
-    "left": 1
+    "done": true,
+    "guard": 728,
+    "pay": 100,
+    "left": 0
    }
   },
   {
    "name": "Mission lika_5 can be finished",
-   "ok": false,
+   "ok": true,
    "info": {
     "id": "lika_5",
     "steps": [
@@ -160,11 +166,10 @@
      "choice",
      "meet"
     ],
-    "done": false,
-    "i": 4,
-    "guard": 701,
-    "pay": 20,
-    "left": 5
+    "done": true,
+    "guard": 963,
+    "pay": 250,
+    "left": 0
    }
   },
   {
@@ -220,7 +225,7 @@
    "name": "Mission tolva_3 can be finished",
    "ok": false,
    "info": {
-    "error": "page.evaluate: TypeError: PT.own is not a function\n    at window.play (eval at evaluate (:377:30), <anonymous>:6:667)\n    at anonymous (eval at evaluate (:377:30), <anonymous>:3:181)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+    "error": "page.evaluate: TypeError: PT.own is not a function\n    at window.play (eval at evaluate (:377:30), <anonymous>:6:668)\n    at anonymous (eval at evaluate (:377:30), <anonymous>:3:181)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
    }
   },
   {
@@ -240,9 +245,20 @@
   },
   {
    "name": "A failed mission can be taken up again from its checkpoint, cancelled, and survives a save",
-   "ok": false,
+   "ok": true,
    "info": {
-    "error": "page.evaluate: TypeError: PT.snapshot is not a function\n    at eval (eval at evaluate (:377:30), <anonymous>:1:188)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+    "back": [
+     "lika_2",
+     2
+    ],
+    "none": true,
+    "again": [
+     "lika_2",
+     2
+    ],
+    "off": true,
+    "cast": 0,
+    "avail": true
    }
   },
   {
@@ -250,7 +266,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 59.84223701710556,
+    "d0": 37.07758285977372,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -274,15 +290,15 @@
    "ok": true,
    "info": [
     {
-     "D": 21,
+     "D": 29,
      "wall": false
     },
     {
-     "D": 39,
+     "D": 17,
      "wall": false
     },
     {
-     "D": 32,
+     "D": 38,
      "wall": false
     },
     {
@@ -293,7 +309,7 @@
   },
   {
    "name": "Residents: the same people at the same hour, doing different things through the day",
-   "ok": false,
+   "ok": true,
    "info": {
     "same": true,
     "changed": 210,
@@ -307,20 +323,20 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 38,
-    "known": 11,
-    "q": 13,
+    "n": 26,
+    "known": 16,
+    "q": 12,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 19
+    "res": 20
    }
   },
   {
    "name": "Street events: each kind starts in a free place, can be joined and ends cleanly",
-   "ok": true,
+   "ok": false,
    "info": {
-    "musico": "ok",
+    "musico": "wall",
     "corro": "ok",
     "futbol": "ok",
     "perro": "ok",

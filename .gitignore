@@ -33,3 +33,7 @@ CLAUDE.md
 AGENTS.md
 # Local copy of the packaged game for testing
 Juego/
+
+# Private signing keys never enter the repository
+*.pem
+Claves/
