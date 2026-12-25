@@ -1,47 +1,24 @@
 {
- "generated": "2026-12-22T17:14:05.171Z",
+ "generated": "2026-12-25T21:18:57.545Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 58,
-  "worst": 1.43,
+  "bad": 31,
+  "worst": 1.71,
   "byStreet": {
-   "109": 2,
    "2550": 5,
    "6792": 4,
-   "6800": 2,
-   "6811": 2,
-   "6821": 1,
-   "6826": 2,
-   "6828": 2,
-   "6829": 2,
    "7098": 2,
    "Calle Torrecilla": 4,
    "Calle Conde Valmaseda": 3,
    "Calle Estación": 1,
    "Calle las Cruces": 2,
-   "Calle Ancha": 3,
-   "CR-5031": 2,
-   "Nueva Variante Argamasilla de Calatrava": 2,
-   "PT-10": 8,
-   "Autovía Ciudad Real - Puertollano": 3,
+   "PT-10": 6,
    "Carretera Puertollano - Ciudad Real": 2,
-   "CM-4134": 4
+   "CM-4134": 2
   },
   "ex": [
-   [
-    109,
-    -2710,
-    1384,
-    0.52
-   ],
-   [
-    109,
-    -2709,
-    1383,
-    0.58
-   ],
    [
     "Calle Torrecilla",
     -516,
@@ -101,6 +78,18 @@
     -3142,
     -19,
     0.65
+   ],
+   [
+    2550,
+    -3125,
+    -11,
+    0.51
+   ],
+   [
+    "Calle Estación",
+    -517,
+    27,
+    0.41
    ]
   ]
  },
@@ -167,7 +156,7 @@
    "length": 19.8,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.6,
+   "clearance": 2.8,
    "source": "OpenStreetMap"
   },
   {
@@ -306,9 +295,9 @@
    "id": "BR-017",
    "kind": "pedestrian",
    "name": "",
-   "x": -553,
+   "x": -554,
    "z": 19,
-   "length": 5.3,
+   "length": 6.4,
    "style": "generic",
    "under": "",
    "clearance": null,
@@ -402,12 +391,12 @@
    "id": "BR-025",
    "kind": "road",
    "name": "Carretera de Puertollano a Calzada de Calatrava",
-   "x": 1222,
-   "z": -225,
-   "length": 19.9,
+   "x": 1221,
+   "z": -227,
+   "length": 16.4,
    "style": "generic",
    "under": "CR-506",
-   "clearance": 4.9,
+   "clearance": 4.8,
    "source": "OpenStreetMap"
   },
   {
@@ -642,9 +631,9 @@
    "id": "BR-045",
    "kind": "road",
    "name": "A-41",
-   "x": 1722,
-   "z": -5341,
-   "length": 15.4,
+   "x": 1723,
+   "z": -5342,
+   "length": 12.9,
    "style": "generic",
    "under": "CR-4116",
    "clearance": 4.4,
@@ -779,7 +768,7 @@
    "length": 15,
    "style": "generic",
    "under": "class 9",
-   "clearance": 3.6,
+   "clearance": 4.5,
    "source": "OpenStreetMap"
   },
   {
@@ -803,7 +792,7 @@
    "length": 16,
    "style": "generic",
    "under": "class 9",
-   "clearance": 4.6,
+   "clearance": 4.9,
    "source": "OpenStreetMap"
   },
   {
@@ -814,8 +803,8 @@
    "z": -218,
    "length": 22.3,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 2.7,
+   "under": "class 6",
+   "clearance": 4.7,
    "source": "OpenStreetMap"
   },
   {
@@ -827,7 +816,7 @@
    "length": 22.3,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.7,
+   "clearance": 2.9,
    "source": "OpenStreetMap"
   },
   {
@@ -838,8 +827,8 @@
    "z": -219,
    "length": 21.3,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 2.7,
+   "under": "class 6",
+   "clearance": 4.7,
    "source": "OpenStreetMap"
   },
   {
@@ -863,7 +852,7 @@
    "length": 22.2,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.7,
+   "clearance": 3.9,
    "source": "OpenStreetMap"
   },
   {
@@ -887,7 +876,7 @@
    "length": 23.2,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.8,
+   "clearance": 4.3,
    "source": "OpenStreetMap"
   },
   {
@@ -923,7 +912,7 @@
    "length": 20.2,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.7,
+   "clearance": 3.5,
    "source": "OpenStreetMap"
   },
   {
@@ -935,7 +924,7 @@
    "length": 23.2,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.8,
+   "clearance": 3.4,
    "source": "OpenStreetMap"
   },
   {
@@ -1473,18 +1462,78 @@
    }
   },
   {
-   "name": "Pasaje del Bosque",
-   "x": -215,
-   "z": -274,
-   "fidelity": "UNVERIFIED",
-   "note": ""
+   "name": "Paso subterráneo de colores",
+   "x": -573,
+   "z": -254,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P06-P11"
   },
   {
-   "name": "Pasaje del Bosque",
-   "x": -150,
-   "z": -280,
+   "name": "Paso inferior de Calle Ancha",
+   "x": -480,
+   "z": -224,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P07-P08"
+  },
+  {
+   "name": "Pasaje del Bosque · Calle Ancha",
+   "x": -251,
+   "z": -466,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P01"
+  },
+  {
+   "name": "Pasaje del Bosque · Paseo de San Gregorio",
+   "x": -175,
+   "z": -466,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P01"
+  },
+  {
+   "name": "Viaducto de la rotonda",
+   "x": -170,
+   "z": -755,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P12"
+  },
+  {
+   "name": "Plaza de la Constitución",
+   "x": -305,
+   "z": 116,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P03-P04"
+  },
+  {
+   "name": "Correos",
+   "x": -315,
+   "z": 44,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P05"
+  },
+  {
+   "name": "Grupo del burro y el arriero (escultura original)",
+   "x": -66,
+   "z": 425,
+   "fidelity": "REFERENCE_BASED",
+   "note": "P02"
+  },
+  {
+   "name": "Nakama (Calle Vía Crucis, 19)",
+   "x": -56,
+   "z": 381,
+   "fidelity": "VERIFIED",
+   "note": {
+    "d": 0.4
+   }
+  },
+  {
+   "name": "La Manresana (Calle Calzada)",
+   "x": -246,
+   "z": 13,
    "fidelity": "UNVERIFIED",
-   "note": ""
+   "note": {
+    "d": 3.1
+   }
   },
   {
    "name": "Bazar (Calle Los Navarros)",
@@ -1760,7 +1809,7 @@
  },
  "totals": {
   "buildings": 43942,
-  "trees": 60985,
+  "trees": 60978,
   "stops": 134,
   "roundabouts": 49
  },
@@ -1772,7 +1821,7 @@
   "crossing_removed": 57,
   "sign_no_room": 283,
   "sign_duplicate": 100,
-  "tree_removed": 1309,
+  "tree_removed": 1310,
   "gate_opened": 12,
   "furniture_moved": 5
  },
@@ -3781,7 +3830,7 @@
    "id": "PASEO-CHURCH-ROUNDABOUT",
    "x": -170,
    "z": -745,
-   "what": "Owner report: sharp drops and vertical steps in the ground around the roundabout by the church (2763 points, up to 4.47 m)"
+   "what": "Owner report: sharp drops and vertical steps in the ground around the roundabout by the church (2736 points, up to 4.47 m)"
   },
   {
    "kind": "override",
@@ -3824,7 +3873,7 @@
    "name": "Carriageways are free of trees, lamps and signs",
    "ok": true,
    "info": {
-    "nt": 60985,
+    "nt": 60978,
     "nl": 9760,
     "ns": 2643,
     "trees": 0,
@@ -3867,44 +3916,21 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 58,
-    "worst": 1.43,
+    "bad": 31,
+    "worst": 1.71,
     "byStreet": {
-     "109": 2,
      "2550": 5,
      "6792": 4,
-     "6800": 2,
-     "6811": 2,
-     "6821": 1,
-     "6826": 2,
-     "6828": 2,
-     "6829": 2,
      "7098": 2,
      "Calle Torrecilla": 4,
      "Calle Conde Valmaseda": 3,
      "Calle Estación": 1,
      "Calle las Cruces": 2,
-     "Calle Ancha": 3,
-     "CR-5031": 2,
-     "Nueva Variante Argamasilla de Calatrava": 2,
-     "PT-10": 8,
-     "Autovía Ciudad Real - Puertollano": 3,
+     "PT-10": 6,
      "Carretera Puertollano - Ciudad Real": 2,
-     "CM-4134": 4
+     "CM-4134": 2
     },
     "ex": [
-     [
-      109,
-      -2710,
-      1384,
-      0.52
-     ],
-     [
-      109,
-      -2709,
-      1383,
-      0.58
-     ],
      [
       "Calle Torrecilla",
       -516,
@@ -3964,6 +3990,18 @@
       -3142,
       -19,
       0.65
+     ],
+     [
+      2550,
+      -3125,
+      -11,
+      0.51
+     ],
+     [
+      "Calle Estación",
+      -517,
+      27,
+      0.41
      ]
     ]
    }
@@ -3990,7 +4028,7 @@
       "BR-005",
       -453,
       -209,
-      2.6,
+      2.8,
       "class 10"
      ],
      [
@@ -4015,37 +4053,16 @@
       "class 9"
      ],
      [
-      "BR-059",
-      -470,
-      -218,
-      2.7,
-      "class 10"
-     ],
-     [
       "BR-060",
       -462,
       -215,
-      2.7,
-      "class 10"
-     ],
-     [
-      "BR-061",
-      -474,
-      -219,
-      2.7,
+      2.9,
       "class 10"
      ],
      [
       "BR-062",
       -506,
       -235,
-      2.7,
-      "class 10"
-     ],
-     [
-      "BR-063",
-      -486,
-      -225,
       2.7,
       "class 10"
      ],
@@ -4057,31 +4074,10 @@
       "class 10"
      ],
      [
-      "BR-065",
-      -493,
-      -229,
-      2.8,
-      "class 10"
-     ],
-     [
       "BR-066",
       -498,
       -230,
       2.7,
-      "class 10"
-     ],
-     [
-      "BR-068",
-      -466,
-      -216,
-      2.7,
-      "class 10"
-     ],
-     [
-      "BR-069",
-      -482,
-      -223,
-      2.8,
       "class 10"
      ],
      [
@@ -4461,18 +4457,78 @@
      }
     },
     {
-     "name": "Pasaje del Bosque",
-     "x": -215,
-     "z": -274,
-     "fidelity": "UNVERIFIED",
-     "note": ""
+     "name": "Paso subterráneo de colores",
+     "x": -573,
+     "z": -254,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P06-P11"
     },
     {
-     "name": "Pasaje del Bosque",
-     "x": -150,
-     "z": -280,
+     "name": "Paso inferior de Calle Ancha",
+     "x": -480,
+     "z": -224,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P07-P08"
+    },
+    {
+     "name": "Pasaje del Bosque · Calle Ancha",
+     "x": -251,
+     "z": -466,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P01"
+    },
+    {
+     "name": "Pasaje del Bosque · Paseo de San Gregorio",
+     "x": -175,
+     "z": -466,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P01"
+    },
+    {
+     "name": "Viaducto de la rotonda",
+     "x": -170,
+     "z": -755,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P12"
+    },
+    {
+     "name": "Plaza de la Constitución",
+     "x": -305,
+     "z": 116,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P03-P04"
+    },
+    {
+     "name": "Correos",
+     "x": -315,
+     "z": 44,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P05"
+    },
+    {
+     "name": "Grupo del burro y el arriero (escultura original)",
+     "x": -66,
+     "z": 425,
+     "fidelity": "REFERENCE_BASED",
+     "note": "P02"
+    },
+    {
+     "name": "Nakama (Calle Vía Crucis, 19)",
+     "x": -56,
+     "z": 381,
+     "fidelity": "VERIFIED",
+     "note": {
+      "d": 0.4
+     }
+    },
+    {
+     "name": "La Manresana (Calle Calzada)",
+     "x": -246,
+     "z": 13,
      "fidelity": "UNVERIFIED",
-     "note": ""
+     "note": {
+      "d": 3.1
+     }
     },
     {
      "name": "Bazar (Calle Los Navarros)",

@@ -1,17 +1,17 @@
 {
- "date": "2026-12-25T20:51:43.858Z",
+ "date": "2026-12-25T21:20:57.153Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
    "ok": true,
    "info": {
     "go": {
-     "jump": 0.08,
+     "jump": 0.09,
      "lo": 705.5,
      "hi": 715.7
     },
     "back": {
-     "jump": 0.07,
+     "jump": 0.08,
      "lo": 705.5,
      "hi": 715.7
     }
@@ -24,7 +24,7 @@
     "over": {
      "jump": 0.03,
      "lo": 710.9,
-     "hi": 712.7
+     "hi": 712.6
     },
     "c": true,
     "open": true
@@ -256,7 +256,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 60,
+    "pay": 54,
     "jobs": 1,
     "left": 0
    }
@@ -265,11 +265,11 @@
    "name": "Walking with the elderly: they keep to the pavements, talk, and arrive",
    "ok": true,
    "info": {
-    "secs": 346,
-    "far": 317,
+    "secs": 252,
+    "far": 242,
     "wall": 0,
     "talk": 0,
-    "pay": 29,
+    "pay": 24,
     "jobs": 1
    }
   },
@@ -285,33 +285,39 @@
     },
     {
      "done": true,
-     "pay": 22,
+     "pay": 21,
      "own": false,
      "roof": false
     }
    ]
   },
   {
-   "name": "Pasaje del Bosque: its three shops can be entered and are closed at night",
+   "name": "Pasaje del Bosque: its three shops can be entered and have opening hours",
    "ok": true,
    "info": [
     {
      "room": true,
-     "inside": 1,
      "out": true,
-     "night": true
+     "hours": [
+      9,
+      20.5
+     ]
     },
     {
      "room": true,
-     "inside": 1,
      "out": true,
-     "night": true
+     "hours": [
+      9.5,
+      20
+     ]
     },
     {
      "room": true,
-     "inside": 1,
      "out": true,
-     "night": true
+     "hours": [
+      9.5,
+      19.5
+     ]
     }
    ]
   },
@@ -349,7 +355,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 36.33412934498101,
+    "d0": 46.73833169121585,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -384,11 +390,11 @@
      "wall": false
     },
     {
-     "D": 20,
+     "D": 28,
      "wall": false
     },
     {
-     "D": 24,
+     "D": 22,
      "wall": false
     }
    ]
@@ -409,13 +415,13 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 34,
-    "known": 11,
+    "n": 49,
+    "known": 9,
     "q": 0,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 18
+    "res": 17
    }
   },
   {

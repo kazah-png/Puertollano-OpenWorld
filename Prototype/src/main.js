@@ -46,6 +46,8 @@ import { editPersona, voice, PRESETS_P } from './persona.js';
 import { Inspector } from './inspect.js';
 
 const $ = s => document.querySelector(s), SAVE = 'puertollano-ow';
+// The points of the first missions were placed by hand and stay where they are.
+for (const m of MISSIONS_A.missions) for (const q of m.steps) if (q.at) q.snap ??= 0;
 const MISSIONS = { missions: [...MISSIONS_A.missions, ...MISSIONS6] }; let story, bits, upd;
 const HELM = new THREE.Color('#23272b'), BAGC = new THREE.Color('#e8e2d2'), HOLD = new THREE.Matrix4().makeRotationX(1.25).setPosition(0, -.075, .03);
 const DESK = window.desktop, store = DESK ? { get: k => DESK.load(k), set: (k, v) => DESK.save(k, JSON.parse(JSON.stringify(v))) } : { get(k) { try { return JSON.parse(localStorage.getItem(SAVE + k)); } catch { return undefined; } }, set(k, v) { try { localStorage.setItem(SAVE + k, JSON.stringify(v)); return true; } catch { return false; } } };
@@ -83,7 +85,9 @@ async function boot() {
  */
 async function warm() {
   const g = new THREE.Group(), geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'color']) geo.setAttribute(k, new THREE.Float32BufferAttribute([0, 0, 0, 0, .01, 0, .01, 0, 0], 3)); for (const m of [sys.rooms.mat, sys.rooms.gm, sys.rooms.em]) if (m) { g.add(new THREE.Mesh(geo, m)); g.add(new THREE.InstancedMesh(geo, m, 1)); } scene.add(g); const go = async () => { try { await Promise.race([R.compileAsync(scene, cam), new Promise(r => setTimeout(r, 20000))]); } catch (e) { console.warn('shader warm-up', e); } };
-  { const q = gfx(); props.hour = 12; for (let i = 0; i < 4; i++) { terrain.update(-60, -250, 2); city.update(-60, -250, q.bal, q.view, 3); veg.update(-60, -250, q.tn, q.tf); props.update(-60, -250, 0, 0, sky.fogCol); } } const RL = [...sys.rooms.lights, sys.rooms.key]; RL.forEach(l => { l.visible = true; }); await go(); RL.forEach(l => { l.visible = false; }); await go(); scene.remove(g); cam.position.set(-60, groundHeight(-60, -250) + 12, -210); cam.lookAt(-60, groundHeight(-60, -250), -260); cam.updateMatrixWorld(); sky.update(.01, 21, { x: -60, y: groundHeight(-60, -250), z: -250 }, cam, false); R.render(scene, cam);
+  // Programs differ between the screen and an off-screen picture, so they are built for the one that play will use.
+  if (post.o.on) { R.getDrawingBufferSize(post.sz); if (!post.main) post.build(post.sz.x, post.sz.y); R.setRenderTarget(post.main); }
+  { const q = gfx(); props.hour = 12; for (let i = 0; i < 4; i++) { terrain.update(-60, -250, 2); city.update(-60, -250, q.bal, q.view, 3); veg.update(-60, -250, q.tn, q.tf); props.update(-60, -250, 0, 0, sky.fogCol); } } const RL = [...sys.rooms.lights, sys.rooms.key]; RL.forEach(l => { l.visible = true; }); await go(); RL.forEach(l => { l.visible = false; }); await go(); scene.remove(g); cam.position.set(-60, groundHeight(-60, -250) + 12, -210); cam.lookAt(-60, groundHeight(-60, -250), -260); cam.updateMatrixWorld(); sky.update(.01, 21, { x: -60, y: groundHeight(-60, -250), z: -250 }, cam, false); R.setRenderTarget(null); post.render(scene, cam, { sun: sky.dir, sunK: sky.day * sky.w.sun, exposure: R.toneMappingExposure, night: 1 });
 }
 let marker, head, insp, lamps, post, probe;
 /** Light that moves: headlights of the traffic, beacons and the player's own car seen from outside. */
@@ -147,6 +151,8 @@ function taxiTick() { const X = G.taxi; if (!X) return; if (!P.car) { if (!X.i) 
 let offered = null; function offer(txt, p = 0, k = 'E') { offered = { txt, p, k }; }
 function interactions(dt) {
   offered = null; story.tick(dt); taxiTick(); sys.tick(dt); if (sys.ride) { sys.x.press.KeyF = 0; return; } if (P.car && !offered && sys.fuelPrompt(() => { if (press.KeyE) { press.KeyE = 0; return true; } })) { if (!press.KeyF) return; } if (offered && !P.car) return; if (P.car) { if (press.KeyF) { press.KeyF = 0; Math.abs(P.car.vx) < 2.5 ? alight() : bail(); } return; } if (seat.on || P.tumble) return;
+  // Somebody with a job to offer comes before small talk with whoever happens to walk past.
+  sys.life.busy = lineT <= 0 && !G.inside && givers().some(m => Math.hypot(P.x - m.giver.at[0], P.z - m.giver.at[1]) < 2.8);
   if (sys.interact()) return; if (G.inside) return;
   if (lineT <= 0) for (const m of givers()) if (Math.hypot(P.x - m.giver.at[0], P.z - m.giver.at[1]) < 2.8) { offer(`${t('talk')} ${m.giver.name.split(' ')[0]}`); if (press.KeyE) { press.KeyE = 0; startMission(m); } return; }
   const c = nearCar(); if (c) { offer(TYPES[c.type].bike ? L_('Subir a la moto', 'Get on the bike') : t('enter'), 0, 'F'); if (press.KeyF) { press.KeyF = 0; if (!seat.start(c)) enterCar(c); } }

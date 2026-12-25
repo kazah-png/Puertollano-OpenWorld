@@ -51,7 +51,7 @@ export class Life {
   }
   /** Talk to whoever is standing or walking by. */
   prompt(hit) {
-    const x = this.s.x, P = x.P; if (this.event?.prompt?.(hit)) return true; if (this.s.out || P.v > 1.6) return false; let b = null, bd = 1.75; for (const p of x.crowd().list) { if (p.down > 0 || p.flee > 0 || p.cop5 || p.act === 'enter') continue; const d = Math.hypot(p.x - P.x, p.z - P.z); if (d < bd) { bd = d; b = p; } } if (!b) return false; const r = b.res !== undefined ? this.R[b.res] : null, nm = r && this.known[r.i] ? r.name.split(' ')[0] : this.s.L(b.L.f ? 'esta mujer' : 'este hombre', b.L.f ? 'this woman' : 'this man'); x.offer(`${this.s.L('Hablar con', 'Talk to')} ${nm}`); if (hit()) { if (b.act === 'walk') { b.act = 'stand'; b.sub = ''; b.T = 7; } b.yaw = b.act === 'sit' ? b.yaw : Math.atan2(P.x - b.x, P.z - b.z); this.greet(b); } return true;
+    const x = this.s.x, P = x.P; if (this.event?.prompt?.(hit)) return true; if (this.s.out || this.busy || P.v > 1.6) return false; let b = null, bd = 1.75; for (const p of x.crowd().list) { if (p.down > 0 || p.flee > 0 || p.cop5 || p.act === 'enter') continue; const d = Math.hypot(p.x - P.x, p.z - P.z); if (d < bd) { bd = d; b = p; } } if (!b) return false; const r = b.res !== undefined ? this.R[b.res] : null, nm = r && this.known[r.i] ? r.name.split(' ')[0] : this.s.L(b.L.f ? 'esta mujer' : 'este hombre', b.L.f ? 'this woman' : 'this man'); x.offer(`${this.s.L('Hablar con', 'Talk to')} ${nm}`); if (hit()) { if (b.act === 'walk') { b.act = 'stand'; b.sub = ''; b.T = 7; } b.yaw = b.act === 'sit' ? b.yaw : Math.atan2(P.x - b.x, P.z - b.z); this.greet(b); } return true;
   }
   /** Two people who are already talking say something the player can overhear. */
   overhear(dt) {

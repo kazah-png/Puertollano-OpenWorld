@@ -4,14 +4,22 @@ Con estas fotos se puede sustituir lo aproximado por lo real. Todas se hacen des
 
 Cómo hacerlas: de frente, en horizontal, con el edificio entero; otra en esquina; y una o dos de detalle. Di desde dónde está hecha cada una.
 
+## Recibidas en diciembre de 2026
+
+Dieciséis fotos del autor, ya usadas: paso subterráneo de colores, Pasaje del Bosque, plaza de la Constitución, Correos, Pilancón, viaducto, paso bajo la vía y Nakama. Qué documenta cada una y qué falta está en `Data/References/owner_photo_registry.json`.
+
 ## Primero
 
 | Lugar | Qué hace falta ver |
 |---|---|
-| Puente rojo (Calle Estación, Calle Real, Calle Torrecilla) | Los dos lados, la barandilla de cerca, el tablero desde arriba y la parada de autobús |
-| Rotonda detrás del Paseo, bajo la vía | Pilares, isleta con las figuras y las palmeras, y las cuatro entradas |
+| Pasaje del Bosque | Cuál de las dos entradas es la de la foto (Calle Ancha o Paseo), la otra entrada, y qué comercios hay dentro, en orden |
+| La Manresana | Fachada entera desde la calle y el número. En el juego está en la Calle Calzada con un frente neutro, sin confirmar |
+| Globalcaja | Dirección o un pin, y la fachada. No se ha colocado porque no hay posición fiable |
+| Marquesina de colores | Los muros curvos del jardín y las gradas de al lado, desde los dos extremos |
+| Correos | La puerta de la esquina, de frente |
+| Cruce de Calle Ancha con el paso bajo la vía | Desde arriba y desde abajo, para corregir el terreno |
+| Puente rojo (Calle Estación, Calle Real, Calle Torrecilla) | Los dos lados, la barandilla de cerca y el tablero desde arriba |
 | Puente metálico de la carretera de Córdoba | Cuál es (hay dos posibles, cerca de Conde de Valmaseda) y una foto de lado |
-| Pasaje del Bosque | Las dos entradas con el nombre de la calle, y el interior |
 | Barrio Moderno | Dónde está exactamente (una calle o un pin) y tres o cuatro fachadas |
 | Bazar de Calle Los Navarros | En qué esquina está y cómo se llama |
 
@@ -21,7 +29,7 @@ Cómo hacerlas: de frente, en horizontal, con el edificio entero; otra en esquin
 |---|---|
 | Parque de Bomberos | Fachada con las puertas de los camiones |
 | Policía Nacional | Solo la fachada pública y la valla, desde la acera de enfrente |
-| Pilancón de los Burros | El pilar, los muros de alrededor y los accesos |
+| Pilancón de los Burros | La estatua del burro de cerca y el pilar |
 | Hospital | Entrada principal y Urgencias; el hospital nuevo desde la calle |
 | Estadio | Grada cubierta, puertas y taquillas |
 | Las Pocitas y Recinto Ferial | Vista general y las fuentes |

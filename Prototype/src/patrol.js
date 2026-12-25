@@ -42,7 +42,7 @@ export class Patrol {
   tick(dt) {
     const x = this.s.x, P = x.P, G = x.G; if (G.room) return; const T = x.traffic(), C = x.crowd(); const near = T.cars.filter(c => c.patrol), pol = near.filter(c => c.patrol !== 'ambulance').length, am = near.length - pol;
     if ((this.next -= dt) < 0) { this.next = 25 + Math.random() * 35; if (pol < LIMITS.cars && T.cars.length > 4 && Math.random() < .55 && this.addCar('patrol', 0, P)) this.stats.cars++; } if ((this.amb -= dt) < 0) { this.amb = 70 + Math.random() * 110; if (am < LIMITS.ambulances && T.cars.length > 4 && Math.random() < .6 && this.addCar('ambulance', Math.random() < .4, P)) this.stats.ambulances++; }
-    if ((this.walk -= dt) < 0) { this.walk = 22 + Math.random() * 45; if (C.list.filter(p => p.cop5).length < LIMITS.pairs * 2 && G.hour > 7 && Math.random() < .5) this.addPair(P); }
+    if ((this.walk -= dt) < 0) { this.walk = 22 + Math.random() * 45; if (!C.list.some(p => p.cop5) && G.hour > 7 && Math.random() < .5) this.addPair(P); }
     if (this.incident) { const I = this.incident, d = Math.hypot(P.x - I.x, P.z - I.z); I.t -= dt; if (d > 330 || I.t < 0 && d > 60) this.endIncident(); } else if ((this.inc -= dt) < 0) { this.inc = 40; if (!this.s.job && !G.mission) this.addIncident(P); }
   }
   /** Officers on the street see what happens near them. */

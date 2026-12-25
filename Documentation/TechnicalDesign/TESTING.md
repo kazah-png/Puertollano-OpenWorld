@@ -12,6 +12,10 @@
 | Placement | `node ../Tests/placement.mjs` | Whole map: trees, lamps, signs, bays, stops, road surface, railway, bridges, fences, routes between the places named by the owner, street width. Writes `Data/Generated/placement_report.json` |
 | Phase V | `node ../Tests/phase5.mjs` | Defects reported more than once, phone, destination, boarding, stairs, falls, terraces, oncoming traffic, signs |
 | Places of phase V | `node ../Tests/landmarks.mjs` | Overrides, monuments, steps and ramps walked on foot, gates and hours, court, tobacconists, station, ambulance base, patrols |
+| Phase VI | `node ../Tests/phase6.mjs` | Underpass and passage walked both ways, gear, ten missions, retry and cancel, Lika, residents, street events, new jobs, directions on foot |
+| Roads | `node ../Tests/roads.mjs` | All 380 km of road: width, steps, slopes, tilt, junctions, one-way ends, false bridges, things on the carriageway. Fails when a count grows; `--write` accepts the new counts |
+| Updater | `node ../Tests/updater.mjs` | Signature, tampering, hashes, missing space, cut download, rollback at every point, no browser |
+| Updating a packaged game | `node ../Tests/updater-e2e.mjs` | Three packaged versions: one updates itself to the next, the third crashes and is taken back |
 | Registries | `python ../Tools/Validation/registries.py` | References and shop fronts: fields, classes, dates; writes both pages |
 | Benchmark | `node ../Tools/Validation/benchmark.mjs` | Logic time per frame, draw calls and memory on four routes |
 | World | `python ../Tools/Validation/validate_world.py` | Geography against its sources |
