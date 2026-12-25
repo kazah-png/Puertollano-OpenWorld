@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T20:16:40.409Z",
+ "date": "2026-12-25T20:41:39.348Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -71,9 +71,9 @@
   },
   {
    "name": "Gear: a blow knocks somebody down without killing, brings the police, and saves keep one copy of everything",
-   "ok": true,
+   "ok": false,
    "info": {
-    "down": true,
+    "down": false,
     "heat": 29,
     "a": {
      "palo": 1,
@@ -223,9 +223,17 @@
   },
   {
    "name": "Mission tolva_3 can be finished",
-   "ok": false,
+   "ok": true,
    "info": {
-    "error": "page.evaluate: TypeError: PT.own is not a function\n    at window.play (eval at evaluate (:377:30), <anonymous>:6:668)\n    at anonymous (eval at evaluate (:377:30), <anonymous>:3:181)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+    "id": "tolva_3",
+    "steps": [
+     "goto",
+     "race"
+    ],
+    "done": true,
+    "guard": 11,
+    "pay": 240,
+    "left": 0
    }
   },
   {
@@ -266,7 +274,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 37.07758285977372,
+    "d0": 30.456095638648762,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -280,9 +288,12 @@
   },
   {
    "name": "Lika: does not appear indoors, in a car, with the police around or twice in a row",
-   "ok": false,
+   "ok": true,
    "info": {
-    "error": "page.evaluate: TypeError: PT.own is not a function\n    at eval (eval at evaluate (:377:30), <anonymous>:1:160)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+    "pol": "police",
+    "car": "car",
+    "room": "inside",
+    "soon": "soon"
    }
   },
   {
@@ -290,19 +301,19 @@
    "ok": true,
    "info": [
     {
-     "D": 29,
-     "wall": false
-    },
-    {
-     "D": 17,
-     "wall": false
-    },
-    {
-     "D": 38,
+     "D": 28,
      "wall": false
     },
     {
      "D": 39,
+     "wall": false
+    },
+    {
+     "D": 35,
+     "wall": false
+    },
+    {
+     "D": 16,
      "wall": false
     }
    ]
@@ -323,20 +334,20 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 26,
-    "known": 16,
-    "q": 12,
+    "n": 49,
+    "known": 14,
+    "q": 0,
     "closed": 0,
     "talk": true,
-    "chats": 0,
-    "res": 20
+    "chats": 1,
+    "res": 21
    }
   },
   {
    "name": "Street events: each kind starts in a free place, can be joined and ends cleanly",
-   "ok": false,
+   "ok": true,
    "info": {
-    "musico": "wall",
+    "musico": "ok",
     "corro": "ok",
     "futbol": "ok",
     "perro": "ok",

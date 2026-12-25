@@ -2,7 +2,7 @@
 // It moves the old files aside, puts the new ones in, starts the new version and waits for it to say that it works. If anything goes wrong at any
 // point, including a sudden stop, the old files go back. It writes every step to a journal first, so it can always tell where it was.
 // Usage: node apply.cjs <job.json>. Exit codes: 0 updated, 3 rolled back, 4 nothing was changed.
-const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { spawn } = require('node:child_process');
+const fs = (() => { try { return require('original-fs'); } catch { return require('node:fs'); } })(), path = require('node:path'), crypto = require('node:crypto'), { spawn } = require('node:child_process');
 const J = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), recover = process.argv.includes('--recover'), logF = J.log, log = m => { try { fs.appendFileSync(logF, `${new Date().toISOString()}  installer: ${m}\n`); } catch { /* never stops the update */ } }, sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const at = p => path.join(J.root, ...p.split('/')), old = p => path.join(J.backup, ...p.split('/')), fresh = p => path.join(J.staged, ...p.split('/')), hash = f => { const h = crypto.createHash('sha256'), b = Buffer.alloc(1 << 20), fd = fs.openSync(f, 'r'); try { for (let n; (n = fs.readSync(fd, b, 0, b.length, null)) > 0;) h.update(b.subarray(0, n)); } finally { fs.closeSync(fd); } return h.digest('hex'); };
 const state = s => { fs.writeFileSync(J.journal + '.tmp', JSON.stringify(s)); fs.renameSync(J.journal + '.tmp', J.journal); };

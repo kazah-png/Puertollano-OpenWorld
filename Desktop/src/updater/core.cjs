@@ -1,6 +1,7 @@
 // Update rules without network, windows or Electron: versions, signed manifests, choosing what to download, checking and unpacking files.
 // Covered by Tests/updater.mjs. Nothing here trusts anything that has not been signed with one of the keys in keys.json.
-const crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib');
+// Electron's own fs opens .asar files as folders; original-fs is the plain one. Outside Electron it does not exist.
+const crypto = require('node:crypto'), fs = (() => { try { return require('original-fs'); } catch { return require('node:fs'); } })(), path = require('node:path'), zlib = require('node:zlib');
 
 const SEMVER = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/;
 const parse = v => { const m = SEMVER.exec(String(v)); return m ? { n: [+m[1], +m[2], +m[3]], pre: m[4] ? m[4].split('.') : null, text: String(v).replace(/^v/, '') } : null; };

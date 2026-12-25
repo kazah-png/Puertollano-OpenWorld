@@ -1,6 +1,6 @@
 // Update service of the desktop game. It asks GitHub for published releases, checks the signed manifest, downloads to the user's folder and hands
 // over to the installer. The player decides: nothing is downloaded or changed without a yes, and any failure leaves the game as it was.
-const fs = require('node:fs'), path = require('node:path'), { spawn } = require('node:child_process'), C = require('./core.cjs');
+const fs = (() => { try { return require('original-fs'); } catch { return require('node:fs'); } })(), path = require('node:path'), { spawn } = require('node:child_process'), C = require('./core.cjs');
 const REPO = 'kazah-png/Puertollano-OpenWorld', API = `https://api.github.com/repos/${REPO}/releases?per_page=20`, HOSTS = [/^api\.github\.com$/, /^github\.com$/, /^objects\.githubusercontent\.com$/, /^release-assets\.githubusercontent\.com$/];
 const KEYS = require('./keys.json');
 
@@ -36,7 +36,7 @@ class Updater {
   }
   cancel() { this.stop?.abort(); }
   /** Leaves the installer running on its own; the caller closes the game right after. node: runs this same program as plain Node. */
-  launch(node = this.runner || process.execPath) { if (this.s.state !== 'ready') return false; const f = path.join(this.dir, 'installer.cjs'); fs.copyFileSync(path.join(__dirname, 'apply.cjs'), f); const log = fs.openSync(path.join(this.dir, 'installer-output.log'), 'w'), c = spawn(node, [f, this.job], { detached: true, stdio: ['ignore', log, log], cwd: this.dir, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } }); fs.closeSync(log); c.unref(); return c; }
+  launch(node = this.runner || process.execPath) { if (this.s.state !== 'ready') return false; const f = path.join(this.dir, 'installer.cjs'); /* it lives inside app.asar, which only Electron's own fs can read */ fs.writeFileSync(f, require('node:fs').readFileSync(path.join(__dirname, 'apply.cjs'))); const log = fs.openSync(path.join(this.dir, 'installer-output.log'), 'w'), c = spawn(node, [f, this.job], { detached: true, stdio: ['ignore', log, log], cwd: this.dir, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } }); fs.closeSync(log); c.unref(); return c; }
   /** First thing at start: what happened with the last update, and repair if the installer was cut off half way. Returns null or {state, from, to, why}. */
   last() { let j; try { j = JSON.parse(fs.readFileSync(this.journal, 'utf8')); } catch { return null; } this.tidy(j.s); if (['moving', 'moved', 'started'].includes(j.s)) return { state: 'unfinished', from: j.from, to: j.to, job: j.job, verify: !!process.env.PTOW_UPDATE_OK }; fs.rmSync(this.journal, { force: true }); return { state: j.s, from: j.from, to: j.to, why: j.why, code: j.code }; }
   /** Leftovers that were in use when the installer finished. */

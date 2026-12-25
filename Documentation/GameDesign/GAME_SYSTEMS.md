@@ -41,6 +41,11 @@ Ambulances drive by, sometimes on a call. Shifts can start at the hospital or at
 | Courier | Job board | Four timed deliveries to shop doors | About 58 to 116 € |
 | Bus | Job board | Eight real stops, comfort score | 45 to 90 € |
 | Photography | Job board | Three landmarks, scored by framing, distance and light | 20 to 59 € |
+| Food delivery | Job board | Orders on a borrowed scooter, tips by speed | From 41 € |
+| Guided walk | Job board | Four stops, one has to know what is being shown | From 60 € |
+| Street maintenance | Job board | Four faults: read the symptom, choose the fix | 22 to 66 € |
+| Walking with the elderly | Job board | A walk at the pace of a resident, with conversation | 24 to 51 € |
+| Vehicle transfer | Job board, after one courier job | Somebody else's car between two workshops; pay by condition | From 34 € |
 | Police | Station | See above | 38 to 130 € per call |
 | Fire service | Fire station | Bins, cars or grass on fire: drive, hose, water from the engine | 46 € per call and up |
 | Ambulance | Hospital | Pick someone up and bring them in smoothly | 26 to 46 € per call and up |
@@ -55,6 +60,26 @@ Damage goes to engine, bodywork, tyres and suspension, and each part changes the
 
 Three lines over the official stops, 1.20 € a ride. At a stop, E shows the waiting time and the route, or waits. On board, E asks for the next stop and Space skips ahead.
 
+
+## Police
+
+`police.js` is a state machine: patrol, observe, investigate, approach, stop, pursuit, arrest, transport, detention, resolved. What happens depends on the weight of what was done and on whether one cooperates. Minor things end in a word or a fine; serious ones, or running after being told to stop, end in an arrest, on foot or beside the car. `U` is giving oneself up. In the cell the time is on screen, and sitting down makes it shorter. An arrest takes no money. Fines are separate, and can be paid from the phone. Pace, numbers and behaviour are invented.
+
+## Residents and street life
+
+`life.js` keeps 240 invented residents. Each one is worked out from a number: name, trade, temper, friends, likes and a timetable, so the same person is at the same place at the same hour in every game. Far away they are only that timetable. Within about 130 m they walk about with everybody else, updated every third frame beyond 62 m. Within earshot they also talk: `chats.js` has the conversations, with conditions for hour, weather and day, and they do not repeat until most have been heard. Pressing E talks to anyone.
+
+Queues form at bakers, chemists, food shops, tobacconists and bookshops, five people at most, only during opening hours. Seven events happen now and then, one at a time and out of sight: a street musician, a circle of friends, children with a ball, a lost dog, a delivery, a repair, a lost wallet. Each can be joined or ignored.
+
+Traffic asks what each street is for (homes, shops, works, open road, main street) and gives it its own hours.
+
+## Lika
+
+`lika.js`. One instance at most, never in view when she appears, always on a pavement or path. F8 calls her; she refuses indoors, in a vehicle, with the police around, during other jobs and for 45 seconds after the last time. She talks at three times the normal speed. The instructions always arrive by phone, with accept and decline, and an option gives readable subtitles. Her slippers are our own design.
+
+## Defence gear
+
+`gear.js`. A handgun and five close-range objects, sold only at «El Cobertizo de Tino», a prefabricated hut on empty ground that stands for no real business. Condition drops with use and lowers the effect, down to 55 %; a very worn handgun sometimes does nothing; a maintenance kit restores it. Carrying one in the hand scares people and is an offence if an officer sees it. Whoever is hit falls, gets up and runs. Nobody dies and no wounds are shown.
 
 ## Combat
 

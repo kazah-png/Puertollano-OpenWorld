@@ -38,12 +38,15 @@ All pictures are captures of the running game.
 - 15,991 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
 - 465 shops, bars and services at a sourced position, nearly all under their real public name, and all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
 - Own models of three churches, the stadium, both hospitals, the Concha de la Música, the fountains of the Paseo, Las Pocitas, the red PUERTOLLANO letters and several monuments. [What each one is based on, and what is still wrong](Documentation/WorldDesign/REFERENCE_REGISTRY.md).
-- A phone with eleven apps, police patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
-- People who sit on terraces, talk, shop, walk the dog or run, more or fewer depending on the place, the hour and the rain.
+- A phone with thirteen apps, police that warn, fine or arrest, patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
+- 240 invented residents with a trade and a timetable among the passers-by. They talk to each other and to you, queue at the baker’s and are at work in the morning. Musicians, lost dogs, deliveries and other small events.
+- Lika, who runs in enormous bird slippers, talks too fast and sends jobs by phone.
+- The coloured underpass and the Pasaje del Bosque can be walked from end to end. They and other places were rebuilt from [photographs taken for the project](Data/References/owner_photo_registry.json).
 - 24 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
 - Three bus lines to ride, with 134 real stops.
 - 16 homes to rent or buy, with free furniture placement, wall and floor colours.
-- Jobs with levels: courier, food delivery, bus, photography, guided walk, taxi, police, fire service, ambulance. Six missions.
+- Jobs with levels: courier, food delivery, bus, photography, guided walk, street maintenance, walking with the elderly, vehicle transfer, taxi, police, fire service, ambulance. Sixteen missions with optional objectives and checkpoints.
+- The desktop game [updates itself](Documentation/TechnicalDesign/UPDATES.md) when you say yes, and goes back if something fails.
 - A character editor, six starting places, a two-minute guide, Spanish and English, keyboard and mouse or gamepad.
 
 ## Controls
@@ -59,6 +62,9 @@ All pictures are captures of the running game.
 | M | Map |
 | R, comma, full stop | Radio on or off, previous and next station |
 | V, H, L, J, G | Camera, horn, lights, taxi, siren |
+| Q, R | Draw or put away defence gear, reload |
+| F8 | Look for Lika |
+| U | Give yourself up |
 | F4, F6, F7 | Inspector, note a defect, export the notes |
 | F11 | Full screen (desktop) |
 

@@ -12,7 +12,7 @@ const FACES = [['800', '"Saira Condensed", sans-serif'], ['700', 'Georgia, serif
 export class Doors {
   constructor(W, scene, city) {
     this.list = []; this.hash = new Map(); const add = this.add = d => { d.dx = d.x + Math.sin(d.yaw) * 1.15; d.dz = d.z + Math.cos(d.yaw) * 1.15; d.i = this.list.length; this.list.push(d); const k = Math.floor(d.dx / 20) * 73856 + Math.floor(d.dz / 20); let l = this.hash.get(k); if (!l) this.hash.set(k, l = []); l.push(d); return d; };
-    W.shops.forEach((s, i) => add({ t: 'shop', kind: s.kind, x: s.x, z: s.z, yaw: s.yaw, name: s.name, src: s.src, o: s.open, c: s.close, L: s.L, seed: i, sub: s.sub, sign: s.sign, own: recipeFor(s)?.sign }));
+    W.shops.forEach((s, i) => add({ t: 'shop', kind: s.kind, x: s.x, z: s.z, yaw: s.yaw, name: s.name, src: s.src, o: s.open, c: s.close, L: s.L, seed: i, sub: s.sub, sign: s.sign, own: s.inside || recipeFor(s)?.sign }));
     W.homes.forEach((h, i) => add({ t: 'home', kind: 'home', x: h.x, z: h.z, yaw: h.yaw, name: h.street, home: i })); Object.entries(W.lmdoors).forEach(([f, { x, z, yaw }]) => LM[f = +f] && add({ t: 'lm', kind: LM[f][0], x, z, yaw, name: LM[f][1], o: f === 25 ? 5.5 : 8.5, c: f === 20 ? 23.5 : f === 25 ? 23.5 : 21, seed: f }));
     // Public buildings keep their real name on a real facade. Only the National Police building opens, onto an invented interior.
     for (const [kind, x, z, yaw, name, src, L] of W.pubs) add({ t: 'pub', kind, x, z, yaw, name, src, L, seed: 3 });

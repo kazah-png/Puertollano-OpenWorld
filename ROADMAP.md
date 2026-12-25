@@ -46,6 +46,28 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P6 Character | Done: editor, body shape, heading | More clothes and hair |
 | P7 Checks | Done: whole-map suite and report | Desktop hardware |
 
+## Phase VI: living city and gameplay
+
+| Priority | State | Missing |
+|---|---|---|
+| P0 Stability | Done: police, detention, saves, road audit with limits | Slopes and steps listed in the audit |
+| P1 Light and materials | Done | Judgement on desktop screens |
+| P2 Living city | Done: residents, routines, talk, queues, events, traffic by use of street | Public transport users who really ride; more events |
+| P3 Gameplay | Done: police, gear, mission framework, jobs, shady jobs | More jobs with levels of their own |
+| P4 Lika | Done: five missions | Further chapters |
+| P5 Geography from photographs | Partial | See the open points of `owner_photo_registry.json` |
+| P6 Map | Done | |
+| P7 Updates | Done and tested between packaged versions on Linux and Windows Server | Desktop Windows, AppImage, macOS certificate |
+
+## After phase VI
+
+None of this exists in the game yet.
+
+- **Factions and reputation**: original invented groups, influence by area, rivalries, alliances, missions that depend on them. `Prototype/src/factions.js` holds the rules, saves already carry the data, and the list of groups is empty.
+- **Sports and culture**: football matches at the stadium, crowds, concerts, festivities.
+- **Regional expansion**: more towns, trains that run, more regional roads and buses.
+- **Living city**: more residents with a story, relations between them, more routines and businesses.
+
 ## Phase V: details of daily life
 
 | Priority | State | Missing |

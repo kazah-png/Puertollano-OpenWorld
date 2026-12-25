@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.6.0 alpha (unreleased)
+
+<!-- es -->
+Ciudad más viva, luz nueva y sitios rehechos con fotos del autor.
+
+- Luz nocturna compartida por suelo, fachadas, coches y personas; interiores con su propia luz; ajustes gráficos uno a uno.
+- Vecinos con nombre, oficio y horario, conversaciones por la calle, colas en las tiendas y pequeños sucesos.
+- Lika: un personaje que corre, habla demasiado deprisa y manda encargos al móvil (tecla F8).
+- Diez encargos nuevos con objetivos opcionales, puntos de control y reintento, y tres empleos más.
+- Policía coherente: avisa, multa o detiene, y la detención no quita dinero.
+- Paso subterráneo de colores, Pasaje del Bosque, plaza de la Constitución, Correos y más, a partir de fotografías.
+- Mapa nuevo: filtros, agrupación, ficha con horario y favoritos.
+- El juego se actualiza solo, si tú quieres. Tus partidas se conservan.
+<!-- end -->
+
+**Light and picture**
+
+- Every surface reads the same lamps at night: ground, walls, cars and people. The nearest lamp casts real shadows. Shop windows light the pavement only while the shop is open.
+- New picture pipeline: antialiasing, contact shadows, bloom, colour grading. Skin, hair and cloth react differently to light.
+- Interiors have light of their own by type of room, and their windows follow the hour.
+- Each graphics option can be changed separately, with a frame rate limit and vertical sync.
+
+**Places rebuilt from photographs by the project owner**
+
+- Pedestrian underpass: canopy from red to blue, stairs, tunnel with original pictures, shutter with opening hours. One can walk through it from end to end, under the road and the tracks.
+- Pasaje del Bosque: an arcade that really crosses the block between Calle Ancha and the Paseo, with three shops to enter. Its two earlier entrances were in the wrong place and are gone.
+- Road under the railway, painted pillars of the viaduct, Plaza de la Constitución with its sails and playground, post office, Nakama, statue at the Pilancón.
+- Bank branches show a plain street front with a cash machine and cannot be entered.
+
+**City**
+
+- 240 invented residents with name, trade, temper, friends and a timetable that changes with the hour, the day and the rain. They remember having met you.
+- Overheard conversations, talking to anybody in the street, queues at busy shops, seven kinds of small events.
+- Traffic follows what each street is for and the hour. Cars no longer appear in view.
+
+**Game**
+
+- Police as a state machine: a word, a fine, or an arrest on foot or from a car, with a cell and visible time. Being arrested costs no money by itself.
+- Lika, her five missions and her street appearances. Subtitles that can be read are an option.
+- Mission framework: prerequisites, optional objectives, checkpoints, retry, cancelling, endings, saved with the game.
+- Three shady jobs and one settling of scores, by phone. New jobs: street maintenance, walking with the elderly, vehicle transfer.
+- Fictional defence gear from an invented dealer: a handgun and five close-range objects, with condition and ammunition. Nobody dies.
+- Phone: jobs, reputation with its recent changes, messages with accept and decline.
+- Map: fourteen filters that are remembered, groups that never overlap, labels that never cover each other, card with opening hours, favourites, keyboard and gamepad.
+
+**Distribution**
+
+- Updates from inside the game, signed, with only the changed files (about 5 MB) and automatic return to the previous version if something fails. See [UPDATES.md](Documentation/TechnicalDesign/UPDATES.md).
+- Save format 3. Saves of 0.0.1 open and keep everything; the original stays beside it.
+
+**Known problems**
+
+- Neither frame rate nor updates have been tried on a desktop Windows computer yet: only on GitHub's Windows Server.
+- macOS tells about updates but cannot install them.
+- Two entrances of the Pasaje del Bosque look alike because it is not known which one the photograph shows. La Manresana has a neutral front, and no branch of Globalcaja could be placed.
+- The rest is in the [defect register](Documentation/TechnicalDesign/DEFECT_REGISTER.md).
+
 ## 0.0.1 alpha (2026-12-22)
 
 First public build. It is an alpha: expect errors, missing details and changes that can make old saves unusable.

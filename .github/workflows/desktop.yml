@@ -94,10 +94,33 @@ jobs:
       # With SwiftShader, which comes with the game, all four need less than 2, so the system's own software OpenGL was the slow part.
       - run: mkdir game && tar xzf dl/*.tar.gz -C game --strip-components=1 && xvfb-run -a game/puertollano-openworld --no-sandbox --use-gl=angle --use-angle=swiftshader --smoke-test
         env: { SMOKE_OUT: smoke }
+  # Three real versions of the game are packaged: the first updates itself to the second, and the third, which crashes, has to be taken back.
+  updates:
+    name: Update a packaged game on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, ubuntu-latest] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ inputs.tag || github.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install && npm run build
+        working-directory: Prototype
+      - run: npm install
+        working-directory: Desktop
+      - run: node Tests/updater-e2e.mjs
+        shell: bash
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false', E2E_DIR: '${{ runner.temp }}/e2e' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'updates-${{ runner.os }}', retention-days: 14, path: "${{ runner.temp }}/e2e/*.json*\n${{ runner.temp }}/e2e/*.png" }
   release:
     name: Publish release
     if: inputs.tag || startsWith(github.ref, 'refs/tags/')
-    needs: [build, distros]
+    needs: [build, distros, updates]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
@@ -105,8 +128,18 @@ jobs:
         with: { ref: '${{ inputs.tag || github.ref }}' }
       - uses: actions/download-artifact@v4
         with: { pattern: 'build-*', path: dist, merge-multiple: true }
-      - run: cd dist && ls -la && sha256sum Puertollano-OpenWorld-v* > SHA256SUMS.txt && cat SHA256SUMS.txt
       - run: node Tools/Release/notes.mjs "${TAG#v}" > notes.md
+      # Signed list of files, and packages with only what changed since the last three releases. Without the secret the release is published
+      # all the same, but the game does not offer it as an update.
+      - name: Update manifest
+        run: |
+          mkdir -p prev
+          for t in $(gh release list --limit 12 --json tagName,isDraft -q '.[] | select(.isDraft | not) | .tagName' | grep -vx "$TAG" | head -3); do
+            gh release download "$t" -D prev -p 'Puertollano-OpenWorld-v*-Windows-x64.zip' -p 'Puertollano-OpenWorld-v*-Linux-x64.tar.gz' || true
+          done
+          ls -la prev; node Tools/Release/manifest.mjs --dist dist --version "${TAG#v}" --prev prev --notes notes.md
+        env: { GH_TOKEN: '${{ github.token }}', UPDATE_SIGNING_KEY: '${{ secrets.UPDATE_SIGNING_KEY }}' }
+      - run: cd dist && ls -la && sha256sum Puertollano-OpenWorld-v* > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Create the release, or fill the one made together with the tag on the website
         run: |
           V="${TAG#v}"; TITLE="Puertollano: Open World $V"; PRE=""

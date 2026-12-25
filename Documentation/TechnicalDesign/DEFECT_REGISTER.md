@@ -1,3 +1,31 @@
+# Defect register, phase VI
+
+Severity: A blocks or spoils play, B noticeable, C minor.
+
+| ID | Problem | Cause | Area | Sev. | Correction | State | Evidence |
+|---|---|---|---|---|---|---|---|
+| P6-01 | People and cars stayed black under a street lamp | Lamps only painted the ground | Light | A | Two textures with all the lamps, read by every standard material (`light.js`) | Fixed | By eye, before and after |
+| P6-02 | Interiors with flat light | One lamp for every room | Light | B | Fittings by type of room, windows that follow the hour | Fixed | By eye |
+| P6-03 | Police arrested from afar, through walls or for nothing | Timers without state | Police | A | State machine with line of sight and cooperation | Fixed | `unit.mjs`, `systems.mjs` |
+| P6-04 | Being arrested took money | Fine and detention were one thing | Police | A | Separate; only offences with a fine cost money | Fixed | `systems.mjs` |
+| P6-05 | The coloured bridge was missing | It is a canopy over stairs, not a bridge; the map only had a footway | Places | A | `underpass()` in `landmarks6.js`, terrain cut, walls and lid | Fixed | `phase6.mjs`: walked both ways |
+| P6-06 | Pasaje del Bosque was two false doors in the wrong block | Its mapped corridor is tagged `highway=corridor`, which the pipeline leaves out | Places | A | Read from OpenStreetMap by hand, buildings opened along it | Fixed | `phase6.mjs`: walked both ways |
+| P6-07 | Viaduct pillars all red and white | Colours read from an aerial photograph | Places | B | Four colours in turn, lamps at their feet | Fixed | Photograph P12 |
+| P6-08 | The city felt empty of purpose | Passers-by without identity | City | A | Residents, timetables, talk, queues, events | Fixed | `unit.mjs`, `phase6.mjs` |
+| P6-09 | Traffic the same everywhere at every hour, and cars appearing in view | One density for the whole city | City | B | Use of each street and its hours; new cars only out of sight | Fixed | `unit.mjs` |
+| P6-10 | Missions could not be retried, cancelled or saved half way | State only in memory | Missions | A | `story.js` | Fixed | `phase6.mjs` |
+| P6-11 | Map covered in icons and names | A cluster for each category, labels without order | Map | B | Groups across categories, one list of taken places for all text | Fixed | `unit.mjs`, by eye |
+| P6-12 | Updating meant downloading everything by hand | No updater | Distribution | A | Signed updates, see UPDATES.md | Fixed | `updater.mjs`, `updater-e2e.mjs` |
+| P6-13 | Vertical sync option did nothing | The desktop shell ignored it | Settings | B | Applied when the program starts | Fixed | By reading the shell |
+| P6-14 | Which entrance of the passage photograph P01 shows | No position in the photo | Places | C | Both ends share the same design | Open, needs the owner | |
+| P6-15 | La Manresana: number and front unknown | No open source gives them | Places | B | Neutral front in Calle Calzada, marked unverified | Open, needs a photo | |
+| P6-16 | Globalcaja: no position found | Not in OpenStreetMap; directories give only the street | Places | B | None: nothing was invented | Open, needs an address | |
+| P6-17 | Curved garden walls and stepped seating beside the canopy | Not modelled | Places | C | None yet | Open | |
+| P6-18 | Corner entrance of the post office | Generic wall | Places | C | None yet | Open | |
+| P6-19 | Steep streets and short steps | Terrain model of 5 m | Roads | B | Listed with position in `Data/Validation/road_audit.json`; the test stops them from growing | Open | `roads.mjs` |
+| P6-20 | Junction of Calle Ancha with the road under the railway: uneven ground beside the ramp | Three streets at different heights within 15 m | Roads | B | Walls along the covered stretch; the junction itself is not solved | Open | |
+| P6-21 | Not timed on a desktop graphics card | No such machine here | Performance | A | Fixed scenes to compare versions; numbers only with software drawing | Open | PERFORMANCE.md |
+
 # Defect register, phase V
 
 Third audit, from the owner's report of 22 December 2026. The words mean the same as below. Suites: `phase5` and `landmarks` in `Tests/`. A place marked partial has its evidence and its gaps in the [reference registry](../WorldDesign/REFERENCE_REGISTRY.md).
