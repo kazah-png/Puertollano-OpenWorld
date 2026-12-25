@@ -6,6 +6,16 @@ import { addSegment, addCircle, removeSet } from './collide.js';
 import { clamp, hash, lerp, wrapPi } from './data.js';
 import { track } from './gait.js';
 import { MORE, DIM2, THEME2 } from './rooms2.js';
+/**
+ * Light of each kind of place: colour of the fittings, strength, kind of fitting, and an optional coloured accent [x, y, z, strength, colour] in
+ * fractions of the room. A bar is dim and amber, a supermarket is bright and even, a workshop is cold.
+ */
+export const MOOD = {
+  home: { c: '#ffd2a0', k: .62, f: 'globe' }, bar: { c: '#ffd0a0', k: .62, f: 'globe', a: [0, .62, -.42, 7, '#ff9d4a'] }, restaurant: { c: '#ffd3a6', k: .66, f: 'globe', a: [.42, .5, .1, 4, '#ffb070'] }, bakery: { c: '#ffd9a8', k: .85, f: 'globe' },
+  super: { c: '#f6f8ff', k: .92, f: 'tube' }, bazaar: { c: '#eef4ff', k: .9, f: 'tube' }, pharmacy: { c: '#eaf6ff', k: .9, f: 'panel', a: [.4, .8, -.42, 1.3, '#6dffb0'] }, clothes: { c: '#fff0d8', k: .85, f: 'spot' }, electronics: { c: '#e4eeff', k: .8, f: 'panel', a: [.1, .5, -.4, 5, '#6fa8ff'] },
+  books: { c: '#ffdcae', k: .72, f: 'globe' }, tobacco: { c: '#ffd8a6', k: .8, f: 'panel' }, hardware: { c: '#eaf0f6', k: .9, f: 'tube' }, furniture: { c: '#ffd8aa', k: .7, f: 'spot' }, optician: { c: '#f3f7ff', k: 1.05, f: 'spot' }, hair: { c: '#fff2e4', k: .95, f: 'panel', a: [-.45, .55, 0, 4, '#ffd6e0'] },
+  agency: { c: '#f4f4ee', k: .9, f: 'panel' }, bank: { c: '#f6f1e4', k: .9, f: 'panel' }, garage: { c: '#dfe9f2', k: .72, f: 'tube', a: [.3, .4, -.3, 6, '#ffb45a'] }, gym: { c: '#e6eef8', k: .85, f: 'tube' }, dealer: { c: '#f6f8ff', k: 1.1, f: 'spot' }, police: { c: '#e6eef6', k: .85, f: 'tube' }, clinic: { c: '#eaf4fb', k: 1.05, f: 'panel' }, townhall: { c: '#fbeed8', k: .85, f: 'panel' }, museum: { c: '#ffe2ba', k: .5, f: 'spot' }, culture: { c: '#ffe6c4', k: .75, f: 'panel' }, baths: { c: '#e2f3f4', k: .85, f: 'panel' }, cell: { c: '#dde8ee', k: .6, f: 'tube' }
+};
 export const PY = 1600; const STEP = 90, PI = Math.PI;
 const GOODS = ['#c4432e', '#e0b23a', '#3f7d58', '#2f5d8c', '#e8e2d2', '#8c4f9a', '#d9772e', '#6ea0b8', '#a33a5a', '#77602f'], CLOTH = ['#2c3f5c', '#a9512f', '#e9e6de', '#4a5638', '#2b2e31', '#7a2c33', '#b98a35', '#5a5e64', '#3f5f86', '#8c9094'];
 
@@ -20,7 +30,7 @@ export function walkPeople(R, dt, P) {
 const plaque = t => { const px = 512, H = Math.max(24, Math.round(px * t.h / t.w)), c = document.createElement('canvas'); c.width = px; c.height = H; const g = c.getContext('2d'), n = t.lines.length; g.fillStyle = t.bg; g.fillRect(0, 0, px, H); g.fillStyle = t.fg; g.textAlign = 'center'; g.textBaseline = 'middle'; t.lines.forEach((s, i) => { let q = Math.floor(H / n * .72); do g.font = `700 ${q}px "Saira Condensed", sans-serif`; while (g.measureText(s).width > px * .94 && --q > 8); g.fillText(s, px / 2, H * (i + .54) / n); }); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(t.w, t.h), new THREE.MeshBasicMaterial({ map: tx, color: 0xd8d8d8 })); m.position.set(t.x, t.y, t.z); m.rotation.y = t.ry; return m; };
 /** Mesher with a local frame, so furniture can be placed and turned as a unit. */
 class Kit extends Mesher {
-  constructor(ox) { super(); this.ox = ox; this.f = [0, 0, 0, 0]; this.G = new Mesher(); this.E = new Mesher(); }
+  constructor(ox) { super(); this.ox = ox; this.f = [0, 0, 0, 0]; this.G = new Mesher(); this.E = new Mesher(); this.Wn = new Mesher(); }
   at(x, z, yaw = 0, y = 0) { this.f = [x, z, yaw, y]; return this; }
   L(x, z) { const [a, b, w] = this.f, c = Math.cos(w), s = Math.sin(w); return [a + c * x + s * z, b - s * x + c * z]; }
   b(c, x, y, z, w, h, d, ry = 0, rx = 0, rz = 0) { const p = this.L(x, z); return super.box(c, p[0], y + this.f[3], p[1], w, h, d, ry + this.f[2], rx, rz); }
@@ -28,6 +38,8 @@ class Kit extends Mesher {
   o(c, x, y, z, r, sy = 1, sx = 1, sz = 1) { const p = this.L(x, z); return super.ball(c, p[0], y + this.f[3], p[1], r, sy, sx, sz, 10); }
   glass(c, x, y, z, w, h, d, ry = 0) { const p = this.L(x, z); this.G.box(c, p[0], y + this.f[3], p[1], w, h, d, ry + this.f[2]); return this; }
   glow(c, x, y, z, w, h, d, ry = 0) { const p = this.L(x, z); this.E.box(c, p[0], y + this.f[3], p[1], w, h, d, ry + this.f[2]); return this; }
+  /** Pane that shows the daylight of the street: bright at noon, dark at night. */
+  win(x, y, z, w, h, d, ry = 0) { const p = this.L(x, z); this.Wn.box([1, 1, 1], p[0], y + this.f[3], p[1], w, h, d, ry + this.f[2]); return this; }
   /** Lettering on a plane. The text is drawn once and stays with the room. */
   text(lines, x, y, z, w, h, bg = '#1f3f5c', fg = '#f4f4f0', ry = 0) { const p = this.L(x, z); (this.T ||= []).push({ lines: [].concat(lines), x: p[0], y: y + this.f[3], z: p[1], w, h, bg, fg, ry: ry + this.f[2] }); return this; }
   /** Collision box in the current frame. */
@@ -57,13 +69,22 @@ Object.assign(THEME, THEME2); const PARQ = new Set(['clothes', 'books', 'bar', '
 export class Rooms {
   constructor(scene) {
     this.scene = scene; this.cache = new Map(); this.n = 0; this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72 }); this.gm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .05, metalness: .2, transparent: true, opacity: .28, depthWrite: false }); this.em = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: true });
+    this.winMat = new THREE.MeshBasicMaterial({ vertexColors: true }); this.day = 1; const K1 = this.key = new THREE.SpotLight(0xffffff, 0, 24, 1.3, .7, 1.6); K1.castShadow = true; K1.shadow.mapSize.set(1024, 1024); K1.shadow.camera.near = .15; K1.shadow.camera.far = 22; K1.shadow.bias = -.0008; K1.shadow.normalBias = .025; K1.shadow.radius = 4; K1.shadow.autoUpdate = false; K1.visible = false; scene.add(K1, K1.target);
     this.lights = [0, 1, 2, 3].map(() => { const l = new THREE.PointLight(0xfff0dc, 0, 26, 1.35); l.visible = false; scene.add(l); return l; });
   }
   /** kind: catalogue entry; v: variant seed. Rooms are built on first entry and kept. */
   get(kind, v = 0, opt = {}) { const key = kind + ':' + v; let r = this.cache.get(key); if (r) return r; r = this.build(kind, v, opt); this.cache.set(key, r); return r; }
   /** Rebuild one room with new options, for example after painting the walls. */
   rebuild(kind, v, opt) { const o = this.cache.get(kind + ':' + v); if (o) { this.scene.remove(o.group); if (o.decSet) removeSet(o.decSet); this.cache.delete(kind + ':' + v); } return this.get(kind, v, opt); }
-  show(r, on) { r.group.visible = on; this.lights.forEach((l, i) => { const q = r.lights[i]; l.visible = on; if (on && q) { l.position.set(r.ox + q[0], PY + q[1], q[2]); l.intensity = q[3]; l.color.set(q[4] || '#fff0dc'); l.distance = q[5] || 26; } else l.intensity = 0; }); }
+  show(r, on) {
+    r.group.visible = on; this.now = on ? r : null; const M = r.mood || MOOD[r.kind] || { c: '#fff0dc', k: 1 }, c = r.lights.length > 3 ? null : M.c, k = r.lights.length > 3 ? 1 : M.k, L = r.lights.map(q => [...q]), h = r.h || 3.1;
+    // Up to three fittings share the room; what they lose goes to the one that throws shadows. The last light is the accent, or the street door.
+    if (L.length <= 3) L.push(M.a ? [M.a[0] * r.w, M.a[1] * h, M.a[2] * r.d, M.a[3], M.a[4], 8] : [0, 2, (r.d || 8) / 2 + .9, 0, '#cfe2f4', 12]); r.sky = L.length === 4 && !M.a && !r.dark;
+    this.lights.forEach((l, i) => { const q = L[i]; l.visible = on; if (on && q) { l.position.set(r.ox + q[0], PY + q[1], q[2]); l.intensity = q[3] * (i < 3 ? k * .5 : 1); l.color.set(q[4] || c || '#fff0dc'); l.distance = q[5] || 26; } else l.intensity = 0; });
+    const K1 = this.key; K1.visible = on; if (on) { const big = Math.max(r.w || 8, r.d || 8); K1.position.set(r.ox, PY + Math.min(h - .22, 7), 0); K1.target.position.set(r.ox, PY, .01); K1.target.updateMatrixWorld(); K1.color.set(c || L[0]?.[4] || '#fff0dc'); K1.intensity = (r.dark ? .15 : 1) * k * (10 + h * h * 2.1) * (big > 24 ? 1.6 : 1); K1.distance = Math.max(14, big); K1.shadow.camera.far = Math.max(12, h + big); } this.tick();
+  }
+  /** The street seen through the panes follows the hour; furniture and people throw a shadow from the main fitting. */
+  tick(day = this.day) { this.day = day; const r = this.now, v = .02 + day * 1.05; this.winMat.color.setRGB(v * .86, v * .95, v * 1.05); if (!r) return; if (r.sky) this.lights[3].intensity = day * 8; this.key.shadow.needsUpdate = true; }
   build(kind, v, opt) {
     const ox = ++this.n * STEP, k = new Kit(ox), T = THEME[kind] || THEME[opt.theme] || THEME.agency, R = { kind, v, ox, y: PY, spots: [], people: [], cars: [], lights: [], group: new THREE.Group(), floor: () => PY, dyn: null }; const spot = (x, z, r, act, es, en, x2 = {}) => R.spots.push({ x: ox + x, z, r, act, es, en, ...x2 }), who = (x, z, yaw, look, pose = {}, y = 0) => R.people.push({ x: ox + x, y: PY + y, z, yaw, look, pose });
     const D = DIM[kind] || [9, 8, 3.1], [w, d, h] = typeof D === 'function' ? D(opt) : D, X = w / 2, Z = d / 2; Object.assign(R, { w, d, h });
@@ -72,8 +93,9 @@ export class Rooms {
       for (const [x, z, ww, dd] of [[-X, 0, .1, d], [X, 0, .1, d], [0, -Z, w, .1], [0, Z, w, .1]]) { k.b(wall, x, h / 2, z, ww, h, dd); k.b(wain, x * (1 - .06 / w), .07, z * (1 - .06 / d), ww === .1 ? .1 : ww, .14, dd === .1 ? .1 : dd); }
       const S = (a, b, e, f) => addSegment(ox + a, b, ox + e, f, PY - 1, PY + h); S(-X + .05, -Z + .05, X, -Z + .05); S(X - .05, -Z, X - .05, Z); S(X, Z - .05, -X, Z - .05); S(-X + .05, Z, -X + .05, -Z);
       // Street door with side windows full of daylight.
-      k.b('#3a3d40', 0, 1.12, Z - .05, 1.5, 2.24, .08).glow([.62, .7, .74], 0, 1.15, Z - .1, 1.2, 1.9, .02).b('#3a3d40', 0, 1.1, Z - .115, .05, 1.9, .02); for (const s of [-1, 1]) if (X > 3 && !opt.noWin) k.b('#3a3d40', s * (X * .55 + .4), 1.5, Z - .05, Math.min(2.2, X - 1.4), 1.6, .08).glow([.6, .68, .72], s * (X * .55 + .4), 1.5, Z - .1, Math.min(2.2, X - 1.4) - .12, 1.48, .02);
-      const nx = Math.max(1, Math.round(w / 4)), nz = Math.max(1, Math.round(d / 3.5)); if (!opt.dim) for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) k.glow([1.5, 1.42, 1.25], -X + (i + .5) * w / nx, h - .02, -Z + (j + .5) * d / nz, 1.1, .03, .26);
+      k.b('#3a3d40', 0, 1.12, Z - .05, 1.5, 2.24, .08).win(0, 1.15, Z - .1, 1.2, 1.9, .02).b('#3a3d40', 0, 1.1, Z - .115, .05, 1.9, .02); for (const s of [-1, 1]) if (X > 3 && !opt.noWin) k.b('#3a3d40', s * (X * .55 + .4), 1.5, Z - .05, Math.min(2.2, X - 1.4), 1.6, .08).win(s * (X * .55 + .4), 1.5, Z - .1, Math.min(2.2, X - 1.4) - .12, 1.48, .02);
+      const nx = Math.max(1, Math.round(w / 4)), nz = Math.max(1, Math.round(d / 3.5)); const M = MOOD[kind] || MOOD.agency, mc = rgb(M.c).map(q => q * 1.55); if (!opt.dim) for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = -X + (i + .5) * w / nx, z = -Z + (j + .5) * d / nz; k.at(0, 0);
+        if (M.f === 'globe') { const y = Math.max(2.12, h - .62); k.b('#26292b', x, (h + y) / 2, z, .018, h - y, .018).c('#2b2e30', x, y + .1, z, .075, .05, .07, 12); const p = k.L(x, z); k.E.ball(mc, p[0], y, p[1], .13, 1, 1, 1, 14); } else if (M.f === 'tube') { k.b('#d9dcdb', x, h - .06, z, 1.5, .06, .2); for (const q of [-.05, .05]) k.glow(mc, x, h - .1, z + q, 1.4, .03, .035); } else if (M.f === 'spot') { k.b('#1f2223', x, h - .03, z, 1.3, .03, .04); for (const q of [-.45, 0, .45]) { k.c('#1f2223', x + q, h - .2, z, .045, .06, .14, 10); k.glow(mc, x + q, h - .205, z, .07, .012, .07); } } else k.glow(mc, x, h - .02, z, 1.1, .03, .26); }
     };
     R.lights = [[-X * .5, h - .4, -Z * .4, 9 + w * d * .055], [X * .5, h - .4, -Z * .4, 9 + w * d * .055], [0, h - .4, Z * .5, 7 + w * d * .042]]; R.spawn = { x: ox, z: Z - 1.2 }; R.exit = { x: ox, z: Z - .5 }; R.sign = { x: ox, y: PY + Math.min(h - .45, 2.65), z: -Z + .09, w: Math.min(w * .62, 5) };
     const buy = (x, z, es = 'Comprar', en = 'Shop', r = 1.6) => spot(x, z, r, 'buy', es, en), staff = (x, z, yaw = 0, n = 0) => who(x, z, yaw, 300 + v * 7 + n, { staff: 1 }), client = (x, z, yaw, n, pose = {}) => who(x, z, yaw, 500 + v * 11 + n * 3, pose);
@@ -114,7 +136,7 @@ export class Rooms {
       vault() { opt.noWin = 1; box('#5a5e62', '#8d9296', '#c1922c', '#6f7276'); for (let i = 0; i < 3; i++) { k.at(-3 + i * 3, -Z + .7).b('#7a6a4a', 0, .5, 0, 1.5, 1, .8).solid(0, 0, 1.5, .8); for (let j = 0; j < 6; j++) k.b('#5f7a4a', -.5 + j % 3 * .5, 1.06 + Math.floor(j / 3) * .11, 0, .42, .1, .3); spot(-3 + i * 3, -Z + 1.7, 1.1, 'loot', 'Llenar la bolsa', 'Fill the bag', { i }); } for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) k.at(-X + .12, -3 + i * .6, PI / 2).b('#a9adb0', 0, .4 + j * .5, 0, .54, .44, .08).b('#5a5e62', .15, .4 + j * .5, .05, .05, .05, .02); k.at(2.8, 1.2).b('#33403c', 0, .55, 0, .9, 1.1, .5).glow([1.1, .7, .15], 0, 1.12, 0, .7, .02, .35).solid(0, 0, .9, .5); spot(2.8, 2.1, 1.3, 'panel5', 'Panel de carburo', 'Carbide panel'); },
       home() { home(k, R, opt, { w, d, h, X, Z, box, spot, who }); }
     };
-    if (MORE[kind]) MORE[kind]({ k, R, box, spot, who, client, staff, buy, counter, shelf, plant, chair, desk, picture, sofa, w, d, h, X, Z, PI, PY }); else (B[kind] || B.agency).call(this); const gr = R.group; if (k.P.length) { const m = new THREE.Mesh(k.build(), this.mat); m.receiveShadow = true; gr.add(m); } if (k.G.P.length) { const m = new THREE.Mesh(k.G.build(), this.gm); m.renderOrder = 3; gr.add(m); } if (k.E.P.length) gr.add(new THREE.Mesh(k.E.build(), this.em)); for (const t of k.T || []) gr.add(plaque(t)); gr.position.set(ox, PY, 0); gr.visible = false; this.scene.add(gr); return R;
+    if (MORE[kind]) MORE[kind]({ k, R, box, spot, who, client, staff, buy, counter, shelf, plant, chair, desk, picture, sofa, w, d, h, X, Z, PI, PY }); else (B[kind] || B.agency).call(this); const gr = R.group; if (k.P.length) { const m = new THREE.Mesh(k.build(), this.mat); m.receiveShadow = m.castShadow = true; gr.add(m); } if (k.G.P.length) { const m = new THREE.Mesh(k.G.build(), this.gm); m.renderOrder = 3; gr.add(m); } if (k.E.P.length) gr.add(new THREE.Mesh(k.E.build(), this.em)); if (k.Wn.P.length) gr.add(new THREE.Mesh(k.Wn.build(), this.winMat)); for (const t of k.T || []) gr.add(plaque(t)); gr.position.set(ox, PY, 0); gr.visible = false; this.scene.add(gr); return R;
   }
   /** Shop name painted on the wall behind the counter. */
   label(R, text, bg = '#15181a', fg = '#f3b43f') { if (R.lab === text) return; R.lab = text; if (!R.labM) { R.cv = document.createElement('canvas'); R.cv.width = 1024; R.cv.height = 160; R.tx = new THREE.CanvasTexture(R.cv); R.tx.colorSpace = THREE.SRGBColorSpace; R.labM = new THREE.Mesh(new THREE.PlaneGeometry(R.sign.w, R.sign.w * .156), new THREE.MeshBasicMaterial({ map: R.tx, color: 0xcccccc })); R.labM.position.set(0, R.sign.y - PY, R.sign.z); R.group.add(R.labM); } const g = R.cv.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 1024, 160); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = 100; do g.font = `800 ${s}px "Saira Condensed", sans-serif`; while (g.measureText(text).width > 960 && (s -= 6) > 30); g.fillText(text, 512, 86); R.tx.needsUpdate = true; }

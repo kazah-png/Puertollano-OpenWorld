@@ -81,7 +81,7 @@ export class Terrain {
       Object.assign(s.uniforms, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; attribute float cls; varying float vCls; varying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position; vCls=cls; vUp=normal.y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vW; varying float vCls; varying float vUp; uniform sampler2D tS,tA,tL; uniform vec4 rect; uniform float uNear,uNight,uWet; float gRough; float gLamp; ${noiseGLSL}
+        varying vec3 vW; varying float vCls; varying float vUp; uniform sampler2D tS,tA,tL; uniform vec4 rect; uniform float uNear,uNight,uWet; float gRough; float gLamp; float pudG=0.; ${noiseGLSL}
         vec3 tiles(vec2 p,vec3 c,float s,float fade){vec2 q=p/s,f=abs(fract(q)-.5);float g=smoothstep(.5,.46,max(f.x,f.y));float v=h21(mod(floor(q),337.));return mix(c,c*(.80+.2*g)*(.93+.14*v),fade);}`)
       .replace('#include <color_fragment>', `
         vec2 uv=(vW.xz-rect.xy)/rect.zw; vec4 S=texture2D(tS,uv); vec4 A=texture2D(tA,uv); gLamp=min(texture2D(tL,uv).r,1.); vec4 D=(S-.5)*${2 * M}.0; float inside=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
@@ -108,10 +108,11 @@ export class Terrain {
         vec3 as=vec3(.088,.087,.088)*(.78+.4*n2)*(1.-.22*patchy)*(.86+.28*n3*fade)*(1.+(grit-.25)*.55*fade)*(1.-.5*crack); as*=mix(.72,1.,smoothstep(0.,.45,D.r)*step(.001,S.g)+step(S.g,.001));
         { vec2 cl=floor(p/vec2(13.,17.)), lp=p-(cl+.5)*vec2(13.,17.)-(vec2(h21(mod(cl,331.)),h21(mod(cl+7.,331.)))-.5)*vec2(7.,10.); float md=length(lp), mh=smoothstep(.35,.33,md)*step(.45,h21(mod(cl+3.,331.))), rg=.75+.25*step(.5,fract((lp.x+lp.y)*9.))*step(.5,fract((lp.x-lp.y)*9.)); as=mix(as,vec3(.10,.098,.095)*rg,mh*fade); as*=1.-.5*smoothstep(.03,.0,abs(md-.36))*fade*step(.45,h21(mod(cl+3.,331.))); vec2 pc=abs(lp-vec2(2.4,1.))-vec2(.5+h21(mod(cl+11.,331.))*1.6,.45+h21(mod(cl+13.,331.))); float pt=step(max(pc.x,pc.y),0.)*step(.6,h21(mod(cl+17.,331.))); as*=1.-.28*pt; as*=1.-.4*smoothstep(.03,0.,abs(max(pc.x,pc.y)))*step(.6,h21(mod(cl+17.,331.)))*fade; }
         c=mix(c,as,road); gRough=mix(gRough,.88,road);
-        float wetm=uWet*(1.-.55*(1.-road)*(1.-walk)); float pud=smoothstep(.5,.62,fbm(p*.23+3.))*uWet; c*=1.-.42*wetm; gRough=mix(gRough,mix(.42,.08,pud),wetm);
+        float wetm=uWet*(1.-.55*(1.-road)*(1.-walk)); float pud=smoothstep(.5,.62,fbm(p*.23+3.))*uWet; pudG=pud; c*=1.-.42*wetm; gRough=mix(gRough,mix(.42,.08,pud),wetm);
         diffuseColor.rgb=c;`)
       .replace('float roughnessFactor = roughness;', 'float roughnessFactor = gRough;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.70,.38)*gLamp*uNight*3.4;');
+      .replace('#include <normal_fragment_maps>', '{ float k=1.-smoothstep(9.,34.,dist); if(k>0.) normal=bumpFrom(dot(diffuseColor.rgb,vec3(.33))*.085*k*(1.-.8*uWet*pudG),normal); }')
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.80,.58)*gLamp*uNight*.62*smoothstep(.40,.5,max(abs(vW.x-uLampA[0].x),abs(vW.z-uLampA[0].y))/max(uLampA[0].z,1.));');
     };
     m.userData.u = u; return m;
   }

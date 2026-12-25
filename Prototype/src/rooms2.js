@@ -1,8 +1,14 @@
 import * as THREE from 'three';
 // Interiors of the public services. All of them are invented: only the building outside is real.
-export const DIM2 = { clinic: [15, 11, 3.2], firehouse: [18, 13, 5.2], court: [46, 32, 10], pool: [26, 18, 7], arcade: [8, 26, 4.2], station: [58, 36, 9], ambbase: [17, 12, 4.6], tobacco: [7.5, 7, 3.1] };
-export const THEME2 = { clinic: ['#cdd6d8', '#eef1f0', '#4a88a8'], firehouse: ['#8b8d8c', '#d9d4c8', '#a3241c'], court: ['#b98a55', '#dcd9cf', '#2f5d8c'], pool: ['#c8d4d6', '#e4eaea', '#2f7d9a'], arcade: ['#b8b0a0', '#e6dcc6', '#5a4a3a'], ambbase: ['#8b8d8c', '#e2e4e0', '#d8762a'], tobacco: ['#8a6a48', '#e6dcc4', '#5a1c22'] };
+export const DIM2 = { clinic: [15, 11, 3.2], firehouse: [18, 13, 5.2], court: [46, 32, 10], pool: [26, 18, 7], arcade: [8, 26, 4.2], station: [58, 36, 9], ambbase: [17, 12, 4.6], tobacco: [7.5, 7, 3.1], cell: [6.4, 6.2, 3] };
+export const THEME2 = { clinic: ['#cdd6d8', '#eef1f0', '#4a88a8'], firehouse: ['#8b8d8c', '#d9d4c8', '#a3241c'], court: ['#b98a55', '#dcd9cf', '#2f5d8c'], pool: ['#c8d4d6', '#e4eaea', '#2f7d9a'], arcade: ['#b8b0a0', '#e6dcc6', '#5a4a3a'], ambbase: ['#8b8d8c', '#e2e4e0', '#d8762a'], tobacco: ['#8a6a48', '#e6dcc4', '#5a1c22'], cell: ['#8d918f', '#c9d0cd', '#4f6470'] };
 export const MORE = {
+  // Holding room of the invented station: a bench, a barred front, a clock and a notice. No real facility was used.
+  cell({ k, R, box, spot, who, X, Z, h, PI }) {
+    box(); const B = '#39434a', zb = 1.1; for (let x = -X + .15; x < X; x += .16) if (Math.abs(x) > .55) k.at(x, zb).c(B, 0, 0, 0, .018, .018, h, 6); k.at(0, zb).b(B, 0, .12, 0, 2 * X, .06, .05).b(B, 0, 1.5, 0, 2 * X, .06, .05).b(B, 0, h - .06, 0, 2 * X, .1, .08).solid(-(X + .55) / 2, 0, X - .55, .1, 3).solid((X + .55) / 2, 0, X - .55, .1, 3);
+    k.at(-X + .42, -1).b('#7a848a', 0, .44, 0, .62, .07, 3.4).b('#5c6468', 0, .2, -1.4, .5, .4, .08).b('#5c6468', 0, .2, 1.4, .5, .4, .08).b('#4a5f78', 0, .5, -1.1, .55, .06, 1).solid(0, 0, .65, 3.4, .8); k.at(X - .3, -2.4, -PI / 2).b('#dfe3e2', 0, .75, 0, .5, .14, .4).b('#b9c2c4', 0, 1.02, -.14, .05, .3, .05).solid(0, 0, .5, .4, .9); k.at(1.2, -Z + .1).c('#f2f1ea', 0, 0, 0, .01, .01, .01, 6).o('#f2f1ea', 0, 2.2, 0, .2, 1, 1, .1).b('#1d2224', 0, 2.26, .03, .02, .13, .01).b('#1d2224', .05, 2.2, .03, .11, .02, .01);
+    k.at(0, 0).text(['SALA DE ESPERA 2', 'Interior inventado'], -1.2, 2.2, -Z + .08, 1.7, .42, '#dfe6e8', '#28456b').text(['MANTENGA LA CALMA'], X - .08, 2, 0, 1.6, .26, '#28456b', '#f4f4f0', -PI / 2); who(2.3, 2.35, -2.2, 391, { talk: 0, arms: 1, staff: 1 }); spot(-X + 1.1, -1, 1.2, 'cellsit', 'Sentarte a esperar', 'Sit and wait'); R.spawn = { x: R.ox + .4, z: -1.4 }; R.sign.w = 0; R.dark = 0;
+  },
   // Tobacconist. Shelves behind the counter, plain packs of invented brands, stamps, lighters and a sign with the legal age.
   tobacco({ k, R, box, spot, staff, buy, client, counter, shelf, X, Z, PI }) {
     box(); counter(k, 0, -1.1, 0, 5, '#cbb99a', '#5a1c22'); k.glass('#d4e6e8', -.6, 1.28, .12, 3.4, .4, .5); const P = ['#e4dfd0', '#c9c2ae', '#8a4a3a', '#3f5a4c', '#5a6a80', '#b08a4a'];

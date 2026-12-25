@@ -61,6 +61,7 @@ export class CarModels {
   make(i, k, n) { const im = new THREE.InstancedMesh(this.geo[i][k], this.mats[k === 'wheel' ? 'dark' : k === 'door' ? 'paint' : k], n * (k === 'wheel' ? 4 : 1)); im.count = 0; im.frustumCulled = false; im.castShadow = k !== 'lamps' && k !== 'glass' && k !== 'dark'; im.receiveShadow = k !== 'lamps'; im.cap = n; this.scene.add(im); return im; }
   /** Room for more vehicles of a type. A fixed limit used to drop the last ones, the player's own car among them. */
   grow(i) { const s = this.sets[i]; for (const k in s) { const o = s[k], n = this.make(i, k, o.cap * 2); n.instanceMatrix.array.set(o.instanceMatrix.array); n.count = o.count; if (o.instanceColor) { n.setColorAt(0, BLU); n.instanceColor.array.set(o.instanceColor.array); } this.scene.remove(o); o.dispose(); s[k] = n; } }
+  meshes() { return this.all ||= [this.beacon, ...this.sets.flatMap(s => Object.values(s))]; }
   begin() { this.beacon.count = 0; this.drawn = 0; for (const s of this.sets) for (const k in s) s[k].count = 0; }
   add(c, lights) {
     let s = this.sets[c.type]; const n = s.paint.count; if (n >= s.paint.cap) { this.grow(c.type); s = this.sets[c.type]; } this.drawn++; const T = TYPES[c.type]; M.makeRotationFromEuler(EU.set(c.pitch || 0, c.yaw, c.roll || 0, 'YXZ')).setPosition(c.x, c.y + (c.heave || 0) + (T.bike && c.roll > 1 ? .12 : 0), c.z);

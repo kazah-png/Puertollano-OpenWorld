@@ -97,7 +97,8 @@ export class City {
         }
         diffuseColor.rgb=c;`)
       .replace('float roughnessFactor = roughness;', 'float roughnessFactor = gR;').replace('float metalnessFactor = metalness;', 'float metalnessFactor = gM;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gE; { float gl=exp(-max(vF.y,0.)*.28)*uNight*step(vH.z,2.5); totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.68,.36)*gl*.34; }');
+      .replace('#include <normal_fragment_maps>', '{ float k=(1.-smoothstep(7.,30.,dist))*step(.5,gR); if(k>0.) normal=bumpFrom(dot(diffuseColor.rgb,vec3(.33))*.05*k,normal); }')
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gE; { float gl=exp(-max(vF.y,0.)*.28)*uNight*step(vH.z,2.5); totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.80,.58)*gl*.10*smoothstep(.40,.5,max(abs(vW.x-uLampA[0].x),abs(vW.z-uLampA[0].y))/max(uLampA[0].z,1.)); }');
     };
     return m;
   }
