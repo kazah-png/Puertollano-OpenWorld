@@ -2,18 +2,7 @@
 
 ## 0.0.2 alpha
 
-<!-- es -->
-Ciudad más viva, luz nueva y sitios rehechos con fotos del autor.
-
-- Luz nocturna compartida por suelo, fachadas, coches y personas; interiores con su propia luz; ajustes gráficos uno a uno.
-- Vecinos con nombre, oficio y horario, conversaciones por la calle, colas en las tiendas y pequeños sucesos.
-- Lika: un personaje que corre, habla demasiado deprisa y manda encargos al móvil (tecla F8).
-- Diez encargos nuevos con objetivos opcionales, puntos de control y reintento, y tres empleos más.
-- Policía coherente: avisa, multa o detiene, y la detención no quita dinero.
-- Paso subterráneo de colores, Pasaje del Bosque, plaza de la Constitución, Correos y más, a partir de fotografías.
-- Mapa nuevo: filtros, agrupación, ficha con horario y favoritos.
-- El juego sabe actualizarse solo, si tú quieres, a partir de esta versión. Tus partidas se conservan. Quien tenga la 0.0.1 debe descargar esta una vez a mano.
-<!-- end -->
+A livelier city, new light, and places rebuilt from the author's photographs. Anyone on 0.0.1 has to download this version once by hand; from here on the game can update itself.
 
 **Light and picture**
 

@@ -92,7 +92,7 @@ None of this can be played yet.
 | Phone | More apps, invented contacts, more job tools, better photography, more shops | Eleven apps. The planned ones appear as plain text in Settings, not as icons |
 | Las Pocitas | Informal football with other people | Court, goals and collisions |
 
-Photographs needed: `Documentation/WorldDesign/SOLICITUD_FOTOS.md`.
+Photographs needed: `Documentation/WorldDesign/PHOTO_REQUESTS.md`.
 
 Defects: `Documentation/TechnicalDesign/DEFECT_REGISTER.md`.
 

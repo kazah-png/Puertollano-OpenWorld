@@ -58,7 +58,7 @@ Saves, settings and logs live in the user's data folder, never in the installati
 ## Releasing
 
 1. Change `version` in `Desktop/package.json`. It is the only source: the game, the menu, the settings, the log, the manifest and the tag check use it. Keep `Prototype/package.json` equal; a unit test compares them.
-2. Add the section to `CHANGELOG.md`. The text between `<!-- es -->` and `<!-- end -->` is what players read in *Ver novedades*.
+2. Add the section to `CHANGELOG.md`, and a short text for players in Spanish and English to `Tools/Release/player-notes.json`. That text is what the game shows under *Ver novedades*.
 3. Tag `vX.Y.Z`. The workflow builds, tests on five systems, writes the manifest, signs it and publishes. Versions 0.x are pre-releases and use the `alpha` channel.
 
 Without the secret the release is published all the same, but the game will not offer it. To set it up once:

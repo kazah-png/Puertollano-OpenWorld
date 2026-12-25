@@ -137,7 +137,7 @@ jobs:
           for t in $(gh release list --limit 12 --json tagName,isDraft -q '.[] | select(.isDraft | not) | .tagName' | grep -vx "$TAG" | head -3); do
             gh release download "$t" -D prev -p 'Puertollano-OpenWorld-v*-Windows-x64.zip' -p 'Puertollano-OpenWorld-v*-Linux-x64.tar.gz' || true
           done
-          ls -la prev; node Tools/Release/manifest.mjs --dist dist --version "${TAG#v}" --prev prev --notes notes.md
+          ls -la prev; node Tools/Release/manifest.mjs --dist dist --version "${TAG#v}" --prev prev
         env: { GH_TOKEN: '${{ github.token }}', UPDATE_SIGNING_KEY: '${{ secrets.UPDATE_SIGNING_KEY }}' }
       - run: cd dist && ls -la && sha256sum Puertollano-OpenWorld-v* > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Create the release, or fill the one made together with the tag on the website

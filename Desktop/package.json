@@ -58,8 +58,8 @@
           "to": "LICENSE.txt"
         },
         {
-          "from": "LEEME.txt",
-          "to": "LEEME.txt"
+          "from": "README.txt",
+          "to": "README.txt"
         }
       ]
     },
@@ -78,8 +78,8 @@
           "to": "LICENSE.txt"
         },
         {
-          "from": "LEEME.txt",
-          "to": "LEEME.txt"
+          "from": "README.txt",
+          "to": "README.txt"
         }
       ]
     },
@@ -105,8 +105,8 @@
           "to": "LICENSE.txt"
         },
         {
-          "from": "LEEME.txt",
-          "to": "LEEME.txt"
+          "from": "README.txt",
+          "to": "README.txt"
         }
       ]
     }
