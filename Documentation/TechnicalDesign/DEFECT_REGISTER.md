@@ -18,6 +18,7 @@ Reported by the owner while playing on 2026-12-26 (R) or found during the work (
 | F7-02 | Twenty building outlines were drawn twice | Repeated in the sources | Buildings | C | Only one copy is kept | Fixed | `architecture.mjs` |
 | F7-03 | Returning the lost dog or the wallet, or helping with a delivery, stopped with an error | The reputation event it reports did not exist | Street events | A | Event added; a test compares every name used in the code with the list | Verified | `unit.mjs`, `phase7.mjs` |
 | F7-04 | Mesón La Venta stood on the wrong side of the Paseo, and two shops one building off | Map points of the open data | Places | B | Moved to the building that shows their sign in the cadastre's photographs | Verified | `phase7.mjs` |
+| F7-05 | 0.0.2 and 0.0.3 never offer an update on real computers | `net.fetch` cancels redirects in manual mode; the tests used the `fetch` of Node | Distribution | A | Own request function (`updater/net.cjs`), used by the tests too | Fixed in 0.0.4; old copies need one manual download | `updater-live.mjs`, `updater-e2e.mjs` |
 
 # Defect register, phase VI
 

@@ -19,6 +19,7 @@
 | Updater | `node ../Tests/updater.mjs` | Signature, tampering, hashes, missing space, cut download, rollback at every point, no browser |
 | Updating a packaged game | `node ../Tests/updater-e2e.mjs` | Three packaged versions: one updates itself to the next, the third crashes and is taken back |
 | Updating the published game | `UPDATE_SIGNING_KEY=… node ../Tests/updater-published.mjs --old <v0.0.2 tar.gz> --new <v0.0.3 tar.gz>` | The untouched package players downloaded: no offer without the signed list, no connection, damaged download, and the real update with its save |
+| Updating from the real GitHub | `node ../Tests/updater-live.mjs` | This version, packaged with an older number, finds, downloads, checks and installs the release that is published, with no local feed. Runs on Windows and Linux in `desktop.yml` |
 | Tour of the municipality | `node ../Tests/tour.mjs [--shots folder]` | Sixteen areas: one real drive with the keyboard and a walk in each; recoveries, walls, ground, page errors (about 18 minutes) |
 | Registries | `python ../Tools/Validation/registries.py` | References and shop fronts: fields, classes, dates; writes both pages |
 | Benchmark | `node ../Tools/Validation/benchmark.mjs` | Logic time per frame, draw calls and memory on four routes |

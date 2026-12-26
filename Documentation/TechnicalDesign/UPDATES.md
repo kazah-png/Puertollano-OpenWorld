@@ -84,3 +84,9 @@ The Windows program carries its version inside, so it differs in every build alt
 The 0.0.2 release was published without `update-manifest.json`, because the repository secret was not set then. A 0.0.2 installation can still update: what counts is that the **new** release carries the signed list.
 
 0.0.3 was first published on 26 December 2026 without the list, because the secret was still missing. The owner added it the same day and the `desktop` workflow was run again with the tag `v0.0.3`: the release now carries `update-manifest.json`, its signature and the small packages from 0.0.1 and 0.0.2. The signature, the hashes of all the packages and a real update of the published 0.0.2 on Linux with those exact files (`--signed`) were checked.
+
+### Correction: 0.0.2 and 0.0.3 cannot update by themselves
+
+The first attempt on a real Windows computer (26 December 2026, 0.0.2) failed: the log of the game said `update check: Redirect was cancelled`. `net.fetch` of Electron does not support `redirect: 'manual'`, and the updater needs it to check every address it is sent to. The tests above passed because with a local feed the game used the `fetch` of Node, so **they did not prove that players could update, and the conclusions of the previous section only hold for the signature, the packages and the installer**.
+
+0.0.4 uses `Desktop/src/updater/net.cjs` with both kinds of feed. Installed copies of 0.0.2 and 0.0.3 have the fault inside and nothing on the server can repair it: they need one download by hand.

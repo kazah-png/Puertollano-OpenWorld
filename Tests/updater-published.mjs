@@ -1,5 +1,6 @@
 // Updates an untouched published package to a candidate one, through a local copy of the release feed and the real signing key.
 // The packages of this test are the ones players download, so it covers the updater that is already installed on their computers.
+// The feed is a local copy, and up to 0.0.3 the game used another network function with a local feed: see updater-live.mjs for the real thing.
 // Usage (Linux): UPDATE_SIGNING_KEY=$(cat key.pem) node Tests/updater-published.mjs --old <v0.0.2 tar.gz> --new <v0.0.3 tar.gz> [--dir <work folder>]
 // With --signed <folder> it serves the files of a release exactly as they were published, signed list included, and needs no key.
 import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import { join, dirname, basename } from 'node:path'; import { fileURLToPath } from 'node:url'; import { spawn, spawnSync } from 'node:child_process'; import { createRequire } from 'node:module';
@@ -13,7 +14,8 @@ const M = JSON.parse(fs.readFileSync(join(dist, 'update-manifest.json'))), P = M
 const srv = http.createServer((q, r) => {
   S.hits.push(q.url); if (S.down) return r.destroy(); const base = `http://127.0.0.1:${srv.address().port}`;
   if (q.url.startsWith('/releases')) { r.writeHead(200, { 'content-type': 'application/json' }); return r.end(JSON.stringify([{ tag_name: 'v' + B, prerelease: true, draft: false, published_at: new Date().toISOString(), body: '', assets: fs.readdirSync(dist).filter(n => S.manifest || !/^update-manifest/.test(n)).map(n => ({ name: n, browser_download_url: `${base}/dl/${n}` })) }])); }
-  const f = join(dist, q.url.slice(4)); if (!/^\/dl\/[\w.-]+$/.test(q.url) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } const d = fs.readFileSync(f); if (S.spoil && !/manifest/.test(f)) d[d.length >> 1] ^= 255; r.writeHead(200, { 'content-length': d.length }); r.end(d);
+  if (q.url.startsWith('/dl/')) { r.writeHead(302, { location: `${base}/file/${q.url.slice(4)}` }); return r.end(); } // like GitHub
+  const f = join(dist, q.url.slice(6)); if (!/^\/file\/[\w.-]+$/.test(q.url) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } const d = fs.readFileSync(f); if (S.spoil && !/manifest/.test(f)) d[d.length >> 1] ^= 255; r.writeHead(200, { 'content-length': d.length }); r.end(d);
 }); await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const root = join(T, 'installed'), user = join(T, 'user'), log = join(T, 'log.jsonl'), read = () => { try { return fs.readFileSync(log, 'utf8').trim().split('\n').map(l => JSON.parse(l)); } catch { return []; } };
 fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(user, { recursive: true, force: true }); fs.mkdirSync(root); spawnSync('tar', ['xzf', OLD, '-C', root, '--strip-components=1']);

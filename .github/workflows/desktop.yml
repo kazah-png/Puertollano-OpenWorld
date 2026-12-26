@@ -114,9 +114,13 @@ jobs:
       - run: node Tests/updater-e2e.mjs
         shell: bash
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false', E2E_DIR: '${{ runner.temp }}/e2e' }
+      # The same, against the release that is really published on GitHub.
+      - run: node Tests/updater-live.mjs
+        shell: bash
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false', LIVE_DIR: '${{ runner.temp }}/live' }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'updates-${{ runner.os }}', retention-days: 14, path: "${{ runner.temp }}/e2e/*.json*\n${{ runner.temp }}/e2e/*.png" }
+        with: { name: 'updates-${{ runner.os }}', retention-days: 14, path: "${{ runner.temp }}/live/*.json*\n${{ runner.temp }}/e2e/*.json*\n${{ runner.temp }}/e2e/*.png" }
   release:
     name: Publish release
     if: inputs.tag || startsWith(github.ref, 'refs/tags/')
