@@ -1,6 +1,7 @@
 // Terrain tiles whose roads, pavements and plazas are painted from vector data on the GPU.
 import * as THREE from 'three';
 import { onlyOnCard } from './build3d.js';
+import { holesNear } from './cuts.js';
 import { INNER, OUTER, COVER, FLAG, groundHeight, coverAt, patchAt, deckAt, nearestEdge, edgeY, hash } from './data.js';
 
 export const TILE = 250, FINE = 170;   // levelled streets are drawn at full detail within FINE metres
@@ -125,11 +126,12 @@ export class Terrain {
       for (let r = 0; r < M; r++) for (let c = 0; c < M; c++) {
         const x = Math.min(x0 + c * st, xm), z = Math.min(z0 + r * st, zm), hx = groundHeight(x + e, z) - groundHeight(x - e, z), hz = groundHeight(x, z + e) - groundHeight(x, z - e), l = Math.hypot(hx, hz, 2 * e), k = coverAt(x, z); P.push(x, groundHeight(x, z), z); N.push(-hx / l, 2 * e / l, -hz / l); C.push(...TINT[k]); K.push(k);
       }
-      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const a = s + r * M + c; idx.push(a, a + M, a + 1, a + 1, a + M, a + M + 1); }   // same diagonal as groundHeight()
+      const H = holesNear(this.W, x0, z0, x0 + n * st, z0 + n * st); for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const a = s + r * M + c; if (H.length && st < 2 && H.some(h => h.test(x0 + (c + .5) * st, z0 + (r + .5) * st))) continue; idx.push(a, a + M, a + 1, a + 1, a + M, a + M + 1); }   // same diagonal as groundHeight()
       return s;
     };
     if (fine) for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) { const p = patchAt(ti * 10 + c, tj * 10 + r); p && (fine > 1 || !p.soft) ? grid(X0 + c * 25, Z0 + r * 25, 20, 1.25) : grid(X0 + c * 25, Z0 + r * 25, 5, 5); if (c % 3 === 2) yield; }
     else grid(X0, Z0, 5, 50);
+    if (fine) for (const q of this.W.sod?.get(ti + ',' + tj) || []) { const s = P.length / 3; for (const [x, y, z] of q) { const k = coverAt(x, z); P.push(x, y, z); N.push(0, 1, 0); C.push(...TINT[k]); K.push(k); } idx.push(s, s + 1, s + 2, s, s + 2, s + 3); }
     const st = fine ? 5 : 50, n = TILE / st, drop = fine ? 5 : 9;       // skirts hide the seams between levels of detail
     for (const [f, flip] of [[k => [k, 0], 0], [k => [k, n], 1], [k => [0, k], 1], [k => [n, k], 0]]) { const s = P.length / 3; for (let k = 0; k <= n; k++) { const [c, r] = f(k), x = Math.min(X0 + c * st, xm), z = Math.min(Z0 + r * st, zm), y = groundHeight(x, z), q = coverAt(x, z); for (const d of [0, drop]) { P.push(x, y - d, z); N.push(0, 1, 0); C.push(...TINT[q]); K.push(q); } if (k < n) { const a = s + 2 * k; flip ? idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3) : idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); } } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('cls', new THREE.Float32BufferAttribute(K, 1)); g.setIndex(idx); return onlyOnCard(g);

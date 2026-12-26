@@ -1,6 +1,7 @@
 // Covered ways that people walk through: the pedestrian underpass with the coloured canopy and the arcade between Calle Ancha and the Paseo.
 // A passage is a line of points with a width, a floor and a clear height. The terrain is cut down to its floor, the buildings above it are opened,
 // and the ground that the cut removed is laid again on top, so that streets and gardens over it stay where they were.
+import { sod, hole } from './cuts.js';
 import { groundHeight, edgePoint, nearestEdge, segDist, hashEdge, profileY } from './data.js';
 
 export class Passage {
@@ -19,12 +20,18 @@ export class Passage {
 }
 
 /** Reads the passages of the overrides, fixes their floors and cuts the terrain. Called by the placement pass before anything is drawn. */
+/** Ground put back over a tunnel where the source model left an open trench. Runs before the walls beside it are measured. */
+export function coverPassages(W, list, carve) { for (const o of list) if (o.cover) { const p = new Passage(o), K = o.cover, y = s => { let i = 0; while (i < K.length - 2 && K[i + 1][0] < s) i++; return K[i][1] + (K[i + 1][1] - K[i][1]) * Math.min(1, Math.max(0, (s - K[i][0]) / (K[i + 1][0] - K[i][0]))); }, a = K[0][0], b = K[K.length - 1][0], c = p.point((a + b) / 2); carve(c[0], c[1], (b - a) / 2 + p.hw + 8, (x, z, h) => { const q = p.project(x, z); if (q.s < a || q.s > b || q.d > p.hw + 6) return h; const n = nearestEdge(x, z, e => e.c < 9 && !(e.f & 5), 1), r = n && n.d < n.e.w / 2 + n.e.sw + 1.6 ? profileY(n.e, n.s) : null; return r !== null && Math.abs(r - h) < 6 && r > y(q.s) - 1.2 ? r - .02 : Math.max(h, y(q.s) - Math.max(0, q.d - p.hw - 3) * .7); }); } }
 export function digPassages(W, list, carve) {
   W.passages = list.map(o => new Passage(o)); for (const p of W.passages) {
-    if (p.level) p.prof = p.level.map(q => [...q]); else { const n = Math.max(2, Math.round(p.len / 4)), K = []; for (let i = 0; i <= n; i++) { const s = p.len * i / n; let y = -1e9; for (const v of [-p.hw * .8, 0, p.hw * .8]) y = Math.max(y, groundHeight(...p.point(s, v))); K.push([s, y + .03]); } for (let k = 0; k < 3; k++) for (let i = 1; i < K.length - 1; i++) K[i][1] = Math.max(K[i][1], (K[i - 1][1] + K[i + 1][1]) / 2); K[0][1] = groundHeight(...p.point(0)) + .02; K[n][1] = groundHeight(...p.point(p.len)) + .02; p.prof = K; }
+    if (p.level) p.prof = p.level.map(q => [...q]); else if (p.slope) { const K = [], [f, to] = p.slope; for (let s = 0; s < f; s += 1.5) K.push([s, groundHeight(...p.point(s)) + .03]); const y0 = groundHeight(...p.point(f)) + .03; K.push([f, y0], [p.len, to]); p.prof = K; } else { const n = Math.max(2, Math.round(p.len / 4)), K = []; for (let i = 0; i <= n; i++) { const s = p.len * i / n; let y = -1e9; for (const v of [-p.hw * .8, 0, p.hw * .8]) y = Math.max(y, groundHeight(...p.point(s, v))); K.push([s, y + .03]); } for (let k = 0; k < 3; k++) for (let i = 1; i < K.length - 1; i++) K[i][1] = Math.max(K[i][1], (K[i - 1][1] + K[i + 1][1]) / 2); K[0][1] = groundHeight(...p.point(0)) + .02; K[n][1] = groundHeight(...p.point(p.len)) + .02; p.prof = K; }
     // Ground beside and above the cut, kept from before it was dug.
-    if (p.lid !== 'none') { const S = 1.2, R = p.hw + (p.lid === 'ground' ? 3.7 : 3); p.top = []; for (let s = 0; s <= p.len; s += S) { const row = []; for (let k = 0; k <= 8; k++) row.push(groundHeight(...p.point(s, -R + 2 * R * k / 8))); p.top.push(row); } p.topS = S; p.topR = R; }
-    const c = p.point(p.len / 2); carve(c[0], c[1], p.len / 2 + p.hw + 7, (x, z, h) => { const q = p.project(x, z); if (q.d > p.hw + (p.lid === 'ground' ? 1.8 : 1.25) || q.s <= .4 || q.s >= p.len - .4) return h; return Math.min(h, p.floor(q.s) - .14); });
+    if (p.lid !== 'none' || p.slope || p.cut) { const S = 1.2, R = p.hw + (p.lid === 'ground' ? 3.7 : 3); p.top = []; for (let s = 0; s <= p.len; s += S) { const row = []; for (let k = 0; k <= 8; k++) row.push(groundHeight(...p.point(s, -R + 2 * R * k / 8))); p.top.push(row); } p.topS = S; p.topR = R; }
+  }
+  for (const p of W.passages) {   // every height is read before the first cut, so neighbouring cuts do not see each other
+    // Where the ground over a tunnel is thick enough it is left alone; the slope that joins it to the open cut is taken out and turf closes the gap.
+    if (p.lid === 'ground') { const ok = i => Math.min(...p.top[i].slice(5, 8)) - p.floor(i * p.topS) - p.H > .38; let a = -1, b = -1; for (let i = 0; i < p.top.length; i++) if (ok(i) && i * p.topS > (p.mouth || 0)) { if (a < 0) a = i; b = i; } else if (a >= 0) break; if (b - a > 4) { p.keep = [a * p.topS + .6, b * p.topS - .6]; const [u, v] = p.keep, D = p.doors; hole(W, p.bb, (x, z) => { const q = p.project(x, z), s = q.s; if (groundHeight(x, z) < p.floor(s) - .03) return false; return s > u - 1.9 && s < v + 1.9 && q.d < p.hw + (s < u + 1.3 || s > v - 1.3 ? 2.4 : .6) || D && s > D[0] - 1.2 && s < D[1] + 1.2 && q.d < p.hw + 2.4; }); } }
+    const c = p.point(p.len / 2); carve(c[0], c[1], p.len / 2 + p.hw + 7, (x, z, h) => { const q = p.project(x, z); if (q.d > p.hw + (p.lid === 'ground' ? 1.8 : 1.25) || q.s <= .4 || q.s >= p.len - .4 || p.keep && q.s > p.keep[0] && q.s < p.keep[1]) return h; return Math.min(h, p.floor(q.s) - .14); });
     for (const i of p.edges || []) { const e = W.edges[i]; e.passage = p; const n = Math.max(2, Math.ceil(e.len / 3)); e.prof = Float32Array.from({ length: n + 1 }, (_, k) => { const q = edgePoint(e, e.len * k / n, 1, 0, {}); return p.floor(p.project(q.x, q.z).s); }); }
     if (p.path) addPath(W, p);
   }
@@ -44,4 +51,6 @@ export const passageFloor = p => (x, z, ref) => {
 };
 /** Ground kept over a passage at distance s and offset v, or null where it is open. */
 export function lidHeight(p, s, v) { if (!p.top) return null; const R = p.topR, i = Math.min(p.top.length - 1.001, Math.max(0, s / p.topS)), k = Math.min(7.999, Math.max(0, (v + R) / (2 * R) * 8)), a = i | 0, b = k | 0, g = (m, n) => p.top[Math.min(p.top.length - 1, m)][n], y0 = g(a, b) + (g(a, b + 1) - g(a, b)) * (k - b), y1 = g(a + 1, b) + (g(a + 1, b + 1) - g(a + 1, b)) * (k - b); return y0 + (y1 - y0) * (i - a); }
+/** Turf over a passage or beside an open cut, between two offsets. */
+export function turf(W, p, a, b, v0, v1, y) { for (let s = a; s < b - .01; s += 1) for (let i = 0; i < 2; i++) { const t = Math.min(b, s + 1), u = v0 + (v1 - v0) * i / 2, w = v0 + (v1 - v0) * (i + 1) / 2, q = (S, v) => { const [x, z] = p.point(S, v); return [x, y(S, v), z]; }; sod(W, q(s, u), q(s, w), q(t, w), q(t, u)); } }
 export const onDeck = (x, z) => { const n = nearestEdge(x, z, e => e.c < 9 && !(e.f & 1) || e.decks?.length > 0, 0); return !!n && n.d < n.e.w / 2 + n.e.sw + .4; };

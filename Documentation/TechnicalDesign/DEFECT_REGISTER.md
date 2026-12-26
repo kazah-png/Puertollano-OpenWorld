@@ -1,3 +1,22 @@
+# Defect register, phase VII
+
+Reported by the owner while playing on 2026-12-26 (R) or found during the work (F). State `Verified` means that the place was visited again in the running game after the correction.
+
+| ID | Problem | Cause | Area | Sev. | Correction | State | Evidence |
+|---|---|---|---|---|---|---|---|
+| R7-01 | East mouth of the underpass blocked and broken | Ground of the ramp inside the tunnel, wrong end of the cut | Places | A | `cuts.js`: ground cut and covered by outline, retaining walls, turf back on top | Verified | Walked both ways, pictures before and after |
+| R7-02 | Pedestrian entrance on the west side closed by brick panels | Generic walls over the descent | Places | A | Entrance open, plain concrete panels | Verified | Walked |
+| R7-03 | Entrances under the canopy wrong | Flat ground where there are stepped descents | Places | A | Two flights at each side with platform | Verified | Walked from both sides |
+| R7-04 | Cars jumped on the road over the underpass | False deck and ledges of up to 0.6 m | Roads | A | No deck there, ground carries the road; largest step 0.05 m | Verified | Driven |
+| R7-05 | Zebra crossing missing on the main road | Not in the source | Roads | B | Added by hand | Verified | Seen |
+| R7-06 | CEIP Cervantes did not look like the school | Rule-based front | Places | B | Fronts, railings, gate, ball court, square and hedge rebuilt from the school's own photographs | Verified | Compared with the photographs inside the game |
+| R7-07 | Building like a sports hall with a park beside it missing | North block and garden of the school had a generic look | Places | B | Garden, trees, walk and sand yard from the aerial photograph; brick hall | Partial: the front of the hall needs a photograph | Seen |
+| R7-08 | Cars standing inside each other | Two-way traffic in streets with room for one car | Traffic | A | Cars take turns in narrow streets, jams out of sight are cleared | Verified | Overlap samples at more than double density: 1717 before, 100 after |
+| R7-09 | Las Pocitas: fence across the footway and missing upper gate | Wall followed the parcel, not the street | Places | B | Wall behind the footway, gate at the upper corner | Verified | Seen and entered |
+| R7-10 | The shopping bag stayed in the hand for ever | Drawn over any other object, no end | Items | B | Only with empty hands, 45 s, gone when getting into a car or using something | Verified | `systems.mjs` and by hand |
+| F7-01 | A pursuit on foot or by car was lost at once when the suspect was far | Distance checked before the start | Police | B | Grace time | Fixed | `systems.mjs` |
+| F7-02 | Twenty building outlines were drawn twice | Repeated in the sources | Buildings | C | Only one copy is kept | Fixed | `architecture.mjs` |
+
 # Defect register, phase VI
 
 Severity: A blocks or spoils play, B noticeable, C minor.

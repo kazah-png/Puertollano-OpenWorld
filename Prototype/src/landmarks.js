@@ -9,6 +9,8 @@ import { env } from './terrain.js';
 import { LANDMARKS5 } from './landmarks5.js';
 import { FACADES } from './facades.js';
 import { LANDMARKS6 } from './landmarks6.js';
+import { LANDMARKS7 } from './landmarks7.js';
+import { RECON, reconMats } from './recon.js';
 
 /** Vertex-coloured material with masonry drawn from world position: 1 rubble, 2 brick courses, 3 concrete panels. */
 function wallMat(kind) {
@@ -21,14 +23,14 @@ const TXT = (lines, w, h, bg, fg, font = '700 64px "Saira", sans-serif') => { co
 export class Landmarks {
   constructor(W, S, group, O = {}) {
     this.O = O; this.W = W; this.S = S; this.group = group; this.info = []; this.floors = []; this.balls = []; this.jets = []; this.sit = []; this.parts = [];
-    this.mats = [0, 1, 2, 3].map(wallMat); this.em = new THREE.MeshBasicMaterial({ vertexColors: true });
+    this.mats = [...[0, 1, 2, 3].map(wallMat), ...reconMats()]; this.em = new THREE.MeshBasicMaterial({ vertexColors: true });
     const near = 420, mid = 750, far = 1600, all = 1e9;
-    for (const [f, r] of [['viaductGround', near], ['concha', mid], ['clock', near], ['fountains', near], ['fleming', near], ['marketLetters', near], ['gateLetters', mid], ['gracia', far], ['santaBarbara', far], ['workMemorial', mid], ['refineryMonument', mid], ['industrialMonument', mid], ['cemetery', mid], ['pilancon', near], ['pocitas', mid], ['salesianos', far], ['barataria', near], ['hospital', far], ['heliport', far], ['newHospital', far], ['fire', mid], ['police', mid], ['villareal', near], ['stadium', far], ['stations', far], ['stationFront', mid], ['ambulanceBase', mid], ['emmaBonino', near], ['industry', far], ['refinery', all], ['refineryFence', 260], ['underpass', near], ['roadUnder', near], ['arcade', near], ['viaductLights', near], ['constitucion', near], ['postOffice', near], ['donkey', near], ['extraShops', near]]) this.part(f, r); this.facades();
+    for (const [f, r] of [['viaductGround', near], ['concha', mid], ['clock', near], ['fountains', near], ['fleming', near], ['marketLetters', near], ['gateLetters', mid], ['gracia', far], ['santaBarbara', far], ['workMemorial', mid], ['refineryMonument', mid], ['industrialMonument', mid], ['cemetery', mid], ['pilancon', near], ['pocitas', mid], ['salesianos', far], ['barataria', near], ['hospital', far], ['heliport', far], ['newHospital', far], ['fire', mid], ['police', mid], ['villareal', near], ['stadium', far], ['stations', far], ['stationFront', mid], ['ambulanceBase', mid], ['emmaBonino', near], ['industry', far], ['refinery', all], ['refineryFence', 260], ['underpass', near], ['openCuts', near], ['roadUnder', near], ['arcade', near], ['viaductLights', near], ['constitucion', near], ['postOffice', near], ['donkey', near], ['extraShops', near], ['cervantes', near]]) this.part(f, r); this.facades(); this.recon();
     (W.platforms ||= []).push(...this.floors); this.k = this.glow = null;
   }
   /** Builds one place into its own meshes, so that it can be culled and switched off with distance instead of drawing the whole city at once. */
   part(name, reach) {
-    if (!this[name]) return; this.k = [new Mesher(), new Mesher(), new Mesher(), new Mesher()]; this.glow = new Mesher(); this.nets = null; const g = new THREE.Group(), out = this.group; this.group = g; g.name = 'lmk:' + name; try { this[name](); } catch (e) { console.error('landmark ' + name, e); } this.group = out;
+    if (!this[name]) return; this.k = this.mats.map(() => new Mesher()); this.glow = new Mesher(); this.nets = null; const g = new THREE.Group(), out = this.group; this.group = g; g.name = 'lmk:' + name; try { this[name](); } catch (e) { console.error('landmark ' + name, e); } this.group = out;
     this.k.forEach((m, i) => { if (!m.P.length) return; const o = new THREE.Mesh(m.build(), this.mats[i]); o.castShadow = o.receiveShadow = true; o.matrixAutoUpdate = false; g.add(o); }); if (this.glow.P.length) { const o = new THREE.Mesh(this.glow.build(), this.em); o.matrixAutoUpdate = false; g.add(o); } if (this.nets) g.add(this.netMesh()); if (!g.children.length) return;
     const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() / 2; out.add(g); this.parts.push({ g, x: c.x, z: c.z, r: r + reach, name });
   }
@@ -120,7 +122,7 @@ export class Landmarks {
   }
   update(x, z, hour, night) { for (const p of this.parts) p.g.visible = Math.hypot(p.x - x, p.z - z) < p.r; this.updateGates(x, z, hour); this.updatePassages(x, z, hour, night); const v = .35 + night * 1.3; if (this.em) this.em.color.setRGB(v, v, v); if (this.hands) { this.hands[0].rotation.y = -(hour % 12) / 12 * 6.2832 + Math.PI; this.hands[1].rotation.y = -(hour % 1) * 6.2832 + Math.PI; } if (this.seats) this.seats.visible = Math.hypot(x - this.pitch.x, z - this.pitch.z) < 450; for (const m of this.signs || []) m.emissiveIntensity = .1 + night * .7; }
 }
-Object.assign(Landmarks.prototype, LANDMARKS5, FACADES, LANDMARKS6);
+Object.assign(Landmarks.prototype, LANDMARKS5, FACADES, LANDMARKS6, LANDMARKS7, RECON);
 
 const area = p => { let a = 0; for (let i = 0; i < p.length - 2; i += 2) a += p[i] * p[i + 3] - p[i + 2] * p[i + 1]; return Math.abs(a / 2); };
 void rgb; void edgePoint; void hash; void env;

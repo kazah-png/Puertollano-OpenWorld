@@ -28,7 +28,7 @@ function path(d) {
   return o;
 }
 
-export async function loadWorld(worldB64, demB64) {
+export async function loadWorld(worldB64, demB64, fix = {}) {
   const [wj, dem] = await Promise.all([gunzip(worldB64), gunzip(demB64)]);
   const raw = JSON.parse(new TextDecoder().decode(wj));
   let p = 0;
@@ -52,7 +52,7 @@ export async function loadWorld(worldB64, demB64) {
   }
   const W = { meta: raw.meta, names: raw.names, nodes: raw.nodes, pois: raw.pois.map(([name, x, z, kind]) => ({ name, x, z, kind })) };
   W.edges = raw.edges.map((e, i) => {
-    const pts = path(e[11]), n = pts.length / 2, cum = new Float32Array(n);
+    const pts = fix[i] ? Float32Array.from(fix[i].flat()) : path(e[11]), n = pts.length / 2, cum = new Float32Array(n);
     for (let k = 1; k < n; k++) cum[k] = cum[k - 1] + Math.hypot(pts[2 * k] - pts[2 * k - 2], pts[2 * k + 1] - pts[2 * k - 1]);
     return { i, a: e[0], b: e[1], c: e[2], w: e[3], sw: e[4], one: e[5], name: raw.names[e[6]], v: e[7], ln: e[8], f: e[9], pk: e[10], pts, cum, len: cum[n - 1] };
   });
@@ -61,6 +61,8 @@ export async function loadWorld(worldB64, demB64) {
     const ring = path(b[6]); let cx = 0, cz = 0; for (let k = 0; k < ring.length; k += 2) { cx += ring[k]; cz += ring[k + 1]; }
     return { i, h: b[0] / 10, l: b[1], t: b[2], g: b[3], roof: b[4], tile: b[5], ring, holes: b.slice(7).map(path), x: cx / (ring.length / 2), z: cz / (ring.length / 2) };
   });
+  // The sources map a few outlines twice. Only the taller copy stays, or both would flicker in the same place.
+  { const H = new Map(), size = r => { let a = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) a += r[j] * r[i + 1] - r[i] * r[j + 1]; return Math.abs(a / 2); }, gone = new Set(); for (const b of W.buildings) { const a = size(b.ring), X = Math.round(b.x), Z = Math.round(b.z); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const o of H.get(X + i + ',' + (Z + j)) || []) if (!gone.has(o.b) && !gone.has(b) && Math.hypot(o.b.x - b.x, o.b.z - b.z) < .6 && Math.abs(o.a / a - 1) < .06) gone.add(o.b.h >= b.h ? b : o.b); const k = X + ',' + Z; (H.get(k) || H.set(k, []).get(k)).push({ b, a }); } W.buildings = W.buildings.filter(b => !gone.has(b)); }
   W.groups = raw.groups.map((g, i) => ({ i, fam: g[0], year: g[1], dwell: g[2], units: g[3], com: g[4], name: raw.names[g[5]], floors: g[6], fid: g[7] }));
   W.shops = raw.shops.map((s, i) => ({ i, kind: s[0], k: s[0], x: s[1], z: s[2], yaw: s[3], name: s[4], src: s[5], g: s[6], open: s[7], close: s[8], L: s[9], sub: s[10], ok: s[11] }));
   for (const s of W.shops) { const g = W.groups[s.g], n = s.name.toLowerCase(); if (g.fam === 15) g.accent ||= ['mercadona', 'carrefour', 'lidl', 'family cash', 'fripisa', 'aldi', 'la despensa', 'dia'].find(k => n === k || n.startsWith(k + ' ')); }

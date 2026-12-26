@@ -5,6 +5,8 @@ import { addSegment } from './collide.js';
 import { onlyOnCard } from './build3d.js';
 import { env, noiseGLSL } from './terrain.js';
 import { genome, column, FAM } from './arch.js';
+import { bindRecords } from './recon.js';
+import RECORDS from '../../Data/Architecture/reconstructions.json';
 
 const CT = 250;
 const FRAG = /* glsl */`
@@ -30,6 +32,7 @@ export class City {
     for (const b of W.buildings) { let y = 1e9, m = -1e9; const r = b.ring; for (let i = 0; i < r.length; i += 2) { const q = groundHeight(r[i], r[i + 1]); y = Math.min(y, q); m = Math.max(m, q); } b.y0 = y; b.ym = m; const g = base[b.g]; g[0] = Math.min(g[0], y); g[1] = Math.max(g[1], m); g[2] += this.area(r); }
     this.hash = new Map(); for (const b of W.buildings) { const g = base[b.g], own = g[2] > 1300 || g[1] - g[0] > 4.5; b.base = own ? b.ym : g[1]; b.top = b.base + b.h; const r = b.ring; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); } for (let i = Math.floor(x0 / 24); i <= Math.floor(x1 / 24); i++) for (let j = Math.floor(z0 / 24); j <= Math.floor(z1 / 24); j++) { const k = i * 73856 + j; let l = this.hash.get(k); if (!l) this.hash.set(k, l = []); l.push(b); } b.bb = [x0, z0, x1, z1]; }
     const tile = (x, z) => { const k = Math.floor(x / CT) + ',' + Math.floor(z / CT); let t = this.tiles.get(k); if (!t) this.tiles.set(k, t = { list: [], walls: [], x: (Math.floor(x / CT) + .5) * CT, z: (Math.floor(z / CT) + .5) * CT }); return t; }; for (const b of W.buildings) tile(b.x, b.z).list.push(b); for (const w of W.walls) tile(w.pts[0], w.pts[1]).walls.push(w);
+    W.city = this; bindRecords(this, W, RECORDS.buildings);
   }
   area(r) { let a = 0; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) a += r[j] * r[i + 1] - r[i] * r[j + 1]; return Math.abs(a / 2); }
   inside(b, x, z) { const q = b.bb; if (x < q[0] || z < q[1] || x > q[2] || z > q[3]) return false; const t = r => { let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; return c; }; if (!t(b.ring)) return false; for (const h of b.holes) if (t(h)) return false; return true; }
@@ -112,7 +115,7 @@ export class City {
     const vert = (x, y, z, n, c, c2, u, v, B, g, H, K) => { A.P.push(x, y, z); A.N.push(n[0], n[1], n[2]); A.C.push(...c); A.D.push(...c2); A.F.push(u, v); A.B.push(...B); A.G.push(...g); A.H.push(...H); A.K.push(...K); };
     let nb_ = 0; for (const b of t.list) {
       if (++nb_ % 2 === 0) yield;
-      const G = b.paint ? { ...this.G[b.g], col: b.paint.col, mat: b.paint.mat } : this.G[b.g], fam = b.t, r = b.ring, nv = r.length / 2, seed = G.seed, W = this.W, grp = W.groups[b.g]; let area = 0; for (let i = 0, j = nv - 1; i < nv; j = i++) area += r[2 * j] * r[2 * i + 1] - r[2 * i] * r[2 * j + 1]; const sg = area > 0 ? 1 : -1, ar = Math.abs(area / 2), g2 = fam !== grp.fam ? genome({ ...grp, fam }, b.g + 1) : G;
+      const G = b.paint ? { ...this.G[b.g], col: b.paint.col, mat: b.paint.mat, ...b.paint.extra && Object.fromEntries(Object.entries(b.paint.extra).filter(e => e[1] !== undefined)) } : this.G[b.g], fam = b.t, r = b.ring, nv = r.length / 2, seed = G.seed, W = this.W, grp = W.groups[b.g]; let area = 0; for (let i = 0, j = nv - 1; i < nv; j = i++) area += r[2 * j] * r[2 * i + 1] - r[2 * i] * r[2 * j + 1]; const sg = area > 0 ? 1 : -1, ar = Math.abs(area / 2), g2 = fam !== grp.fam ? genome({ ...grp, fam }, b.g + 1) : G;
       const low = b.l === 1 && grp.floors > 1 && fam < 20, houses = fam <= 2 || fam === 5 || fam === 8 || fam === 9, tile = b.tile >= 0 ? b.tile : houses && hash(b.g) < .6 ? 1 : 0, base = b.base, top = b.top, fh = (top - base - .25) / b.l;
       // Tiled roofs: two pitches along the longest wall, valid for any footprint.
       let ridge = null; if (tile && ar > 14 && fam !== 13) { let bl = 0, dx = 1, dz = 0; for (let i = 0; i < nv; i++) { const j = (i + 1) % nv, x = r[2 * j] - r[2 * i], z = r[2 * j + 1] - r[2 * i + 1], L = Math.hypot(x, z), mx = (r[2 * i] + r[2 * j]) / 2, mz = (r[2 * i + 1] + r[2 * j + 1]) / 2, st = L > 3 ? nearestEdge(mx, mz, e => e.c < 9, 0) : null, k = L * (st && st.d < st.e.w / 2 + 5 ? 2.2 : 1); if (k > bl) { bl = k; dx = x / L; dz = z / L; } } let lo = 1e9, hi = -1e9; for (let i = 0; i < nv; i++) { const d = -r[2 * i] * dz + r[2 * i + 1] * dx; lo = Math.min(lo, d); hi = Math.max(hi, d); } const hw = (hi - lo) / 2; if (hw > 1.2) ridge = { nx: -dz, nz: dx, c: (lo + hi) / 2, hw, rise: Math.min(hw, 6) * (ar < 35 ? .2 : .34) }; }
@@ -130,7 +133,7 @@ export class City {
           const flip = g > 0, H = [fam, g2.mat, kind, g2.pat], B = [L, fh, b.l, seed]; for (let k = 0; k < pts.length - 1; k++) { const s0 = pts[k], s1 = pts[k + 1], P = [[a[0] + ux * s0, a[1] + uz * s0, s0], [a[0] + ux * s1, a[1] + uz * s1, s1]]; if (flip) P.reverse(); const v = A.P.length / 3, lowY = w.up === null ? Math.min(ya, yc) - 1 : Math.min(w.up, top); for (const [p, up] of [[P[0], 0], [P[1], 0], [P[1], 1], [P[0], 1]]) { const y = up ? roofY(p[0], p[1]) + par : lowY; vert(p[0], y, p[1], n, g2.col, g2.col2, flip ? L - p[2] : p[2], y - base, B, gg, H, K); } A.I.push(v, v + 1, v + 2, v, v + 2, v + 3);
             // Parapets are 18 cm thick: without the inner face and the coping one looks straight through them from a window or a hill.
             if (par > .25 && !buried) { const T = .18, y0 = top - .05, y1 = top + par, inn = P.map(([x, z]) => [x - n[0] * T, z - n[2] * T]), m = [-n[0], 0, -n[2]]; let k2 = A.P.length / 3; for (const [p, y] of [[inn[1], y0], [inn[0], y0], [inn[0], y1], [inn[1], y1]]) vert(p[0], y, p[1], m, g2.col, g2.col2, p === inn[0] ? 0 : 1, y - base, B, gg, [fam, g2.mat, 2, 0], K); A.I.push(k2, k2 + 1, k2 + 2, k2, k2 + 2, k2 + 3); k2 += 4; for (const p of [P[0], P[1], inn[1], inn[0]]) vert(p[0], y1, p[1], [0, 1, 0], CAP, CAP, p[0], p[1], B, gg, [fam, 0, 3, 0], [0, 0, 0, 0]); A.I.push(k2, k2 + 1, k2 + 2, k2, k2 + 2, k2 + 3); } }
-          if (kind === 0 && q === r && w.up === null && w.s1 - w.s0 > 1.6) t.bal.push({ a: flip ? c : a, u: flip ? [-ux, -uz] : [ux, uz], n: [n[0], n[2]], L, s0: flip ? L - w.s1 : w.s0, s1: flip ? L - w.s0 : w.s1, base, fh, l: b.l, top, par, G: g2, fam, gy: Math.min(ya, yc), low, tile: !!ridge });
+          if (kind === 0 && q === r && w.up === null && w.s1 - w.s0 > 1.6 && !b.recon) t.bal.push({ a: flip ? c : a, u: flip ? [-ux, -uz] : [ux, uz], n: [n[0], n[2]], L, s0: flip ? L - w.s1 : w.s0, s1: flip ? L - w.s0 : w.s1, base, fh, l: b.l, top, par, G: g2, fam, gy: Math.min(ya, yc), low, tile: !!ridge });
         }
       }
       // Roof surface.

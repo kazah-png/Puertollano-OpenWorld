@@ -8,7 +8,7 @@ const SLOTS = [['cap', 'Gorra', 'Cap'], ['glasses', 'Gafas', 'Glasses'], ['jacke
 export class Inventory {
   /** h: {G, sys, L, audio, toast, eur, close, open, status, map} */
   constructor(root, renderer, h) { this.r = root; this.h = h; this.th = new Thumbs(renderer); this.cat = 'all'; this.sel = null; this.isOpen = false; root.addEventListener('keydown', e => this.keys(e)); }
-  open() { this.isOpen = true; this.h.open(); this.draw(); const t = this.r.querySelector('.cell[data-id]') || this.r.querySelector('button'); t?.focus(); clearInterval(this.tm); let a = .6; this.tm = setInterval(() => { const c = this.r.querySelector('.view3'); if (c && this.sel && !matchMedia('(prefers-reduced-motion:reduce)').matches) this.th.paint(c, this.sel, a += .05); }, 50); }
+  open() { this.isOpen = true; this.h.G.bagT = 0; this.h.open(); this.draw(); const t = this.r.querySelector('.cell[data-id]') || this.r.querySelector('button'); t?.focus(); clearInterval(this.tm); let a = .6; this.tm = setInterval(() => { const c = this.r.querySelector('.view3'); if (c && this.sel && !matchMedia('(prefers-reduced-motion:reduce)').matches) this.th.paint(c, this.sel, a += .05); }, 50); }
   close() { if (!this.isOpen) return; this.isOpen = false; clearInterval(this.tm); this.h.close(); }
   items() { const { G } = this.h; return Object.keys(G.inv).filter(i => ITEMS[i] && (this.cat === 'all' || ITEMS[i].c === this.cat)).sort((a, b) => ORD[ITEMS[a].c] - ORD[ITEMS[b].c] || ITEMS[a].es.localeCompare(ITEMS[b].es)); }
   usable(i) { const I = ITEMS[i]; return !!(I.hp || I.st || I.fix || I.torch || I.c === 'gear' || i === 'camara' || i === 'movil' || i === 'chispa'); }

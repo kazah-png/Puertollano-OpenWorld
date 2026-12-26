@@ -36,7 +36,7 @@ export const gearMixin = {
   gearOk() { const { G, P } = this.x; return !P.car && !G.room && !G.duty && !this.cuff && !this.jail && !P.tumble && !this.ride && !this.show_; },
   equip(id) { const G = this.x.G; if (!WEAPONS[id] || !G.inv[id]) return; G.equip = G.equip === id && this.out !== id ? id : id; G.gear.cond[id] ??= 100; if (this.gearOk() && this.out !== id) this.drawGear(id); else this.x.toast(this.n(id), this.L('Lista. Sácala en la calle con la tecla de equipo.', 'Ready. Draw it in the street with the gear key.')); },
   unequip() { this.holster(); this.x.G.equip = null; },
-  drawGear(id) { this.out = id; this.act_ = { k: 'draw', t: 0, len: WEAPONS[id].draw || .3 }; this.x.audio.item?.('bag'); this.x.audio.ui('step'); this.alarm(id); },
+  drawGear(id) { this.out = id; this.x.G.bagT = 0; this.act_ = { k: 'draw', t: 0, len: WEAPONS[id].draw || .3 }; this.x.audio.item?.('bag'); this.x.audio.ui('step'); this.alarm(id); },
   holster() { if (!this.out) return; this.out = null; this.act_ = { k: 'stow', t: 0, len: .3 }; this.x.audio.item?.('bag'); },
   toggleGear() { const G = this.x.G; if (this.out) return this.holster(); if (!this.gearOk()) return this.x.audio.ui('bad'); if (!G.equip || !G.inv[G.equip]) G.equip = Object.keys(WEAPONS).find(k => G.inv[k]) || null; if (!G.equip) return this.x.toast(this.L('No llevas equipo de defensa', 'You carry no defence gear'), this.L('Lo vende «El Cobertizo de Tino», una tienda inventada.', 'It is sold at “Tino’s Shed”, an invented shop.')); this.drawGear(G.equip); },
   /** People close by step back when they see it, and an officer who sees it has something to say. */
