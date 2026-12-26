@@ -38,7 +38,8 @@ export function stockFor(kind, seed, name = '') {
 export const tradeFactor = trade => trade >= 0 ? 1 - Math.min(100, trade) * .001 : 1 + Math.min(100, -trade) * .0015;
 /** Opening check that also handles closing after midnight. */
 export const isOpen = (o, c, hour) => c > 24 ? hour >= o || hour < c - 24 : hour >= o && hour < c;
-export const capacity = worn => 14 + (I[worn?.bag]?.cap || 0);
+let carry = 0; /** Extra pieces that a strong back can take. */ export const setCarry = n => { carry = n; };
+export const capacity = worn => 14 + carry + (I[worn?.bag]?.cap || 0);
 export const count = inv => Object.entries(inv).reduce((a, [id, n]) => a + (I[id]?.c === 'wear' || I[id]?.furn ? 0 : I[id]?.pack ? Math.ceil(n / I[id].pack) : n), 0);
 /** Settle a basket. Mutates the state only when everything is valid. state: {money, inv, worn, eaten[]} */
 export function checkout(state, lines, factor = 1, id = null) {

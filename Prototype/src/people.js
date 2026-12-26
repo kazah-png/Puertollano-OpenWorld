@@ -1,4 +1,5 @@
 // Articulated low-poly people rendered with one instanced mesh per body part.
+import { posture } from './fitness.js';
 import * as THREE from 'three';
 import { clamp, lerp, hash } from './data.js';
 import { Mesher } from './build3d.js';
@@ -94,7 +95,8 @@ export class People {
     if (p.rag) for (const n in p.rag.q) { const A = R[n], q = p.rag.q[n], w = p.rag.k; if (A) { A[0] = lerp(A[0], q.x, w); A[1] = lerp(A[1], 0, w); A[2] = lerp(A[2] || 0, q.z, w); } }
     // A hand on something in the world: two-bone arm from the shoulder to the target.
     if (p.reach) for (const [h, sx] of [['L', .214], ['R', -.214]]) { const t = p.reach[h]; if (!t) continue; const up = 1.42 + hy * (1 - sit) - sit * .46, dx = (t[0] - o.x) / L.k, dz = (t[2] - o.z) / L.k, c = Math.cos(o.yaw), q = Math.sin(o.yaw), x = dx * c - dz * q - sx, y = (t[1] - o.y) / L.k - up, z = dx * q + dz * c, d = Math.min(.535, Math.max(.12, Math.hypot(x, y, z))), D = Math.hypot(x, y, z) || 1, b = Math.acos(clamp(d / .54, 0, 1)), rz = Math.asin(clamp(x / D, -.98, .98)), rx = Math.atan2(-z, -y), w = p.reach.k ?? 1, A = R['arm' + h], B = R['fore' + h]; A[0] = lerp(A[0], rx + b - R.torso[0], w); A[1] = lerp(A[1], 0, w); A[2] = lerp(A[2], rz, w); B[0] = lerp(B[0], -2 * b, w); B[1] = lerp(B[1], 0, w); B[2] = lerp(B[2], 0, w); }
-    root.compose(V.set(o.x, o.y + (hy * (1 - sit) * (1 - air) - sit * .46 - (p.ride ? .06 : 0)) * L.k, o.z), Q.setFromEuler(E.set(-(p.fall || 0) * 1.5, o.yaw, p.lean || 0, 'YXZ')), S.set(L.k * L.wide, L.k, L.k)); if (p.fall) root.elements[13] += .14 * Math.min(1, Math.abs(p.fall));
+    const ex = p.ex && posture(p.ex.k, p.ex.a ? .5 - .5 * Math.cos((p.t || 0) * p.ex.a) : p.ex.u || 0, R, p.ex.a ? (p.t || 0) * 5 : p.ex.t);
+    root.compose(V.set(o.x, o.y + (ex ? ex.y : hy * (1 - sit) * (1 - air) - sit * .46 - (p.ride ? .06 : 0)) * L.k, o.z), Q.setFromEuler(E.set(ex ? ex.pitch : -(p.fall || 0) * 1.5, o.yaw, p.lean || 0, 'YXZ')), S.set(L.k * L.wide, L.k, L.k)); if (p.fall) root.elements[13] += .14 * Math.min(1, Math.abs(p.fall));
     for (let i = 0; i < PARTS.length; i++) { const q = PARTS[i], c = q[2] === 'upper' ? L.jacket && L.sleeve === L.jacket ? L.jacket : L.top : q[2] === 'legs' && L.skirt || L[q[2]]; let slot = n; if (i >= 16) { if (!c) continue; slot = this.opt[i]++; } const r = R[q[0]], J = this.J[i]; J.makeRotationFromEuler(E.set(r ? r[0] : 0, r ? r[1] : 0, r ? r[2] : 0, 'XYZ')).setPosition(q[4][0], q[4][1], q[4][2]); J.premultiply(q[3] < 0 ? root : this.J[q[3]]); this.im[i].setMatrixAt(slot, J); this.im[i].setColorAt(slot, c || (q[2] === 'sleeve' ? L.top : L.legs)); } if (L.lika) this.feet?.({ footL: this.J[10], footR: this.J[13] });
   }
   end() { this.im.forEach((m, i) => { m.count = i >= 16 ? this.opt[i] : this.n; m.visible = m.count > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }); }

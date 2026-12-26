@@ -48,7 +48,7 @@ export const gearMixin = {
   strike() {
     const G = this.x.G, id = this.out, W = WEAPONS[id]; if (!W || this.act_ || this.cd > 0) return; const c = G.gear.cond[id] ?? 100; this.cd = W.rate;
     if (W.kind === 'gun') { if (G.gear.mag <= 0) { this.x.audio.burst(2600, .05, .12, 2); if (G.inv[AMMO]) this.reload(); else this.x.toast(this.L('Sin munición', 'Out of ammunition'), '', true); return; } if (Math.random() < misfire(c)) { this.x.audio.burst(2200, .05, .15, 2); return this.x.toast(this.L('No responde: necesita mantenimiento', 'It does not respond: it needs maintenance'), '', true); } G.gear.mag--; this.act_ = { k: 'recoil', t: 0, len: .16 }; this.x.cs.shake = Math.max(this.x.cs.shake, .16); this.x.audio.burst(220, .22, .8, 1); this.x.audio.burst(1500, .12, .5, 1); this.shoot(W, damage(id, c)); this.offence('shot'); }
-    else { this.act_ = { k: W.swing, t: 0, len: W.rate * .8, hit: W.rate * .35, fn2: () => this.sweep(W, damage(id, c)) }; this.x.audio.burst(700, .12, .18, 1); }
+    else { this.act_ = { k: W.swing, t: 0, len: W.rate * .8, hit: W.rate * .35, fn2: () => this.sweep(W, damage(id, c) * this.fit.effects().melee) }; this.x.audio.burst(700, .12, .18, 1); }
     G.gear.cond[id] = Math.max(0, c - W.wear);
   },
   /** People and foes that can be reached. */
