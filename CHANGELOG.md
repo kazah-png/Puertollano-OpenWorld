@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Police work: a suspect who starts far from the officer no longer counts as escaped at once, and a runaway car always starts close enough to be followed.
+
 ## 0.0.2 alpha
 
 A livelier city, new light, and places rebuilt from the author's photographs. Anyone on 0.0.1 has to download this version once by hand; from here on the game can update itself.
