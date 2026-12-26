@@ -346,7 +346,7 @@ export const LANDMARKS5 = {
   },
   /** Gates of Las Pocitas: open from 8:00 to 22:00. After closing they still let out whoever is inside. */
   updateGates(x, z, hour) {
-    if (!this.gates?.length || Math.hypot(x + 462, z + 1439) > 420) return; const open = hour >= 8 && hour < 22; for (const g of this.gates) { const d = Math.hypot(g.x - x, g.z - z), out = !open && d < 4.5 && this.inPocitas(x, z), want = open || out ? 1 : 0; g.t += Math.max(-.03, Math.min(.03, want - g.t)); for (const l of g.leaves) l.o.rotation.y = l.base + l.s * g.t * 1.45; const shut = g.t < .5 && d > .9; if (g.shut !== shut) { g.shut = shut; for (const c of g.block) c.off = !shut; } }
+    if (!this.gates?.length || Math.hypot(x + 462, z + 1439) > 420) return; const open = hour >= 8 && hour < 22; for (const g of this.gates) { const d = Math.hypot(g.x - x, g.z - z), nx = Math.cos(g.yaw), nz = -Math.sin(g.yaw), side = ((-462 - g.x) * nx + (-1439 - g.z) * nz) * ((x - g.x) * nx + (z - g.z) * nz) > 0, out = !open && d < 4.5 && side && this.inPocitas(x, z), want = open || out ? 1 : 0; g.t += Math.max(-.03, Math.min(.03, want - g.t)); for (const l of g.leaves) l.o.rotation.y = l.base + l.s * g.t * 1.45; const shut = g.t < .5 && d > .9; if (g.shut !== shut) { g.shut = shut; for (const c of g.block) c.off = !shut; } }
   },
   inPocitas(x, z) { const P = this.pz ||= this.S.parks.find(p => /Parque de las Pocitas/.test(p.name || ''))?.p; return P ? inRing(P, x, z) : false; },
 };

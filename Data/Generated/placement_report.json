@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-25T23:26:48.349Z",
+ "generated": "2026-12-26T06:58:31.528Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 31,
+  "bad": 33,
   "worst": 1.71,
   "byStreet": {
    "2550": 5,
@@ -13,7 +13,7 @@
    "Calle Torrecilla": 4,
    "Calle Conde Valmaseda": 3,
    "Calle Estación": 1,
-   "Calle las Cruces": 2,
+   "Calle las Cruces": 4,
    "PT-10": 6,
    "Carretera Puertollano - Ciudad Real": 2,
    "CM-4134": 2
@@ -156,7 +156,7 @@
    "length": 19.8,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.8,
+   "clearance": 2.6,
    "source": "OpenStreetMap"
   },
   {
@@ -175,18 +175,6 @@
    "id": "BR-007",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
-   "x": -541,
-   "z": -241,
-   "length": 10.9,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-008",
-   "kind": "road",
-   "name": "Carretera Puertollano - Ciudad Real",
    "x": -520,
    "z": 38,
    "length": 2.3,
@@ -196,7 +184,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-009",
+   "id": "BR-008",
    "kind": "pedestrian",
    "name": "",
    "x": -666,
@@ -208,7 +196,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-010",
+   "id": "BR-009",
    "kind": "road",
    "name": "Calle Conde de Valmaseda",
    "x": -1568,
@@ -220,7 +208,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-011",
+   "id": "BR-010",
    "kind": "road",
    "name": "Calle Conde de Valmaseda",
    "x": -1579,
@@ -232,19 +220,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-012",
-   "kind": "pedestrian",
-   "name": "",
-   "x": -538,
-   "z": -240,
-   "length": 13.2,
-   "style": "generic",
-   "under": "",
-   "clearance": null,
-   "source": "OpenStreetMap"
-  },
-  {
-   "id": "BR-013",
+   "id": "BR-011",
    "kind": "pedestrian",
    "name": "",
    "x": -538,
@@ -256,7 +232,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-014",
+   "id": "BR-012",
    "kind": "pedestrian",
    "name": "",
    "x": -520,
@@ -268,7 +244,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-015",
+   "id": "BR-013",
    "kind": "pedestrian",
    "name": "",
    "x": -529,
@@ -280,7 +256,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-016",
+   "id": "BR-014",
    "kind": "pedestrian",
    "name": "",
    "x": -514,
@@ -292,7 +268,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-017",
+   "id": "BR-015",
    "kind": "pedestrian",
    "name": "",
    "x": -554,
@@ -304,7 +280,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-018",
+   "id": "BR-016",
    "kind": "pedestrian",
    "name": "",
    "x": -521,
@@ -316,7 +292,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-019",
+   "id": "BR-017",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1088,
@@ -328,7 +304,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-020",
+   "id": "BR-018",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1113,
@@ -340,7 +316,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-021",
+   "id": "BR-019",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 876,
@@ -352,7 +328,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-022",
+   "id": "BR-020",
    "kind": "road",
    "name": "Calle las Cruces",
    "x": -445,
@@ -364,7 +340,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-023",
+   "id": "BR-021",
    "kind": "road",
    "name": "",
    "x": 1185,
@@ -376,7 +352,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-024",
+   "id": "BR-022",
    "kind": "road",
    "name": "CR-506",
    "x": 1634,
@@ -388,7 +364,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-025",
+   "id": "BR-023",
    "kind": "road",
    "name": "Carretera de Puertollano a Calzada de Calatrava",
    "x": 1221,
@@ -400,7 +376,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-026",
+   "id": "BR-024",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1378,
@@ -412,7 +388,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-027",
+   "id": "BR-025",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 1378,
@@ -424,7 +400,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-028",
+   "id": "BR-026",
    "kind": "road",
    "name": "",
    "x": 781,
@@ -436,7 +412,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-029",
+   "id": "BR-027",
    "kind": "road",
    "name": "PT-10",
    "x": 1015,
@@ -448,7 +424,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-030",
+   "id": "BR-028",
    "kind": "road",
    "name": "PT-10",
    "x": 1023,
@@ -460,7 +436,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-031",
+   "id": "BR-029",
    "kind": "road",
    "name": "PT-10",
    "x": 1004,
@@ -472,7 +448,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-032",
+   "id": "BR-030",
    "kind": "road",
    "name": "PT-10",
    "x": 997,
@@ -484,7 +460,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-033",
+   "id": "BR-031",
    "kind": "road",
    "name": "PT-10",
    "x": 995,
@@ -496,7 +472,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-034",
+   "id": "BR-032",
    "kind": "road",
    "name": "PT-10",
    "x": 1013,
@@ -508,7 +484,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-035",
+   "id": "BR-033",
    "kind": "road",
    "name": "N-420",
    "x": 2840,
@@ -520,7 +496,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-036",
+   "id": "BR-034",
    "kind": "road",
    "name": "N-420",
    "x": 2853,
@@ -532,7 +508,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-037",
+   "id": "BR-035",
    "kind": "road",
    "name": "A-41",
    "x": 2024,
@@ -544,7 +520,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-038",
+   "id": "BR-036",
    "kind": "road",
    "name": "A-41",
    "x": 2068,
@@ -556,7 +532,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-039",
+   "id": "BR-037",
    "kind": "road",
    "name": "Autovía Ciudad Real - Puertollano",
    "x": 2044,
@@ -568,7 +544,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-040",
+   "id": "BR-038",
    "kind": "road",
    "name": "A-41",
    "x": 1713,
@@ -580,7 +556,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-041",
+   "id": "BR-039",
    "kind": "road",
    "name": "CR-4116",
    "x": 1944,
@@ -592,7 +568,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-042",
+   "id": "BR-040",
    "kind": "road",
    "name": "",
    "x": 1166,
@@ -604,7 +580,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-043",
+   "id": "BR-041",
    "kind": "road",
    "name": "N-420",
    "x": 2952,
@@ -616,7 +592,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-044",
+   "id": "BR-042",
    "kind": "road",
    "name": "Carretera Puertollano - Ciudad Real",
    "x": 2513,
@@ -628,7 +604,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-045",
+   "id": "BR-043",
    "kind": "road",
    "name": "A-41",
    "x": 1723,
@@ -640,7 +616,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-046",
+   "id": "BR-044",
    "kind": "road",
    "name": "A-41",
    "x": 1706,
@@ -652,7 +628,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-047",
+   "id": "BR-045",
    "kind": "road",
    "name": "A-41",
    "x": 1728,
@@ -664,7 +640,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-048",
+   "id": "BR-046",
    "kind": "railway",
    "name": "",
    "x": -1323,
@@ -676,7 +652,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-049",
+   "id": "BR-047",
    "kind": "railway",
    "name": "",
    "x": -1261,
@@ -688,7 +664,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-050",
+   "id": "BR-048",
    "kind": "railway",
    "name": "",
    "x": -1313,
@@ -700,7 +676,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-051",
+   "id": "BR-049",
    "kind": "railway",
    "name": "",
    "x": -379,
@@ -712,7 +688,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-052",
+   "id": "BR-050",
    "kind": "railway",
    "name": "",
    "x": -1364,
@@ -724,7 +700,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-053",
+   "id": "BR-051",
    "kind": "railway",
    "name": "",
    "x": -335,
@@ -736,7 +712,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-054",
+   "id": "BR-052",
    "kind": "railway",
    "name": "",
    "x": -948,
@@ -748,7 +724,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-055",
+   "id": "BR-053",
    "kind": "railway",
    "name": "",
    "x": -1270,
@@ -760,7 +736,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-056",
+   "id": "BR-054",
    "kind": "railway",
    "name": "",
    "x": -1270,
@@ -772,7 +748,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-057",
+   "id": "BR-055",
    "kind": "railway",
    "name": "",
    "x": -940,
@@ -784,7 +760,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-058",
+   "id": "BR-056",
    "kind": "railway",
    "name": "",
    "x": -1267,
@@ -796,19 +772,19 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-059",
+   "id": "BR-057",
    "kind": "railway",
    "name": "",
    "x": -470,
    "z": -218,
    "length": 22.3,
    "style": "generic",
-   "under": "class 6",
-   "clearance": 4.7,
+   "under": "class 10",
+   "clearance": 2.5,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-060",
+   "id": "BR-058",
    "kind": "railway",
    "name": "",
    "x": -462,
@@ -816,83 +792,83 @@
    "length": 22.3,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.9,
+   "clearance": 2.7,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-061",
+   "id": "BR-059",
    "kind": "railway",
    "name": "",
    "x": -474,
    "z": -219,
    "length": 21.3,
    "style": "generic",
-   "under": "class 6",
-   "clearance": 4.7,
+   "under": "class 10",
+   "clearance": 3.2,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-062",
+   "id": "BR-060",
    "kind": "railway",
    "name": "",
    "x": -506,
    "z": -235,
    "length": 26.3,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 2.7,
+   "under": "class 6",
+   "clearance": 4.6,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-063",
+   "id": "BR-061",
    "kind": "railway",
    "name": "",
    "x": -486,
    "z": -225,
    "length": 22.2,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 3.9,
+   "under": "class 6",
+   "clearance": 4.5,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-064",
+   "id": "BR-062",
    "kind": "railway",
    "name": "",
    "x": -502,
    "z": -233,
    "length": 25.2,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 2.9,
+   "under": "class 6",
+   "clearance": 4.8,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-065",
+   "id": "BR-063",
    "kind": "railway",
    "name": "",
    "x": -493,
    "z": -229,
    "length": 23.2,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 4.3,
+   "under": "class 6",
+   "clearance": 4.7,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-066",
+   "id": "BR-064",
    "kind": "railway",
    "name": "",
    "x": -498,
    "z": -230,
    "length": 24.3,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 2.7,
+   "under": "class 6",
+   "clearance": 4.6,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-067",
+   "id": "BR-065",
    "kind": "railway",
    "name": "",
    "x": -554,
@@ -904,7 +880,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-068",
+   "id": "BR-066",
    "kind": "railway",
    "name": "",
    "x": -466,
@@ -912,11 +888,11 @@
    "length": 20.2,
    "style": "generic",
    "under": "class 10",
-   "clearance": 3.5,
+   "clearance": 1.1,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-069",
+   "id": "BR-067",
    "kind": "railway",
    "name": "",
    "x": -482,
@@ -924,11 +900,11 @@
    "length": 23.2,
    "style": "generic",
    "under": "class 10",
-   "clearance": 3.4,
+   "clearance": 1.4,
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-070",
+   "id": "BR-068",
    "kind": "railway",
    "name": "",
    "x": -169,
@@ -940,7 +916,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-071",
+   "id": "BR-069",
    "kind": "railway",
    "name": "",
    "x": 964,
@@ -952,7 +928,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-072",
+   "id": "BR-070",
    "kind": "railway",
    "name": "",
    "x": 951,
@@ -964,7 +940,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-073",
+   "id": "BR-071",
    "kind": "railway",
    "name": "",
    "x": 958,
@@ -976,7 +952,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-074",
+   "id": "BR-072",
    "kind": "railway",
    "name": "",
    "x": -213,
@@ -988,7 +964,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-075",
+   "id": "BR-073",
    "kind": "railway",
    "name": "",
    "x": -211,
@@ -1000,7 +976,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-076",
+   "id": "BR-074",
    "kind": "railway",
    "name": "",
    "x": -172,
@@ -1012,7 +988,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-077",
+   "id": "BR-075",
    "kind": "railway",
    "name": "",
    "x": -123,
@@ -1024,7 +1000,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-078",
+   "id": "BR-076",
    "kind": "railway",
    "name": "",
    "x": -176,
@@ -1036,7 +1012,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-079",
+   "id": "BR-077",
    "kind": "railway",
    "name": "",
    "x": 4150,
@@ -1048,7 +1024,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-080",
+   "id": "BR-078",
    "kind": "railway",
    "name": "",
    "x": 4161,
@@ -1060,7 +1036,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-081",
+   "id": "BR-079",
    "kind": "railway",
    "name": "",
    "x": 4339,
@@ -1072,7 +1048,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-082",
+   "id": "BR-080",
    "kind": "railway",
    "name": "",
    "x": 4154,
@@ -1084,7 +1060,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-083",
+   "id": "BR-081",
    "kind": "railway",
    "name": "",
    "x": 1695,
@@ -1096,7 +1072,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-084",
+   "id": "BR-082",
    "kind": "railway",
    "name": "",
    "x": 1691,
@@ -1108,7 +1084,7 @@
    "source": "OpenStreetMap"
   },
   {
-   "id": "BR-085",
+   "id": "BR-083",
    "kind": "railway",
    "name": "",
    "x": 1683,
@@ -1269,7 +1245,7 @@
    "z": -1439,
    "fidelity": "PARTIALLY_RECONSTRUCTED",
    "note": {
-    "gates": 5
+    "gates": 6
    }
   },
   {
@@ -1714,6 +1690,13 @@
    "note": {
     "d": 4.1
    }
+  },
+  {
+   "name": "CEIP Cervantes",
+   "x": -548,
+   "z": -368,
+   "fidelity": "REFERENCE_BASED",
+   "note": "school photographs, Catastro, PNOA"
   }
  ],
  "routes": [
@@ -1808,20 +1791,20 @@
   "ex": []
  },
  "totals": {
-  "buildings": 43942,
-  "trees": 60978,
+  "buildings": 43929,
+  "trees": 60994,
   "stops": 134,
   "roundabouts": 49
  },
  "counts": {
-  "override": 101,
-  "false_bridge": 15,
+  "override": 108,
+  "false_bridge": 16,
   "stop_duplicate": 111,
   "stop_moved": 47,
   "crossing_removed": 57,
   "sign_no_room": 283,
   "sign_duplicate": 100,
-  "tree_removed": 1310,
+  "tree_removed": 1309,
   "gate_opened": 12,
   "furniture_moved": 5
  },
@@ -3785,6 +3768,34 @@
   },
   {
    "kind": "override",
+   "id": "RAMP-PARKING",
+   "x": -480.1,
+   "z": -224.1,
+   "what": "Owner report of 2026-12-26: a parked car on the slope of the ramp"
+  },
+  {
+   "kind": "override",
+   "id": "N420-FOOTWAYS",
+   "x": -542.1,
+   "z": -236,
+   "what": "PNOA aerial photograph: paved footways on both sides"
+  },
+  {
+   "kind": "override",
+   "id": "N420-FOOTWAYS",
+   "x": -532.7,
+   "z": -300.6,
+   "what": "PNOA aerial photograph: paved footways on both sides"
+  },
+  {
+   "kind": "override",
+   "id": "N420-OVER-CANOPY",
+   "x": -540.8,
+   "z": -240.5,
+   "what": "Owner report of 2026-12-26: cars jumped on a separate deck over the underpass. The tunnel is deep enough for the road to run on plain ground, as on the aerial photograph"
+  },
+  {
+   "kind": "override",
    "id": "PASEO-VIADUCT",
    "x": -169.2,
    "z": -752.1,
@@ -3827,6 +3838,20 @@
   },
   {
    "kind": "override",
+   "id": "EVEN-3198",
+   "x": -413.3,
+   "z": -206.2,
+   "what": "Calle las Cruces runs along the retaining wall of the sunken ramp; the 5 m grid left ripples of half a metre"
+  },
+  {
+   "kind": "override",
+   "id": "EVEN-2204",
+   "x": -519.1,
+   "z": -253,
+   "what": "Foot of the ramp beside the new pedestrian entrance"
+  },
+  {
+   "kind": "override",
    "id": "PASEO-CHURCH-ROUNDABOUT",
    "x": -170,
    "z": -745,
@@ -3866,6 +3891,13 @@
    "x": -373.8,
    "z": -1375.5,
    "what": "Round basin of 10 m seen in the aerial photograph and missing from OpenStreetMap"
+  },
+  {
+   "kind": "override",
+   "id": "N420-CERVANTES",
+   "x": -533.6,
+   "z": -292.3,
+   "what": "Owner report of 2026-12-26, confirmed on the PNOA aerial photograph"
   }
  ],
  "checks": [
@@ -3873,9 +3905,9 @@
    "name": "Carriageways are free of trees, lamps and signs",
    "ok": true,
    "info": {
-    "nt": 60978,
+    "nt": 60994,
     "nl": 9760,
-    "ns": 2643,
+    "ns": 2645,
     "trees": 0,
     "lamps": 0,
     "signs": 0,
@@ -3894,7 +3926,7 @@
    "name": "Parking bays keep clear of junctions, roundabouts and pedestrian streets",
    "ok": true,
    "info": {
-    "n": 8047,
+    "n": 8042,
     "lot": 3092,
     "junction": 0,
     "ring": 0,
@@ -3916,7 +3948,7 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 31,
+    "bad": 33,
     "worst": 1.71,
     "byStreet": {
      "2550": 5,
@@ -3925,7 +3957,7 @@
      "Calle Torrecilla": 4,
      "Calle Conde Valmaseda": 3,
      "Calle Estación": 1,
-     "Calle las Cruces": 2,
+     "Calle las Cruces": 4,
      "PT-10": 6,
      "Carretera Puertollano - Ciudad Real": 2,
      "CM-4134": 2
@@ -4028,7 +4060,7 @@
       "BR-005",
       -453,
       -209,
-      2.8,
+      2.6,
       "class 10"
      ],
      [
@@ -4039,70 +4071,70 @@
       "Calle Estación"
      ],
      [
-      "BR-037",
+      "BR-035",
       2024,
       -5599,
       2.5,
       "class 9"
      ],
      [
-      "BR-039",
+      "BR-037",
       2044,
       -5633,
       2.6,
       "class 9"
      ],
      [
-      "BR-060",
+      "BR-057",
+      -470,
+      -218,
+      2.5,
+      "class 10"
+     ],
+     [
+      "BR-058",
       -462,
       -215,
-      2.9,
-      "class 10"
-     ],
-     [
-      "BR-062",
-      -506,
-      -235,
       2.7,
-      "class 10"
-     ],
-     [
-      "BR-064",
-      -502,
-      -233,
-      2.9,
       "class 10"
      ],
      [
       "BR-066",
-      -498,
-      -230,
-      2.7,
+      -466,
+      -216,
+      1.1,
       "class 10"
      ],
      [
-      "BR-070",
+      "BR-067",
+      -482,
+      -223,
+      1.4,
+      "class 10"
+     ],
+     [
+      "BR-068",
       -169,
       -752,
       2.8,
       "class 10"
      ],
      [
-      "BR-076",
+      "BR-074",
       -172,
       -756,
       2.8,
       "class 10"
      ],
      [
-      "BR-078",
+      "BR-076",
       -176,
       -763,
       2.6,
       "class 10"
      ]
     ],
-    "decks": 85
+    "decks": 83
    }
   },
   {
@@ -4264,7 +4296,7 @@
      "z": -1439,
      "fidelity": "PARTIALLY_RECONSTRUCTED",
      "note": {
-      "gates": 5
+      "gates": 6
      }
     },
     {
@@ -4709,6 +4741,13 @@
      "note": {
       "d": 4.1
      }
+    },
+    {
+     "name": "CEIP Cervantes",
+     "x": -548,
+     "z": -368,
+     "fidelity": "REFERENCE_BASED",
+     "note": "school photographs, Catastro, PNOA"
     }
    ]
   },
