@@ -1,5 +1,5 @@
 {
- "date": "2026-12-26T06:51:52.556Z",
+ "date": "2026-12-26T07:49:07.795Z",
  "results": [
   {
    "name": "Gym: closed gate without paying, day pass, membership and their prices",
@@ -151,31 +151,13 @@
   },
   {
    "name": "World events: the same seed gives the same story, limits and calm between them",
-   "ok": false,
+   "ok": true,
    "info": {
     "a": [
-     "choque",
-     "averia",
-     "discusion",
-     "mareo",
-     "cajas",
-     "corredores",
-     "musico",
-     "obras",
      "discusion",
      "averia"
     ],
     "b": [
-     "choque",
-     "averia",
-     "discusion",
-     "mareo",
-     "cajas",
-     "corredores",
-     "musico",
-     "obras",
-     "discusion",
-     "averia",
      "discusion",
      "averia"
     ],
