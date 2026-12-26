@@ -9,6 +9,12 @@
 | Corrections survive a rebuild of the world | Tested | `Data/Overrides/overrides.json`, applied on load |
 | Police: warning, fine, arrest, cell | Tested | `Tests/systems.mjs`. Invented rules, not the real service |
 | Residents with timetable, overheard talk, queues, street events | Tested | `Tests/phase6.mjs`. They do not ride buses or drive |
+| Building identifiers, registry, hand-made fronts that survive a new world | Tested | `Tests/architecture.mjs` |
+| Buildings rebuilt one by one | 28 of 15,983, compared inside the game | `Documentation/WorldDesign/ARCHITECTURE_PROGRESS.md` |
+| Gyms, training, physical condition, phone app | Tested | `Tests/phase7.mjs`, `Tests/unit.mjs`. Animations checked by eye |
+| Night merchant, 00:00 to 04:00 | Tested | `Tests/phase7.mjs` |
+| World events | Tested: 8 of 13 kinds from start to end, the others in `phase6.mjs` | Help comes along the streets; it is a story, not a procedure |
+| News after an update | Tested | |
 | Lika and her five missions | Tested | |
 | Optional objectives, checkpoints, retry, cancelling | Tested | |
 | Defence gear | Tested | Entertainment objects; nobody dies |
@@ -82,7 +88,8 @@
 
 - Feet do not adapt to steps and slopes.
 - The trade data has gaps and some closed shops. Corrections from residents are welcome.
-- Facades are typological. A resident will recognise streets, volumes and landmarks, not each front.
+- All but 28 facades are typological. A resident will recognise streets, volumes and landmarks, not each front.
+- Signs and shutters of rebuilt buildings follow photographs of 2011 to 2016. Businesses may have changed since; names come from the business registry.
 - Mining-colony houses repeat within 60 m in half of the cases; the real colonies are uniform too.
 - 2 of 447 shop doors open into another building.
 - Pursuit cars follow the road graph and can hesitate in courtyards.

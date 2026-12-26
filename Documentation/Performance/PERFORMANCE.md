@@ -78,6 +78,19 @@ Not measured: any of this on the reference computer (RTX 4060).
 
 About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, read once during the systems test with software rendering at the low preset. Reducing it is pending: the city keeps every built tile in memory.
 
+## Phase VII: before and after
+
+`Tools/Validation/benchmark.mjs`, same server, one build after the other, High preset, 18:00, 2,400 steps per route. "Before" is 0.0.2; "now" has the first 28 rebuilt buildings, the corrected underpass and the school. Logic: mean / 95 % / 99 % in milliseconds. Scene: draw calls / millions of triangles.
+
+| Route | Logic before | Logic now | Scene before | Scene now |
+|---|---|---|---|---|
+| Walking down the Paseo | 2.5 / 6.6 / 10.8 | 2.3 / 6.0 / 10.0 | 1323 / 7.07 | 1330 / 7.09 |
+| Driving through the centre | 2.2 / 6.0 / 9.8 | 1.9 / 4.8 / 8.7 | 2141 / 7.54 | 2200 / 7.70 |
+| Driving north | 1.9 / 4.8 / 8.6 | 1.5 / 3.9 / 5.7 | 1579 / 6.93 | 1575 / 6.96 |
+| Open road | 1.4 / 4.4 / 6.9 | 1.2 / 3.5 / 5.5 | 1396 / 4.93 | 1381 / 4.94 |
+
+Loading took 19.1 s before and 20.9 s now. Memory of the page grew by about 36 MB. Single runs on this server differ by up to 40 %, so the lower times are not a claim of improvement; what can be said is that nothing got measurably worse. **No graphics card was available for these measurements.**
+
 ## Phase VI: before and after
 
 Measured with `Tools/Validation/benchmark.mjs` on the same server without a graphics card, one build after the other: 2,400 steps per route at 18:00, High preset. "Before" is the last phase V build, "now" is 0.0.2 with residents, conversations, new lighting and the picture pipeline. Times are the game's own work in milliseconds per frame (median / 95th / 99th percentile), without drawing. The last columns are draw calls and million triangles of the heaviest frame.

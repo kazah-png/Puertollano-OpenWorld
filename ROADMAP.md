@@ -59,6 +59,17 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P6 Map | Done | |
 | P7 Updates | Done and tested between packaged versions on Linux and Windows Server | Desktop Windows, AppImage, macOS certificate |
 
+## Phase VII: buildings one by one, training, events
+
+| Priority | State | Missing |
+|---|---|---|
+| P0 Owner reports, baseline | Done; one partial | Photograph of the hall of the Cervantes school |
+| P1 Identifiers, registry, overrides | Done | |
+| P2 Rebuilding | 28 of 15,983 buildings | Everything else. Next: Paseo de San Gregorio, numbers 80 to 100 and 30 to 44, then Calle Aduana |
+| P3 Gyms and condition | Done for the six gyms with a sourced address | Gyms of Argamasilla: no published position could be confirmed |
+| P4 Night merchant and world events | Done, 13 kinds of event | Fire service in events, more emergency vehicles |
+| P5 Tests, update and release | See CHANGELOG.md | |
+
 ## After phase VI
 
 None of this exists in the game yet.

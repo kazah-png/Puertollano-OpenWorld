@@ -1,8 +1,44 @@
 # Changelog
 
-## Unreleased
+## 0.0.3 alpha
 
-- Police work: a suspect who starts far from the officer no longer counts as escaped at once, and a runaway car always starts close enough to be followed.
+Buildings rebuilt one by one, gyms that work, a night merchant and a city with events of its own. Every place reported by the owner while playing 0.0.2 was corrected and visited again in the game.
+
+**Architecture**
+
+- Registry of 15,983 buildings and 27,481 street fronts with permanent identifiers (`PTL-BLD-…`, `ARG-BLD-…`), checked by a test that rebuilds the world with another order and other indices.
+- New way to rebuild a single building from a record: floors, openings, balconies, awnings, overhangs and materials, with real geometry. The record finds its building by position, so it survives a new world package.
+- 28 buildings rebuilt and compared inside the game: 27 of Paseo de San Gregorio and its corners, and the Cervantes school. This is 0.18 % of the total. Progress by neighbourhood and street: `Documentation/WorldDesign/ARCHITECTURE_PROGRESS.md`.
+- Mesón La Venta, Muebles Manau and Movistar moved to the buildings that show their signs.
+- Eight outlines that the sources repeat are no longer drawn twice.
+
+**Places reported by the owner**
+
+- Underpass: both entrances, canopy, retaining walls and the road above.
+- Cervantes school: front, railings, gate, ball court, square, hedge and garden.
+- Las Pocitas: the fence stands behind the footway and the upper gate is back. New zebra crossing on the main road.
+
+**Gyms and physical condition**
+
+- Strength, stamina and endurance, with levels, tiredness, diminishing returns and rest. They change running, recovery, close-range blows and backpack room through the systems that already existed.
+- Nine exercises with their own animation, played in time or by holding a pace. Day pass, monthly membership and opening hours.
+- Phone app «Mi actividad». Everything is saved; the fitness of a 0.0.2 save is carried over.
+
+**City**
+
+- Event manager with categories, hours, weather, seeds, limits and rests. New: fender benders, breakdowns, arguments, somebody feeling faint, dropped loads and running groups, with local police, ambulance or tow truck when needed.
+- The invented dealer has no shop any more. He sells from an old van from 00:00 to 04:00, each night at another invented stop, and says so by phone.
+- Cars take turns in streets with room for one, and jams that nobody sees are cleared.
+
+**Game**
+
+- «Novedades»: what changed, in the player's language, shown once after an update and always in the menu.
+
+**Fixed**
+
+- Returning the lost dog or wallet, and helping with a delivery, stopped with an error.
+- The shopping bag stayed in the hand for ever.
+- A suspect who starts far from the officer no longer counts as escaped at once.
 
 ## 0.0.2 alpha
 

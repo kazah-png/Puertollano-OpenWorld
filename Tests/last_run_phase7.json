@@ -1,0 +1,225 @@
+{
+ "date": "2026-12-26T06:51:52.556Z",
+ "results": [
+  {
+   "name": "Gym: closed gate without paying, day pass, membership and their prices",
+   "ok": true,
+   "info": {
+    "free": false,
+    "day": true,
+    "next": false,
+    "last": true,
+    "over": false,
+    "m": 66
+   }
+  },
+  {
+   "name": "Gym: every exercise can be started, played to the end and adds something",
+   "ok": true,
+   "info": {
+    "o": {
+     "tread": 2.97,
+     "bike": 2.79,
+     "bench": 2.35,
+     "pullup": 2.1,
+     "squat": 2.06,
+     "curl": 1.57,
+     "pushup": 1.18,
+     "airsquat": 1.02,
+     "jacks": 1.34
+    },
+    "back": true
+   }
+  },
+  {
+   "name": "Gym: bad timing is worth less than good timing",
+   "ok": true,
+   "info": {
+    "good": 2.4,
+    "bad": 1.386
+   }
+  },
+  {
+   "name": "Gym: repeating at once, exhaustion and closing time are refused; stopping half way gives nothing",
+   "ok": true,
+   "info": {
+    "again": false,
+    "later": true,
+    "tired": false,
+    "night": false,
+    "half": true
+   }
+  },
+  {
+   "name": "Condition: a trained body runs longer, recovers sooner, hits harder and carries more",
+   "ok": true,
+   "info": {
+    "a": {
+     "t": 9.1,
+     "r": 5.7,
+     "e": {
+      "drain": 1,
+      "gain": 1,
+      "melee": 1,
+      "carry": 0,
+      "effort": 1,
+      "heal": 1
+     }
+    },
+    "b": {
+     "t": 14.233333333333333,
+     "r": 4.466666666666667,
+     "e": {
+      "drain": 0.64,
+      "gain": 1.5499999999999998,
+      "melee": 1.35,
+      "carry": 5,
+      "effort": 0.7,
+      "heal": 1.8
+     }
+    }
+   }
+  },
+  {
+   "name": "Condition: saved, loaded, and taken over from a 0.0.2 save",
+   "ok": true,
+   "info": {
+    "zero": 0,
+    "a": [
+     42,
+     31,
+     18,
+     1
+    ],
+    "b": [
+     30,
+     30,
+     25
+    ]
+   }
+  },
+  {
+   "name": "Phone: Mi actividad shows levels and starts push-ups in the street",
+   "ok": true,
+   "info": {
+    "f": true,
+    "on": "pushup",
+    "str": 0.8800000000000001
+   }
+  },
+  {
+   "name": "Night merchant: only from 00:00 to 04:00, one van and one man, no shop by day",
+   "ok": true,
+   "info": {
+    "h2355": "0/0/0",
+    "midnight": "1/1/1",
+    "h2": "1/1/1",
+    "h359": "1/1/1",
+    "h4": 0,
+    "gone": 0,
+    "noon": "0/0/0",
+    "shops": 0
+   }
+  },
+  {
+   "name": "Night merchant: buying, no money, the shutter at four, and a load in the middle of the night",
+   "ok": true,
+   "info": {
+    "open": true,
+    "add": true,
+    "paid": true,
+    "kept": true,
+    "one": 1,
+    "vans": 1,
+    "poor": true,
+    "late": true
+   }
+  },
+  {
+   "name": "World events: every kind plays from start to end, nobody inside a wall, nothing left behind",
+   "ok": true,
+   "info": {
+    "choque": "ok",
+    "averia": "ok",
+    "discusion": "ok",
+    "mareo": "ok",
+    "cajas": "ok",
+    "corredores": "ok",
+    "musico": "ok",
+    "obras": "ok"
+   }
+  },
+  {
+   "name": "World events: the same seed gives the same story, limits and calm between them",
+   "ok": false,
+   "info": {
+    "a": [
+     "choque",
+     "averia",
+     "discusion",
+     "mareo",
+     "cajas",
+     "corredores",
+     "musico",
+     "obras",
+     "discusion",
+     "averia"
+    ],
+    "b": [
+     "choque",
+     "averia",
+     "discusion",
+     "mareo",
+     "cajas",
+     "corredores",
+     "musico",
+     "obras",
+     "discusion",
+     "averia",
+     "discusion",
+     "averia"
+    ],
+    "most": 2
+   }
+  },
+  {
+   "name": "World events: helping counts, and a job or an interior keeps them quiet",
+   "ok": true,
+   "info": {
+    "over": true,
+    "pay": 25,
+    "kit": 0,
+    "job": 0
+   }
+  },
+  {
+   "name": "Rebuilt fronts: every record has geometry, a door on the ground and no error",
+   "ok": true,
+   "info": {
+    "n": 28,
+    "cells": 10,
+    "bad": 0,
+    "tri": 141506,
+    "lost": 0
+   }
+  },
+  {
+   "name": "Moved premises: Mesón La Venta opens from the other side of the avenue",
+   "ok": true,
+   "info": {
+    "x": -81.6,
+    "z": -349.7,
+    "inn": true
+   }
+  },
+  {
+   "name": "No runtime errors",
+   "ok": true,
+   "info": 0
+  },
+  {
+   "name": "News: a new player sees the menu, an updated player sees the news once",
+   "ok": true
+  }
+ ]
+}

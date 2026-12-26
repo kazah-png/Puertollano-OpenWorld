@@ -16,6 +16,8 @@ Reported by the owner while playing on 2026-12-26 (R) or found during the work (
 | R7-10 | The shopping bag stayed in the hand for ever | Drawn over any other object, no end | Items | B | Only with empty hands, 45 s, gone when getting into a car or using something | Verified | `systems.mjs` and by hand |
 | F7-01 | A pursuit on foot or by car was lost at once when the suspect was far | Distance checked before the start | Police | B | Grace time | Fixed | `systems.mjs` |
 | F7-02 | Twenty building outlines were drawn twice | Repeated in the sources | Buildings | C | Only one copy is kept | Fixed | `architecture.mjs` |
+| F7-03 | Returning the lost dog or the wallet, or helping with a delivery, stopped with an error | The reputation event it reports did not exist | Street events | A | Event added; a test compares every name used in the code with the list | Verified | `unit.mjs`, `phase7.mjs` |
+| F7-04 | Mesón La Venta stood on the wrong side of the Paseo, and two shops one building off | Map points of the open data | Places | B | Moved to the building that shows their sign in the cadastre's photographs | Verified | `phase7.mjs` |
 
 # Defect register, phase VI
 

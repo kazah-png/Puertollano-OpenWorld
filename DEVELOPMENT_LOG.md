@@ -1,5 +1,22 @@
 # Development log
 
+## 2026-12-26, phase VII
+
+- Ten reports by the owner, each reproduced, corrected and visited again. The cut of the underpass was the hard one: the ground of a ramp ran through the tunnel, and the nearest segment chose the wrong side of a retaining wall.
+- Cars inside each other came from two-way traffic in streets with room for one. They now take turns. At more than twice the normal density the overlap count fell from 1717 to 100.
+- The cadastre publishes one photograph for each parcel. Asked one by one, they are the best reference found so far for ordinary buildings.
+- Counting the buildings again gave 15,983, not 15,991: seven entries had no geometry left and a few outlines were in the sources twice.
+- A rebuilt front is a skin of real geometry 10 cm in front of the rule-based wall, which stays as the distant view. A whole stretch of street shares its meshes: 28 buildings cost 141,506 triangles in 70 draw calls.
+- Buildings on a slope start at the level of the street, not at the highest corner of the plot.
+- Returning a lost dog had been broken since 0.0.2: the reputation event it reports did not exist and the game stopped with an error. The test had started and ended the event but never finished it as a player would. A test now compares every event name in the code with the list.
+
+### Decisions
+
+- Google Street View is not used. Its terms do not allow building a model from it.
+- A building counts as reviewed only when its own photograph was looked at. Changing a rule for a street is not a review.
+- The dealer moved from a hut to a van that comes only at night. Old saves keep what they bought.
+- Save format stays at 3: the new fields have defaults and older ones are untouched.
+
 ## 2026-12-25, phase VI
 
 - People stayed black under street lamps because lamps only painted the ground. All lamps now sit in two textures that every standard material reads.

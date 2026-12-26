@@ -79,7 +79,34 @@ Traffic asks what each street is for (homes, shops, works, open road, main stree
 
 ## Defence gear
 
-`gear.js`. A handgun and five close-range objects, sold only at «El Cobertizo de Tino», a prefabricated hut on empty ground that stands for no real business. Condition drops with use and lowers the effect, down to 55 %; a very worn handgun sometimes does nothing; a maintenance kit restores it. Carrying one in the hand scares people and is an offence if an officer sees it. Whoever is hit falls, gets up and runs. Nobody dies and no wounds are shown.
+`gear.js`. A handgun and five close-range objects, sold only by Tino, an invented dealer with an old van (see Night merchant). Condition drops with use and lowers the effect, down to 55 %; a very worn handgun sometimes does nothing; a maintenance kit restores it. Carrying one in the hand scares people and is an offence if an officer sees it. Whoever is hit falls, gets up and runs. Nobody dies and no wounds are shown.
+
+## Night merchant
+
+`merchant.js`. Tino opens his van at 00:00 and closes at 04:00 of the game clock. The stop of each night is worked out from the number of the day, so a loaded game cannot move him or bring a second van. There is one mesh and one man; both leave after closing time, once nobody looks. The counter checks the clock again when the player pays. The five stops are pieces of empty ground chosen by the game and mean nothing outside it. He writes to the phone on the first night, on every third night, and always once the player has bought something.
+
+## Physical condition
+
+`fitness.js`. Three qualities from 0 to 100: strength, stamina and endurance. Condition is their mean. There is no second stamina bar: the qualities only change numbers of the systems that existed.
+
+| Quality | Effect at 100 |
+|---|---|
+| Strength | Close-range blows +35 %, five more places in the backpack, 30 % less effort when jumping or training |
+| Stamina | Running costs 36 % less |
+| Endurance | Stamina returns 55 % faster, tiredness builds up more slowly |
+| Condition | Health returns up to 80 % faster |
+
+Training is played. Repetitions ask for E or a click inside the green zone; the treadmill and the bike ask to hold W so that the pace stays in it. Good timing gives up to three times more. Each further session of the same quality on the same day is worth less, higher levels grow more slowly, tiredness lowers the result, and the same exercise needs an hour of rest. Above 88 of tiredness the body refuses; it goes down with the hours and with sleep. Push-ups, squats and jumping jacks can be done anywhere from the phone and are worth 20 % less.
+
+Gyms are the six that the business registry places by address. Their interiors, prices (6 € a day, 28 € for 30 days) and staff are invented. Outside opening hours nobody trains.
+
+## World events
+
+`events.js`. Every kind is an entry of `KINDS`: category (road or street), weight, hours, weather, and the functions that set it up, move it, answer the player and end it. The manager decides when. It allows one of each category at a time, rests 55 to 125 seconds after each start, waits seven minutes before the same kind repeats, avoids the last three kinds and the last six places, and stays quiet during missions, jobs and pursuits. Quiet hours have fewer. A seed taken from the day makes a day repeatable.
+
+Places are drawn out of sight. Cars go round what blocks a lane. Whoever comes to help starts at least 90 m away, follows the streets and brakes behind other cars. When an event ends, people get into their car or walk off, vehicles drive away, and everything is removed once it is out of view; after 90 seconds it is removed in any case. An event that fails is reported in the console and removed.
+
+Arguments may end in a short, non-graphic scuffle. Places are random and people are invented; no neighbourhood is more prone than another.
 
 ## Combat
 

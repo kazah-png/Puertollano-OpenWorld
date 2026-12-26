@@ -6,7 +6,7 @@ An open-world game set in Puertollano (Ciudad Real, Spain) and the road to Argam
 
 ![Terraces in a pedestrian street of the centre](Documentation/Screenshots/terrace.jpg)
 
-**Status: alpha, version 0.0.2. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
+**Status: alpha, version 0.0.3. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
 
 ## Download
 
@@ -38,10 +38,13 @@ All pictures are captures of the running game.
 
 ## What is in it
 
-- 15,991 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
+- 15,983 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
 - 465 shops, bars and services at a sourced position, nearly all under their real public name, and all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
 - Own models of three churches, the stadium, both hospitals, the Concha de la Música, the fountains of the Paseo, Las Pocitas, the red PUERTOLLANO letters and several monuments. [What each one is based on, and what is still wrong](Documentation/WorldDesign/REFERENCE_REGISTRY.md).
-- A phone with thirteen apps, police that warn, fine or arrest, patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
+- A phone with fourteen apps, police that warn, fine or arrest, patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
+- 28 buildings rebuilt one by one from photographs so far, among them the central stretch of the Paseo de San Gregorio, with a [public count](Documentation/WorldDesign/ARCHITECTURE_PROGRESS.md) of what is left.
+- Six gyms with nine exercises that are played, and a physical condition that changes how you run, recover, fight and carry.
+- Events that start on their own: fender benders, breakdowns, arguments, somebody who feels faint. The local police, an ambulance or a tow truck come, and you can help.
 - 240 invented residents with a trade and a timetable among the passers-by. They talk to each other and to you, queue at the baker’s and are at work in the morning. Musicians, lost dogs, deliveries and other small events.
 - Lika, who runs in enormous bird slippers, talks too fast and sends jobs by phone.
 - The coloured underpass and the Pasaje del Bosque can be walked from end to end. They and other places were rebuilt from [photographs taken for the project](Data/References/owner_photo_registry.json).
