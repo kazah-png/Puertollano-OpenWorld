@@ -80,16 +80,16 @@ About 1.7 GB in the browser's page process and 0.6 GB in its graphics process, r
 
 ## Phase VII: before and after
 
-`Tools/Validation/benchmark.mjs`, same server, one build after the other, High preset, 18:00, 2,400 steps per route. "Before" is 0.0.2; "now" has the first 28 rebuilt buildings, the corrected underpass and the school. Logic: mean / 95 % / 99 % in milliseconds. Scene: draw calls / millions of triangles.
+`Tools/Validation/benchmark.mjs`, same server, one build after the other, High preset, 18:00, 2,400 steps per route. "Before" is 0.0.2; "now" is the build published as 0.0.3, with everything in it. Logic: mean / 95 % / 99 % in milliseconds. Scene: draw calls / million triangles.
 
 | Route | Logic before | Logic now | Scene before | Scene now |
 |---|---|---|---|---|
-| Walking down the Paseo | 2.5 / 6.6 / 10.8 | 2.3 / 6.0 / 10.0 | 1323 / 7.07 | 1330 / 7.09 |
-| Driving through the centre | 2.2 / 6.0 / 9.8 | 1.9 / 4.8 / 8.7 | 2141 / 7.54 | 2200 / 7.70 |
-| Driving north | 1.9 / 4.8 / 8.6 | 1.5 / 3.9 / 5.7 | 1579 / 6.93 | 1575 / 6.96 |
-| Open road | 1.4 / 4.4 / 6.9 | 1.2 / 3.5 / 5.5 | 1396 / 4.93 | 1381 / 4.94 |
+| Walking down the Paseo | 2.6 / 6.5 / 9.5 | 2.3 / 5.5 / 9.1 | 1331 / 7.05 | 1339 / 7.10 |
+| Driving through the centre | 2.3 / 6.3 / 9.9 | 2.3 / 6.3 / 10.2 | 2127 / 7.58 | 2205 / 7.71 |
+| Driving north | 2.1 / 5.8 / 8.7 | 2.1 / 5.6 / 9.2 | 1584 / 6.92 | 1601 / 6.97 |
+| Open road | 1.5 / 4.0 / 7.4 | 1.5 / 4.1 / 6.7 | 1383 / 4.95 | 1387 / 4.93 |
 
-Loading took 19.1 s before and 20.9 s now. Memory of the page grew by about 36 MB. Single runs on this server differ by up to 40 %, so the lower times are not a claim of improvement; what can be said is that nothing got measurably worse. **No graphics card was available for these measurements.**
+Loading took 22.2 s before and 20.6 s now; in an earlier pair of runs it was 19.1 s and 20.9 s. Memory of the page grew by about 36 MB. Single runs on this server differ by up to 40 %, so nothing here is an improvement or a loss that can be claimed. **No graphics card was available: frames per second have not been measured.**
 
 ## Phase VI: before and after
 
