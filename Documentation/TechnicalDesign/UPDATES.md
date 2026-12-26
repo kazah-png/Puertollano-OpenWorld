@@ -76,3 +76,9 @@ Commit the change in `keys.json`, put the whole content of the `.pem` file in th
 ## Large files
 
 The Windows program carries its version inside, so it differs in every build although nearly all of it is the same. In a partial package such a file travels as `name.blocks`: only the 64 KB blocks that changed. The game puts it together with its installed copy and checks the result against the signed list before anything is touched. If the installed copy had been altered, the check fails and the game downloads the whole package instead.
+
+### From 0.0.2 to 0.0.3 (26 December 2026)
+
+`Tests/updater-published.mjs` was run on Linux with the 0.0.2 package downloaded from the release page, untouched, and a 0.0.3 candidate built from `main` and signed with the real key. The old game offered the new one, downloaded 5.2 MB instead of 123 MB, checked it with the key it was published with, installed it and reopened with the same save and settings. Without the signed list, without a connection and with a damaged download nothing changed. On Windows, the workflow runs the same installer code between packaged test versions; the published Windows package itself has not been updated in a test.
+
+The 0.0.2 release was published without `update-manifest.json`, because the repository secret was not set. A 0.0.2 installation can still update: what counts is that the **new** release carries the signed list.
